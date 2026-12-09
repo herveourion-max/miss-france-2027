@@ -27,7 +27,15 @@ footer{text-align:center;color:#8f8778;padding:28px 12px;font-size:12px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e6c777;color:#171107;padding:12px 18px;border-radius:12px;display:none;z-index:10}
 @media(max-width:600px){nav{top:105px}main{padding:10px}.panel{padding:14px}}
 </style></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <body>
+<script>
+window.missSupabase = window.supabase.createClient(
+  'https://wfbuwobxbsfxazmrxbah.supabase.co',
+  'sb_publishable_gnPUbpw3AYgUu4nk1ZkKPQ_m_XvqY-t'
+);
+</script>
+
 <header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR & OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
 <button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
