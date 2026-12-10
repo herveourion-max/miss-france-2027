@@ -65,6 +65,14 @@ function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style
 function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function saveNick(){let n=document.getElementById("nickname").value.trim();if(!n)return toast("Choisissez un pseudo.");db.nick=n;persist();toast("Bienvenue "+n+" !")}
+function getGuestId(){
+  let id = localStorage.getItem("mf27_guest_id");
+  if(!id){
+    id = crypto.randomUUID();
+    localStorage.setItem("mf27_guest_id", id);
+  }
+  return id;
+}
 function renderCandidates(){document.getElementById("candidateGrid").innerHTML=candidates.map(([r,n],i)=>`<div class="candidate"><div class="avatar">♛</div><div><b>${n}</b><small>Miss ${r}</small><a style="color:#d8b45e;font-size:12px" target="_blank" rel="noopener" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html">Portrait officiel ↗</a></div></div>`).join("");document.getElementById("prediction").innerHTML='<option value="">Choisir une candidate</option>'+candidates.map(([r,n])=>`<option value="${n}">${n} — ${r}</option>`).join("")}
 function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
 function renderVote(){let s=document.getElementById("stage").value;document.getElementById("stageHint").textContent="Sélectionnez votre favorite parmi les candidates de cette manche.";let p=pool(s),already=db.votes[s]?.[db.nick];document.getElementById("voteList").innerHTML=p.map(n=>`<div class="candidate"><div class="avatar">♛</div><div style="flex:1"><b>${n}</b><button ${already?"disabled":""} onclick="castVote('${s}',${JSON.stringify(n).replace(/'/g,"&#39;")})">${already===n?"Votre choix":"Voter pour elle"}</button></div></div>`).join("");document.getElementById("voteStatus").textContent=already?"Votre vote pour cette manche est enregistré.":(db.nick?"Aucun vote enregistré pour cette manche.":"Indiquez d'abord votre pseudo dans Accueil.")}
