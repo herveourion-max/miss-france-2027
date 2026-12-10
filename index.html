@@ -79,9 +79,10 @@ function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(st
 async function renderVote(){
   let s = document.getElementById("stage").value;
   let stageKey = s === "Top 12" ? "top12" : s === "Top 5" ? "top5" : "finale";
+  let maxVotes = s === "Top 12" ? 12 : s === "Top 5" ? 5 : 3;
 
   document.getElementById("stageHint").textContent =
-    "Sélectionnez votre favorite parmi les candidates de cette manche.";
+    "Choisissez jusqu'à " + maxVotes + " candidates.";
 
   let {data, error} = await window.missSupabase
     .from("votes")
@@ -90,45 +91,75 @@ async function renderVote(){
 
   if(error){
     document.getElementById("voteStatus").textContent =
-      "Impossible de charger les votes. Vérifiez la connexion.";
+      "Impossible de charger les votes.";
     return;
   }
 
-  let myVote = data.find(v => v.guest_id === getGuestId());
+  let myVotes = data.filter(v => v.guest_id === getGuestId());
+  let selected = myVotes.map(v => v.candidate_name);
   let p = pool(s);
 
-  document.getElementById("voteList").innerHTML = p.map(n =>
-    `<div class="candidate"><div class="avatar">♛</div>
-    <div style="flex:1"><b>${n}</b>
-    <button ${myVote ? "disabled" : ""}
-    onclick='castVote("${stageKey}", ${JSON.stringify(n)})'>
-    ${myVote && myVote.candidate_name === n ? "Votre choix" : "Voter pour elle"}
-    </button></div></div>`
-  ).join("");
+  document.getElementById("voteList").innerHTML = p.map(n => {
+    let already = selected.includes(n);
+    let limitReached = selected.length >= maxVotes;
+
+    return `<div class="candidate">
+      <div class="avatar">♛</div>
+      <div style="flex:1">
+        <b>${n}</b>
+        <button type="button"
+          data-candidate="${encodeURIComponent(n)}"
+          ${already || limitReached ? "disabled" : ""}>
+          ${already ? "✓ Sélectionnée" : "Voter pour elle"}
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll("#voteList button[data-candidate]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        castVote(stageKey, decodeURIComponent(button.dataset.candidate));
+      });
+    });
 
   document.getElementById("voteStatus").textContent =
-    myVote ? "Votre vote est enregistré." :
-    (db.nick ? "Aucun vote enregistré pour cette manche." :
-    "Indiquez d'abord votre pseudo dans Accueil.");
+    selected.length + " / " + maxVotes + " votes utilisés.";
 }
 
 async function castVote(stageKey, candidateName){
-  if(!db.nick) return toast("Entrez d'abord votre pseudo dans Accueil.");
+  if(!db.nick) return toast("Entrez d'abord votre pseudo.");
 
-  let {error} = await window.missSupabase.from("votes").insert({
-    guest_id: getGuestId(),
-    guest_name: db.nick,
-    stage: stageKey,
-    candidate_name: candidateName
-  });
+  let maxVotes = stageKey === "top12" ? 12 :
+                 stageKey === "top5" ? 5 : 3;
 
-  if(error){
-    if(error.code === "23505"){
-      toast("Vous avez déjà voté pour cette manche.");
-    } else {
-      toast("Erreur lors de l'enregistrement du vote.");
-    }
-    await renderVote();
+  let {data, error} = await window.missSupabase
+    .from("votes")
+    .select("candidate_name")
+    .eq("stage", stageKey)
+    .eq("guest_id", getGuestId());
+
+  if(error) return toast("Impossible de vérifier vos votes.");
+
+  if(data.some(v => v.candidate_name === candidateName)){
+    return toast("Vous avez déjà choisi cette candidate.");
+  }
+
+  if(data.length >= maxVotes){
+    return toast("Vous avez atteint votre limite de votes.");
+  }
+
+  let {error: insertError} = await window.missSupabase
+    .from("votes")
+    .insert({
+      guest_id: getGuestId(),
+      guest_name: db.nick,
+      stage: stageKey,
+      candidate_name: candidateName
+    });
+
+  if(insertError){
+    toast("Erreur lors de l'enregistrement.");
     return;
   }
 
