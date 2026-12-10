@@ -75,8 +75,66 @@ function getGuestId(){
 }
 function renderCandidates(){document.getElementById("candidateGrid").innerHTML=candidates.map(([r,n],i)=>`<div class="candidate"><div class="avatar">♛</div><div><b>${n}</b><small>Miss ${r}</small><a style="color:#d8b45e;font-size:12px" target="_blank" rel="noopener" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html">Portrait officiel ↗</a></div></div>`).join("");document.getElementById("prediction").innerHTML='<option value="">Choisir une candidate</option>'+candidates.map(([r,n])=>`<option value="${n}">${n} — ${r}</option>`).join("")}
 function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
-function renderVote(){let s=document.getElementById("stage").value;document.getElementById("stageHint").textContent="Sélectionnez votre favorite parmi les candidates de cette manche.";let p=pool(s),already=db.votes[s]?.[db.nick];document.getElementById("voteList").innerHTML=p.map(n=>`<div class="candidate"><div class="avatar">♛</div><div style="flex:1"><b>${n}</b><button ${already?"disabled":""} onclick="castVote('${s}',${JSON.stringify(n).replace(/'/g,"&#39;")})">${already===n?"Votre choix":"Voter pour elle"}</button></div></div>`).join("");document.getElementById("voteStatus").textContent=already?"Votre vote pour cette manche est enregistré.":(db.nick?"Aucun vote enregistré pour cette manche.":"Indiquez d'abord votre pseudo dans Accueil.")}
-function castVote(s,n){if(!db.nick)return toast("Entrez d'abord votre pseudo dans Accueil.");db.votes[s]=db.votes[s]||{};if(db.votes[s][db.nick])return toast("Vous avez déjà voté pour cette manche.");db.votes[s][db.nick]=n;persist();renderVote();toast("Vote enregistré !")}
+
+async function renderVote(){
+  let s = document.getElementById("stage").value;
+  let stageKey = s === "Top 12" ? "top12" : s === "Top 5" ? "top5" : "finale";
+
+  document.getElementById("stageHint").textContent =
+    "Sélectionnez votre favorite parmi les candidates de cette manche.";
+
+  let {data, error} = await window.missSupabase
+    .from("votes")
+    .select("candidate_name, guest_id")
+    .eq("stage", stageKey);
+
+  if(error){
+    document.getElementById("voteStatus").textContent =
+      "Impossible de charger les votes. Vérifiez la connexion.";
+    return;
+  }
+
+  let myVote = data.find(v => v.guest_id === getGuestId());
+  let p = pool(s);
+
+  document.getElementById("voteList").innerHTML = p.map(n =>
+    `<div class="candidate"><div class="avatar">♛</div>
+    <div style="flex:1"><b>${n}</b>
+    <button ${myVote ? "disabled" : ""}
+    onclick='castVote("${stageKey}", ${JSON.stringify(n)})'>
+    ${myVote && myVote.candidate_name === n ? "Votre choix" : "Voter pour elle"}
+    </button></div></div>`
+  ).join("");
+
+  document.getElementById("voteStatus").textContent =
+    myVote ? "Votre vote est enregistré." :
+    (db.nick ? "Aucun vote enregistré pour cette manche." :
+    "Indiquez d'abord votre pseudo dans Accueil.");
+}
+
+async function castVote(stageKey, candidateName){
+  if(!db.nick) return toast("Entrez d'abord votre pseudo dans Accueil.");
+
+  let {error} = await window.missSupabase.from("votes").insert({
+    guest_id: getGuestId(),
+    guest_name: db.nick,
+    stage: stageKey,
+    candidate_name: candidateName
+  });
+
+  if(error){
+    if(error.code === "23505"){
+      toast("Vous avez déjà voté pour cette manche.");
+    } else {
+      toast("Erreur lors de l'enregistrement du vote.");
+    }
+    await renderVote();
+    return;
+  }
+
+  toast("Vote enregistré !");
+  await renderVote();
+}
 function renderPrediction(){document.getElementById("predictionStatus").textContent=db.predictions[db.nick]?"Pronostic enregistré : "+db.predictions[db.nick]:""}
 function savePrediction(){if(!db.nick)return toast("Entrez d'abord votre pseudo.");let n=document.getElementById("prediction").value;if(!n)return toast("Choisissez une candidate.");db.predictions[db.nick]=n;persist();renderPrediction();toast("Pronostic enregistré !")}
 function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
