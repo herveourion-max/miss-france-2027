@@ -169,9 +169,84 @@ async function castVote(stageKey, candidateName){
 function renderPrediction(){document.getElementById("predictionStatus").textContent=db.predictions[db.nick]?"Pronostic enregistré : "+db.predictions[db.nick]:""}
 function savePrediction(){if(!db.nick)return toast("Entrez d'abord votre pseudo.");let n=document.getElementById("prediction").value;if(!n)return toast("Choisissez une candidate.");db.predictions[db.nick]=n;persist();renderPrediction();toast("Pronostic enregistré !")}
 function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
-function answerQuiz(i){let q=quiz[qi%quiz.length];if(i===q[2]){if(db.nick)db.points[db.nick]=(db.points[db.nick]||0)+10;persist();document.getElementById("quizResult").textContent="Bonne réponse ! +10 points";}else document.getElementById("quizResult").textContent="Pas tout à fait. Bonne réponse : "+q[1][q[2]];qi++}
-function renderLeaderboard(){let rows=Object.entries(db.points).sort((a,b)=>b[1]-a[1]);document.getElementById("leaderboard").innerHTML=rows.length?rows.map(([n,p],i)=>`<div class="row"><b>${i+1}. ${n}</b><span class="stat">${p} pts</span></div>`).join(""):'<p class="muted">Le classement apparaîtra lorsque les invités auront participé au quiz.</p>'}
-function renderScreen(){document.getElementById("screenSub").textContent=db.announcement;let s=db.active;let counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("screenResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="panel"><h3>${n}</h3><div class="stat">${c} vote(s)</div></div>`).join("")||'<p class="muted">Les résultats apparaîtront ici.</p>'}
+
+async function answerQuiz(i){
+  let q = quiz[qi % quiz.length];
+
+  if(i === q[2]){
+    const guestId = getGuestId();
+    const guestName = db.nick || "Invité";
+
+    const { data, error } = await window.missSupabase
+      .from("quiz_scores")
+      .select("points")
+      .eq("guest_id", guestId)
+      .maybeSingle();
+
+    if(error){
+      document.getElementById("quizResult").textContent =
+        "Erreur lors de l'enregistrement des points.";
+      return;
+    }
+
+    const newPoints = (data?.points || 0) + 10;
+
+    const { error: saveError } = await window.missSupabase
+      .from("quiz_scores")
+      .upsert({
+        guest_id: guestId,
+        guest_name: guestName,
+        points: newPoints,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "guest_id" });
+
+    if(saveError){
+      document.getElementById("quizResult").textContent =
+        "Impossible d'enregistrer les points.";
+      return;
+    }
+
+    db.points[guestName] = newPoints;
+    persist();
+
+    document.getElementById("quizResult").textContent =
+      "Bonne réponse ! +10 points";
+  } else {
+    document.getElementById("quizResult").textContent =
+      "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
+  }
+
+  qi++;
+}
+ 
+async function renderLeaderboard(){
+  const container = document.getElementById("leaderboard");
+
+  container.innerHTML =
+    '<p class="muted">Chargement du classement...</p>';
+
+  const { data, error } = await window.missSupabase
+    .from("quiz_scores")
+    .select("guest_name, points")
+    .order("points", { ascending: false });
+
+  if(error){
+    container.innerHTML =
+      '<p class="muted">Impossible de charger le classement.</p>';
+    return;
+  }
+
+  container.innerHTML = data.length
+    ? data.map((row, i) =>
+        `<div class="row">
+          <b>${i + 1}. ${row.guest_name}</b>
+          <span class="stat">${row.points} pts</span>
+        </div>`
+      ).join("")
+    : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé au quiz.</p>';
+}
+ 
+  function renderScreen(){document.getElementById("screenSub").textContent=db.announcement;let s=db.active;let counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("screenResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="panel"><h3>${n}</h3><div class="stat">${c} vote(s)</div></div>`).join("")||'<p class="muted">Les résultats apparaîtront ici.</p>'}
 function adminLogin(){if(document.getElementById("pin").value==="2027"){document.getElementById("adminControls").classList.remove("hidden");toast("Mode organisateur de démonstration ouvert.");renderAdmin()}else toast("Code incorrect.")}
 function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
 function renderAdmin(){let s=document.getElementById("adminStage").value,counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("adminResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<p>${n} — <b>${c}</b> vote(s)</p>`).join("")||'<p class="muted">Aucun vote pour cette manche.</p>'}
