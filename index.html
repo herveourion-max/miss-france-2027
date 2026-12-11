@@ -223,7 +223,6 @@ window.missSupabase = window.supabase.createClient(
 <div style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
-<div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
 <section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2>
 <div id="adminLoginBox"><p class="muted">Accès réservé à l'organisateur : connectez-vous avec le compte administrateur.</p>
@@ -1093,39 +1092,12 @@ async function renderOfficialScreen(){
   }
 }
 
-async function renderLiveVotes(){
-  const results = $("screenResults");
-  const stage = stageKeyOf($("stage").value);
-
-  const { data, error } = await window.missSupabase
-    .from("votes")
-    .select("candidate_name")
-    .eq("stage", stage);
-
-  if(error){
-    results.innerHTML = '<p class="muted">Impossible de charger les votes.</p>';
-    return;
-  }
-
-  const counts = {};
-  data.forEach(vote => { counts[vote.candidate_name] = (counts[vote.candidate_name] || 0) + 1; });
-  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-
-  results.innerHTML = sorted.length
-    ? sorted.map(([name, count], i) => `
-        <div class="panel">
-          <h3>${i + 1}. ${esc(name)}</h3>
-          <div class="stat">${count} vote(s)</div>
-        </div>`).join("")
-    : '<p class="muted">Aucun vote pour cette manche.</p>';
-}
-
 function stageKeyOf(label){return label==="Top 12"?"top12":label==="Top 5"?"top5":"finale"}
 
 async function renderScreen(){
   $("screenTitle").textContent = "MISS FRANCE 2027";
   $("screenSub").textContent = db.announcement;
-  await Promise.all([renderOfficialScreen(), renderLiveVotes()]);
+  await renderOfficialScreen();
 }
 
 /* ---------- Espace organisateur ---------- */
