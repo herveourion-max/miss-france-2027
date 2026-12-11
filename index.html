@@ -100,7 +100,10 @@ function renderCandidates(){
   grid.innerHTML = candidates.map((candidate, index) => `
     <div class="candidate" onclick="openCandidate(${index})"
          style="cursor:pointer">
-      <div class="avatar">♛</div>
+      <img src="${candidate[2]}"
+           alt="${candidate[1]}"
+           onerror="this.style.display='none'"
+           style="width:75px;height:90px;object-fit:cover;border-radius:10px;">
       <div>
         <b>${candidate[1]}</b>
         <small>${candidate[0]}</small>
@@ -112,31 +115,27 @@ function renderCandidates(){
 
 function openCandidate(index){
   const candidate = candidates[index];
-
   const grid = document.getElementById("candidateGrid");
 
   grid.innerHTML = `
     <div class="panel" style="grid-column:1/-1">
       <button onclick="renderCandidates()">← Retour aux candidates</button>
+
       <div style="text-align:center;padding:25px">
-      
-${candidate[0] === "Alsace" ? `
-  <img src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg"
-       alt="Miss Alsace"
-       style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
-` : candidate[0] === "Aquitaine" ? `
-  <img src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio26982-7f358c-531761-0@1x.jpg"
-       alt="Miss Aquitaine"
-       style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
-` : `
-  <div class="crown" style="font-size:55px">♛</div>
-`}
+
+        <img src="${candidate[2]}"
+             alt="${candidate[1]}"
+             onerror="this.style.display='none'"
+             style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
+
         <h2>${candidate[1]}</h2>
         <p class="stat">${candidate[0]}</p>
-        <p class="muted">
-          Candidate régionale de Miss France 2027
-        </p>
-        <p>Portrait et informations personnelles à compléter.</p>
+
+        <p><b>Âge :</b> ${candidate[3]}</p>
+        <p><b>Taille :</b> ${candidate[4]}</p>
+        <p><b>Études :</b> ${candidate[5]}</p>
+        <p><b>Profession :</b> ${candidate[6]}</p>
+
       </div>
     </div>
   `;
