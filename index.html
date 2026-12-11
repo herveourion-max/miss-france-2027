@@ -451,6 +451,22 @@ async function isVotesValidated(stageKey){
   return !!(data && data.length);
 }
 
+function getDraft(stageKey){
+  try{ return JSON.parse(localStorage.getItem("mf27_draft_" + stageKey) || "[]"); }catch(e){ return []; }
+}
+function setDraft(stageKey, arr){
+  try{ localStorage.setItem("mf27_draft_" + stageKey, JSON.stringify(arr)); }catch(e){}
+}
+function maxVotesOf(stageKey){ return stageKey === "top12" ? 12 : stageKey === "top5" ? 5 : 3; }
+
+async function myServerVotes(stageKey){
+  const { data, error } = await window.missSupabase
+    .from("votes").select("candidate_name")
+    .eq("stage", stageKey).eq("guest_id", getGuestId());
+  if(error) throw error;
+  return data.map(v => v.candidate_name);
+}
+
 async function validateVotes(){
   if(!db.nick) return toast("Entrez d'abord votre pseudo.");
   const s = $("stage").value;
@@ -459,13 +475,28 @@ async function validateVotes(){
   if(await getVotesClosed()) return toast("Les votes sont clos.");
   if(await isVotesValidated(stageKey)) return toast("Vos votes sont déjà validés pour cette manche.");
 
-  const { data, error } = await window.missSupabase
-    .from("votes").select("candidate_name")
-    .eq("stage", stageKey).eq("guest_id", getGuestId());
-  if(error) return toast("Impossible de vérifier vos votes.");
-  if(!data.length) return toast("Choisissez au moins une candidate avant de valider.");
+  let server;
+  try{ server = await myServerVotes(stageKey); }
+  catch(e){ return toast("Impossible de vérifier vos votes."); }
 
-  if(!confirm("Valider vos " + data.length + " vote(s) pour le " + s + " ?\nVous ne pourrez plus les modifier.")) return;
+  const elig = await eligibleCandidates(s);
+  const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
+  const total = server.length + draft.length;
+
+  if(!total) return toast("Choisissez au moins une candidate avant de valider.");
+  if(total > maxVotesOf(stageKey)) return toast("Trop de candidates choisies.");
+
+  if(!confirm("Valider vos " + total + " vote(s) pour le " + s + " ?\nVous ne pourrez plus les modifier.")) return;
+
+  if(draft.length){
+    const { error } = await window.missSupabase.from("votes").insert(
+      draft.map(name => ({ guest_id: getGuestId(), guest_name: db.nick, stage: stageKey, candidate_name: name }))
+    );
+    if(error){
+      console.error(error);
+      return toast("Erreur lors de l'enregistrement des votes.");
+    }
+  }
 
   const { error: insError } = await window.missSupabase
     .from("vote_validations")
@@ -473,9 +504,10 @@ async function validateVotes(){
 
   if(insError){
     console.error(insError);
-    return toast("Erreur lors de la validation.");
+    return toast("Erreur lors de la validation. Réessayez.");
   }
 
+  setDraft(stageKey, []);
   toast("Vos votes sont validés !");
   await renderVote();
 }
@@ -497,21 +529,18 @@ async function eligibleCandidates(s){
 async function renderVote(){
   let s = $("stage").value;
   let stageKey = stageKeyOf(s);
-  let maxVotes = s === "Top 12" ? 12 : s === "Top 5" ? 5 : 3;
+  let maxVotes = maxVotesOf(stageKey);
 
-  $("stageHint").textContent = s === "Top 12"
+  $("stageHint").textContent = (s === "Top 12"
     ? "Choisissez jusqu'à " + maxVotes + " candidates."
     : s === "Top 5"
     ? "Choisissez jusqu'à " + maxVotes + " candidates parmi les 12 qualifiées."
-    : "Choisissez jusqu'à " + maxVotes + " candidates parmi les 5 finalistes.";
-  $("stageHint").textContent += " Cliquez sur « Valider mes votes » pour les verrouiller : ils ne pourront plus être modifiés.";
+    : "Choisissez jusqu'à " + maxVotes + " candidates parmi les 5 finalistes.")
+    + " Vous pouvez changer d'avis tant que vous n'avez pas cliqué sur « Valider mes votes »."
 
-  let {data, error} = await window.missSupabase
-    .from("votes")
-    .select("candidate_name, guest_id")
-    .eq("stage", stageKey);
-
-  if(error){
+  let server;
+  try{ server = await myServerVotes(stageKey); }
+  catch(e){
     $("voteStatus").textContent = "Impossible de charger les votes.";
     return;
   }
@@ -520,27 +549,25 @@ async function renderVote(){
   const elig = await eligibleCandidates(s);
   const validated = await isVotesValidated(stageKey);
 
-  let myVotes = data.filter(v => v.guest_id === getGuestId());
-  let selected = myVotes.map(v => v.candidate_name);
+  const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
+  setDraft(stageKey, draft);
+  const total = server.length + draft.length;
 
   $("voteList").innerHTML = elig.list.map(n => {
-    let already = selected.includes(n);
-    let limitReached = selected.length >= maxVotes;
+    const inServer = server.includes(n), inDraft = draft.includes(n);
     const info = candidates.find(c => c[1] === n);
     const photo = info
       ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(n)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">`
       : '<div class="avatar">♛</div>';
+    const disabled = closed || validated || inServer || (!inDraft && total >= maxVotes);
+    const label = inServer ? "✓ Sélectionnée" : inDraft ? "✓ Choisie · Retirer" : "Voter pour elle";
 
-    return `<div class="candidate">
+    return `<div class="candidate"${inServer || inDraft ? ' style="border-color:#e8c976;box-shadow:0 0 14px #d8b45e44"' : ""}>
       ${photo}
       <div style="flex:1">
         <b>${esc(n)}</b>
         <small>${esc(info ? info[0] : "")}</small>
-        <button type="button"
-          data-candidate="${encodeURIComponent(n)}"
-          ${already || limitReached || closed || validated ? "disabled" : ""}>
-          ${already ? "✓ Sélectionnée" : "Voter pour elle"}
-        </button>
+        <button type="button" data-candidate="${encodeURIComponent(n)}" ${disabled ? "disabled" : ""}>${label}</button>
       </div>
     </div>`;
   }).join("");
@@ -552,16 +579,18 @@ async function renderVote(){
       });
     });
 
-  $("validateVotesBtn").disabled = closed || validated || !selected.length;
+  $("validateVotesBtn").disabled = closed || validated || !total;
   $("validateVotesBtn").textContent = validated ? "✓ Votes validés" : "Valider mes votes";
 
   $("voteStatus").textContent = closed
     ? "Les votes sont clos."
     : validated
-    ? "✓ Vos votes sont validés pour cette manche (" + selected.length + " choisie(s))."
-    : elig.notice || (selected.length + " / " + maxVotes + " votes utilisés.");
+    ? "✓ Vos votes sont validés pour cette manche (" + total + " choisie(s))."
+    : elig.notice || (total + " / " + maxVotes + " choisies · pas encore validé.");
 }
 
+// Cliquer sur une candidate l'ajoute (ou la retire) du brouillon ;
+// les votes ne sont enregistrés qu'à la validation.
 async function castVote(stageKey, candidateName){
   if(!db.nick) return toast("Entrez d'abord votre pseudo.");
   if(await getVotesClosed()) return toast("Les votes sont clos.");
@@ -573,40 +602,22 @@ async function castVote(stageKey, candidateName){
     return toast("Cette candidate n'est pas sélectionnable à cette étape.");
   }
 
-  let maxVotes = stageKey === "top12" ? 12 :
-                 stageKey === "top5" ? 5 : 3;
+  let draft = getDraft(stageKey);
 
-  let {data, error} = await window.missSupabase
-    .from("votes")
-    .select("candidate_name")
-    .eq("stage", stageKey)
-    .eq("guest_id", getGuestId());
-
-  if(error) return toast("Impossible de vérifier vos votes.");
-
-  if(data.some(v => v.candidate_name === candidateName)){
-    return toast("Vous avez déjà choisi cette candidate.");
+  if(draft.includes(candidateName)){
+    draft = draft.filter(n => n !== candidateName);
+  } else {
+    let server;
+    try{ server = await myServerVotes(stageKey); }
+    catch(e){ return toast("Impossible de vérifier vos votes."); }
+    if(server.includes(candidateName)) return toast("Vous avez déjà choisi cette candidate.");
+    if(server.length + draft.length >= maxVotesOf(stageKey)){
+      return toast("Vous avez atteint votre limite de votes.");
+    }
+    draft.push(candidateName);
   }
 
-  if(data.length >= maxVotes){
-    return toast("Vous avez atteint votre limite de votes.");
-  }
-
-  let {error: insertError} = await window.missSupabase
-    .from("votes")
-    .insert({
-      guest_id: getGuestId(),
-      guest_name: db.nick,
-      stage: stageKey,
-      candidate_name: candidateName
-    });
-
-  if(insertError){
-    toast("Erreur lors de l'enregistrement.");
-    return;
-  }
-
-  toast("Vote enregistré !");
+  setDraft(stageKey, draft);
   await renderVote();
 }
 
@@ -1402,6 +1413,7 @@ async function resetData(){
   db.predictions = {};
   db.points = {};
   persist();
+  ["top12","top5","finale"].forEach(k => setDraft(k, []));
 
   toast("Toute la soirée a été réinitialisée !");
   location.reload();
