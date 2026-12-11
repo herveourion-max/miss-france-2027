@@ -152,6 +152,27 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .winner-photo{width:min(60vw,320px);max-height:60vh;object-fit:cover;border-radius:20px;border:3px solid var(--gold2);box-shadow:0 0 40px #b58b3b88;margin:14px auto;display:block}
 .winner-name{font:clamp(34px,9vw,84px) Georgia,serif;color:var(--gold2);margin:8px 0}
 .winner-region{font-size:clamp(20px,4vw,40px);color:var(--gold);margin:0 0 8px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:14px 0 22px}
+.pod{flex:1;max-width:260px;text-align:center;border:1px solid var(--gold);border-radius:16px 16px 0 0;padding:14px 8px;background:linear-gradient(180deg,#3a2c10,#14100a)}
+.pod.p1{min-height:210px;box-shadow:0 0 30px #d8b45e66}.pod.p2{min-height:170px}.pod.p3{min-height:140px}
+.medal{font-size:clamp(34px,6vw,60px);line-height:1.1}
+.pname{font:700 clamp(16px,2.6vw,28px) Georgia,serif;color:var(--gold2);word-break:break-word}
+.ppts{font-size:clamp(14px,2vw,22px);color:var(--muted);margin-top:4px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;text-align:left}
+.chip{border:1px solid #3a3020;border-radius:12px;padding:8px 10px;background:#111;transition:all .5s}
+.chip small{display:block;color:var(--muted);font-size:11px}
+.chip b{font-size:14px}
+.chip.out{opacity:.28;filter:grayscale(1)}
+.chip.q12{border-color:var(--gold);background:#2a2110}
+.chip.q5{border-color:var(--gold2);background:linear-gradient(135deg,#6b5018,#2a2110);box-shadow:0 0 12px #d8b45e66}
+.chip.win{background:linear-gradient(135deg,#f1d78f,#b78a35);color:#171107;box-shadow:0 0 26px #f2dda0;transform:scale(1.06)}
+.chip.win small{color:#3a2c10}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;text-align:left}
+.stat-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:#111}
+.stat-emoji{font-size:30px}
+.winner-pred{font-size:clamp(15px,2.4vw,24px);color:var(--gold2);margin:8px 12px}
+@keyframes glow{from{box-shadow:0 0 30px #d8b45e44}to{box-shadow:0 0 80px #f2dda0aa}}
+.winner{animation:glow 2.4s ease-in-out infinite alternate}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
 .opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
@@ -196,8 +217,10 @@ window.missSupabase = window.supabase.createClient(
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
-<div style="text-align:left;margin-top:10px"><h2>Les miss sélectionnées</h2><div id="screenSelected"></div></div>
-<div style="text-align:left;margin-top:26px"><h2>Points des participants</h2><div id="screenRanking"></div></div>
+<div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
+<div style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
+<div style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
+<div style="text-align:left;margin-top:26px"><h2>Les miss sélectionnées</h2><div id="screenSelected"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
@@ -809,7 +832,14 @@ async function computeScoring(){
     return {name:winner, region:regionOf(winner), voters, points:voters.length * POINTS.pronostic, each:POINTS.pronostic};
   })()] : [];
 
-  return {guests:list, byStage, closed, winner};
+  const votesBy = {top12:{}, top5:{}, finale:{}}, voterCount = {top12:0, top5:0, finale:0};
+  guests.forEach(g => ["top12","top5","finale"].forEach(k => {
+    if(g.picks[k].size){ voterCount[k]++; g.picks[k].forEach(n => { votesBy[k][n] = (votesBy[k][n] || 0) + 1; }); }
+  }));
+  const predCounts = {};
+  guests.forEach(g => { if(g.pred) predCounts[g.pred] = (predCounts[g.pred] || 0) + 1; });
+
+  return {guests:list, byStage, closed, winner, votesBy, voterCount, predCounts};
 }
 
 /* ---------- Classement général ---------- */
@@ -893,14 +923,105 @@ function selectedHtml(sc){
   return html;
 }
 
-function winnerBannerHtml(name){
+function podiumHtml(sc){
+  const top = sc.guests.filter(g => g.total > 0).slice(0, 3);
+  if(!top.length) return '<p class="muted">Le podium apparaîtra dès les premiers points.</p>';
+  const meds = ["🥇","🥈","🥉"], cls = ["p1","p2","p3"];
+  const cell = i => top[i]
+    ? `<div class="pod ${cls[i]}"><div class="medal">${meds[i]}</div><div class="pname">${esc(top[i].name)}</div><div class="ppts">${pts(top[i].total)}</div></div>`
+    : "";
+  return `<div class="podium">${cell(1)}${cell(0)}${cell(2)}</div>`;
+}
+
+function wallHtml(sc){
+  const q12 = sc.byStage.top12.map(r => r.name), q5 = sc.byStage.top5.map(r => r.name), w = sc.winner;
+  const active = q12.length > 0;
+  const chips = candidates.map(c => {
+    const n = c[1];
+    const cls = !active ? "" : (w && n === w) ? "win" : q5.includes(n) ? "q5" : q12.includes(n) ? "q12" : "out";
+    return `<div class="chip ${cls}"><small>${esc(c[0])}</small><b>${esc(n)}</b></div>`;
+  }).join("");
+  return `<div class="wall">${chips}</div>
+    <p class="muted" style="margin-top:10px">${active ? "Qualifiée Top 12 · <span style='color:#f2dda0'>Qualifiée Top 5</span> · ♛ Gagnante" : "Les 31 candidates : les qualifiées s'illumineront au fil de la soirée."}</p>`;
+}
+
+function statsList(sc){
+  const out = [];
+  const pct = (n, k) => sc.voterCount[k] ? Math.round(n * 100 / sc.voterCount[k]) : 0;
+  [["top12","Top 12"],["top5","Top 5"]].forEach(([k, label]) => {
+    const q = sc.byStage[k].map(r => r.name);
+    if(!q.length || !sc.voterCount[k]) return;
+    const cnt = n => sc.votesBy[k][n] || 0;
+    const sorted = [...q].sort((a, b) => cnt(b) - cnt(a));
+    const fav = sorted[0], sur = sorted[sorted.length - 1];
+    out.push(["⭐", `${label} : <b>${esc(fav)}</b> était la plus plébiscitée, choisie par ${pct(cnt(fav), k)} % des invités.`]);
+    if(sur !== fav){
+      out.push(["😮", `${label} : la surprise, <b>${esc(sur)}</b> ${cnt(sur) === 0 ? "est qualifiée alors que personne ne l'avait choisie !" : "est qualifiée avec seulement " + cnt(sur) + " vote" + (cnt(sur) > 1 ? "s" : "") + " d'invités."}`]);
+    }
+    const missed = Object.keys(sc.votesBy[k]).filter(n => !q.includes(n)).sort((a, b) => cnt(b) - cnt(a))[0];
+    if(missed) out.push(["💔", `${label} : <b>${esc(missed)}</b> n'est pas qualifiée, pourtant choisie par ${pct(cnt(missed), k)} % des invités.`]);
+  });
+  const bestQ = Math.max(0, ...sc.guests.map(g => g.quiz));
+  if(bestQ > 0){
+    const names = sc.guests.filter(g => g.quiz === bestQ).map(g => esc(g.name)).join(", ");
+    out.push(["🧠", `Meilleur score au quiz : <b>${names}</b> (${pts(bestQ)}).`]);
+  }
+  if(sc.closed && sc.winner){
+    const fav = Object.entries(sc.predCounts).sort((a, b) => b[1] - a[1])[0];
+    if(fav){
+      out.push(["🔮", `Favorite des pronostics : <b>${esc(fav[0])}</b>, choisie par ${fav[1]} invité${fav[1] > 1 ? "s" : ""}` +
+        (fav[0] === sc.winner ? " … et c'est elle qui gagne !" : " … mais ce n'est pas elle qui gagne !")]);
+    }
+  }
+  return out;
+}
+
+function statsHtml(sc){
+  const list = statsList(sc);
+  if(!list.length) return '<p class="muted">Les stats de la soirée apparaîtront après les premières annonces.</p>';
+  return `<div class="stats">${list.map(([e, t]) => `<div class="stat-card"><span class="stat-emoji">${e}</span><span>${t}</span></div>`).join("")}</div>`;
+}
+
+let confettiFor = null;
+function launchConfetti(){
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas");
+  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998";
+  cv.width = innerWidth; cv.height = innerHeight;
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const cols = ["#f2dda0","#d8b45e","#b78a35","#fff3c4","#ffffff"];
+  const ps = Array.from({length:180}, () => ({
+    x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * 0.6,
+    w:6 + Math.random() * 7, h:10 + Math.random() * 10,
+    vy:2 + Math.random() * 4, vx:-1.5 + Math.random() * 3,
+    r:Math.random() * 6.28, vr:-0.2 + Math.random() * 0.4,
+    c:cols[Math.floor(Math.random() * cols.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if(t - t0 < 7000) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+
+function winnerBannerHtml(name, sc){
   const info = candidates.find(c => c[1] === name);
+  const guessers = (sc.byStage.pronostic[0] && sc.byStage.pronostic[0].voters) || [];
   return `<div class="winner">
     <div class="winner-crown">♛</div>
     <p class="winner-kicker">MISS FRANCE 2027</p>
     ${info ? `<img class="winner-photo" src="${esc(info[2])}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
     <h2 class="winner-name">${esc(name)}</h2>
     <p class="winner-region">${esc(info ? info[0] : "")}</p>
+    <p class="winner-pred">${guessers.length
+      ? "🔮 " + guessers.length + " invité" + (guessers.length > 1 ? "s" : "") + " avaient pronostiqué la gagnante : " + esc(guessers.join(", ")) + " (+10 pts chacun) !"
+      : "🔮 Personne n'avait pronostiqué la gagnante !"}</p>
     <p class="muted">Les votes sont clos · Félicitations à la gagnante !</p>
   </div>`;
 }
@@ -909,7 +1030,14 @@ async function renderOfficialScreen(){
   const box = $("officialResultsDisplay");
   try{
     const sc = await computeScoring();
-    $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner) : "";
+    $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner, sc) : "";
+    if(sc.closed && sc.winner && confettiFor !== sc.winner && !$("ecran").classList.contains("hidden")){
+      confettiFor = sc.winner;
+      launchConfetti();
+    }
+    $("screenPodium").innerHTML = podiumHtml(sc);
+    $("screenWall").innerHTML = wallHtml(sc);
+    $("screenStats").innerHTML = statsHtml(sc);
     $("screenSelected").innerHTML = selectedHtml(sc);
     $("screenRanking").innerHTML = sc.guests.length
       ? leaderboardHtml(sc.guests, "screen-tbl")
