@@ -87,11 +87,20 @@ function openCandidate(index){
     <div class="panel" style="grid-column:1/-1">
       <button onclick="renderCandidates()">← Retour aux candidates</button>
       <div style="text-align:center;padding:25px">
-        <img
-  src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg"
-  alt="Miss Alsace"
-  style="width:230px;max-width:100%;border-radius:15px;object-fit:cover;margin:20px auto;"
->
+      
+Herve O <herve.ourion@gmail.com>
+10:18 (il y a 0 minute)
+À moi
+
+${candidate[0] === "Alsace" ? `
+  <img
+    src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg"
+    alt="Miss Alsace"
+    style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;"
+  >
+` : `
+  <div class="crown" style="font-size:55px">♛</div>
+`}
         <h2>${candidate[1]}</h2>
         <p class="stat">${candidate[0]}</p>
         <p class="muted">
