@@ -185,8 +185,9 @@ window.missSupabase = window.supabase.createClient(
 </select>
 
 <label>Nom de la candidate</label>
-<input id="officialCandidate" placeholder="Nom de la candidate">
-
+<select id="officialCandidate">
+  <option value="">Choisir une candidate</option>
+</select>
 <button class="primary" onclick="publishOfficialResult()">
   PUBLIER LE RÉSULTAT OFFICIEL
 </button>
@@ -335,8 +336,7 @@ async function enterGuestSite(){
   document.body.classList.remove("locked");
 }
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
-function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction();if(tab==="admin")fillOfficialCandidates()}document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function saveNick(){let n=document.getElementById("nickname").value.trim();if(!n)return toast("Choisissez un pseudo.");db.nick=n;persist();toast("Bienvenue "+n+" !")}
 function getGuestId(){
   let id = localStorage.getItem("mf27_guest_id");
@@ -732,7 +732,19 @@ async function adminLogin(){
   toast("Connexion administrateur réussie !");
   renderAdmin();
 }function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
-async function publishOfficialResult(){
+function fillOfficialCandidates(){
+  const select = document.getElementById("officialCandidate");
+
+  select.innerHTML = '<option value="">Choisir une candidate</option>';
+
+  candidates.forEach(candidate => {
+    const option = document.createElement("option");
+    option.value = candidate[1];
+    option.textContent = candidate[1];
+    select.appendChild(option);
+  });
+}
+  async function publishOfficialResult(){
   const candidate = document.getElementById("officialCandidate").value.trim();
   const stage = document.getElementById("officialStage").value;
   const message = document.getElementById("officialResultMessage");
