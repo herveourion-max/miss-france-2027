@@ -134,8 +134,23 @@ body.locked > footer {
   color:#ff9999 !important;
   min-height:24px;
 }
-</style></head>
+
+/* TABLEAUX (résultats officiels, classement) */
+.tbl-wrap{overflow-x:auto;margin:10px 0 22px}
+table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+.tbl th{color:var(--gold2);font:600 13px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid var(--gold);padding:10px 8px}
+.tbl td{padding:10px 8px;border-bottom:1px solid #3a3020;vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:#ffffff08}
+.tbl .num{text-align:center;white-space:nowrap}
+.tbl .names{color:var(--muted);font-size:13px;margin-top:3px}
+.tbl tr.top td{color:var(--gold2);font-weight:700}
+.screen-tbl{font-size:clamp(15px,2.2vw,22px)}
+.admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
+.opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
+.opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body class="locked">
 <script>
 window.missSupabase = window.supabase.createClient(
@@ -152,10 +167,10 @@ window.missSupabase = window.supabase.createClient(
     <input id="guestPassword" type="password" placeholder="Mot de passe de la soirée" autocomplete="current-password">
     <button class="primary" onclick="enterGuestSite()">ENTRER DANS LA SOIRÉE</button>
     <p id="gateError" class="gate-error"></p>
-    <p style="font-size:12px;letter-spacing:2px">✦ NOIR & OR · ÉDITION 2027 ✦</p>
+    <p style="font-size:12px;letter-spacing:2px">✦ NOIR &amp; OR · ÉDITION 2027 ✦</p>
   </div>
 </div>
-<header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR & OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
+<header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
 <button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
 </nav>
@@ -170,31 +185,31 @@ window.missSupabase = window.supabase.createClient(
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p id="voteStatus" class="muted"></p></div></section>
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne.</p><select id="prediction"></select><button class="primary" onclick="savePrediction()">Enregistrer mon pronostic</button><p id="predictionStatus" class="muted"></p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div></section>
-<section id="classement" class="view hidden"><div class="panel"><h2>Classement des invités</h2><p class="muted">Les points sont attribués aux pronostics et au quiz dans cette version locale.</p><div id="leaderboard"></div></div></section>
-<section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p><div id="screenResults" class="grid"></div><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></div></section>
-<h3 style="color:#f2dda0;margin-top:30px">
-  RÉSULTATS OFFICIELS
-</h3>
-<div id="officialResultsDisplay" class="grid"></div>
-  <h3 style="color:#f2dda0;margin-top:30px">RÉSULTATS OFFICIELS</h3>
-<div id="officialResultsDisplay" class="grid"></div>
-  <section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2><p class="muted">Démo locale : cet accès n'est pas sécurisé pour un événement public.</p><label>Code organisateur de démonstration</label><input id="pin" type="password" placeholder="Code (démo : 2027)"><button onclick="adminLogin()">Déverrouiller</button><div id="adminControls" class="hidden"><h3>Contrôle des manches</h3><label>Manche active</label><select id="adminStage"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><label>Annonce affichée sur l'écran</label><input id="announcement" placeholder="Ex. Le Top 12 est annoncé !"><button class="primary" onclick="updateAnnouncement()">Mettre à jour l'écran</button><h3>Résultats de la manche</h3><div id="adminResults"></div><button onclick="exportData()">Exporter les données (JSON)</button><button onclick="resetData()">Réinitialiser la démo</button></div></div></section>
-<h3>Publication des résultats officiels</h3>
-
-<label>Étape de l'élection</label>
-<select id="officialStage">
-  <option value="top12">Qualification au Top 12</option>
-  <option value="top5">Qualification au Top 5</option>
-  <option value="finale">Résultat final</option>
-</select>
-
-<label>Nom de la candidate</label>
+<section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bonne réponse au quiz = 0,5 pt. Les points des votes sont comptés après la publication des résultats officiels.</p><div id="leaderboard"></div></div></section>
+<section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
+<div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
+<div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
+<p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
+<section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2>
+<div id="adminLoginBox"><p class="muted">Accès réservé à l'organisateur : connectez-vous avec le compte administrateur.</p>
+<label for="adminEmail">E-mail administrateur</label><input id="adminEmail" type="email" autocomplete="username">
+<label for="adminPassword">Mot de passe administrateur</label><input id="adminPassword" type="password" autocomplete="current-password">
+<button class="primary" onclick="adminLogin()">Se connecter</button></div>
+<div id="adminControls" class="hidden">
+<div class="row"><span id="adminWho" class="pill"></span><button onclick="adminLogout()">Se déconnecter</button></div>
+<h3>Contrôle des manches</h3><label for="adminStage">Manche active</label><select id="adminStage" onchange="renderAdmin()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select>
+<label for="announcement">Annonce affichée sur l'écran</label><input id="announcement" placeholder="Ex. Le Top 12 est annoncé !"><button class="primary" onclick="updateAnnouncement()">Mettre à jour l'écran</button>
+<h3>Votes de la manche</h3><div id="adminResults"></div>
+<div class="admin-box"><h3>Publication des résultats officiels</h3>
+<p class="muted">Sélectionnez les candidates qualifiées puis publiez : le Grand écran et le classement sont mis à jour automatiquement.</p>
+<label for="officialStage">Étape de l'élection</label>
+<select id="officialStage" onchange="fillOfficialCandidates()"><option value="top12">Qualifiées au Top 12 (12 candidates)</option><option value="top5">Qualifiées au Top 5 (5 candidates)</option><option value="finale">Gagnante finale (1 candidate)</option></select>
+<p id="officialHint" class="muted"></p><p id="officialCounter" class="pill"></p>
 <div id="officialCandidatesList"></div>
-<button class="primary" onclick="publishOfficialResult()">
-  PUBLIER LE RÉSULTAT OFFICIEL
-</button>
-
-<div id="officialResultMessage"></div>
+<div class="row"><button class="primary" onclick="publishOfficialResult()">PUBLIER LE RÉSULTAT OFFICIEL</button><button onclick="clearOfficialStage()">Retirer les résultats de cette étape</button></div>
+<p id="officialResultMessage" class="muted"></p></div>
+<div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
+</div></div></section>
 </main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="toast"></div>
 <script>
 const candidates = [
@@ -308,9 +323,25 @@ function openCandidate(index){
     </div>
   `;
 }
+
+/* ---------- Outils ---------- */
+const $ = id => document.getElementById(id);
+const POINTS = {top12:1, top5:2, finale:5, quiz:0.5};
+const OFFICIAL_MAX = {top12:12, top5:5, finale:1};
+const STAGES = [
+  ["top12","Top 12","1 point par bonne candidate"],
+  ["top5","Top 5","2 points par bonne candidate"],
+  ["finale","Gagnante finale","5 points pour la bonne gagnante"]
+];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(n){return Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",")}
+function pts(n){return fmt(n)+(n>1?" pts":" pt")}
+function regionOf(name){const c=candidates.find(x=>x[1]===name);return c?c[0]:"—"}
+
+/* ---------- Accès invités ---------- */
 async function enterGuestSite(){
-  const password = document.getElementById("guestPassword").value;
-  const errorBox = document.getElementById("gateError");
+  const password = $("guestPassword").value;
+  const errorBox = $("gateError");
 
   if(!password){
     errorBox.textContent = "Veuillez saisir le mot de passe.";
@@ -330,16 +361,35 @@ async function enterGuestSite(){
   }
 
   sessionStorage.setItem("mf27_guest_access", "ok");
-  document.getElementById("guestGate").style.display = "none";
+  $("guestGate").style.display = "none";
   document.body.classList.remove("locked");
 }
-  if(sessionStorage.getItem("mf27_guest_access") === "ok"){
-  document.getElementById("guestGate").style.display = "none";
+if(sessionStorage.getItem("mf27_guest_access") === "ok"){
+  $("guestGate").style.display = "none";
   document.body.classList.remove("locked");
 }
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
-function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction();if(tab==="admin")fillOfficialCandidates()}document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-function saveNick(){let n=document.getElementById("nickname").value.trim();if(!n)return toast("Choisissez un pseudo.");db.nick=n;persist();toast("Bienvenue "+n+" !")}
+$("guestPassword").addEventListener("keydown", e => { if(e.key === "Enter") enterGuestSite(); });
+
+/* ---------- Navigation ---------- */
+function toast(s){let t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function show(tab){
+  document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
+  $(tab).classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+  if(tab==="vote")renderVote();
+  if(tab==="classement")renderLeaderboard();
+  if(tab==="ecran")renderScreen();
+  if(tab==="pronostics")renderPrediction();
+  if(tab==="admin")refreshAdminState();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+
+function saveNick(){
+  let n=$("nickname").value.trim();
+  if(!n)return toast("Choisissez un pseudo.");
+  db.nick=n;persist();toast("Bienvenue "+n+" !");
+  checkQuizParticipation();
+}
 function getGuestId(){
   let id = localStorage.getItem("mf27_guest_id");
   if(!id){
@@ -348,46 +398,8 @@ function getGuestId(){
   }
   return id;
 }
-renderCandidates();
-if(db.nick){
-  document.getElementById("nickname").value=db.nick;
-}
 
-if(db.nick){
-  window.missSupabase
-    .from("quiz_participants")
-    .select("guest_name")
-    .eq("guest_name", db.nick)
-    .maybeSingle()
-    .then(({data, error}) => {
-      if(error){
-        document.getElementById("quizResult").textContent =
-          "Impossible de vérifier votre participation.";
-        return;
-      }
-
-      if(data){
-        qi = quiz.length;
-        document.getElementById("question").textContent =
-          "Vous avez déjà participé au quiz.";
-        document.getElementById("answers").innerHTML = "";
-        document.getElementById("quizResult").textContent =
-          "Une seule participation est autorisée par pseudo.";
-      } else {
-        nextQuiz();
-      }
-    });
-} else {
-  nextQuiz();
-}
-
-setInterval(() => {
-  const screen = document.getElementById("ecran");
-
-  if(!screen.classList.contains("hidden")){
-    renderScreen();
-  }
-}, 5000);function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
+function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
 
 async function renderVote(){
   let s = document.getElementById("stage").value;
@@ -480,9 +492,10 @@ async function castVote(stageKey, candidateName){
   await renderVote();
 }
 
+/* ---------- Pronostic ---------- */
 async function renderPrediction(){
-  const select = document.getElementById("prediction");
-  const status = document.getElementById("predictionStatus");
+  const select = $("prediction");
+  const status = $("predictionStatus");
 
   const { data, error } = await window.missSupabase
     .from("candidates")
@@ -494,8 +507,7 @@ async function renderPrediction(){
     return;
   }
 
-  select.innerHTML =
-    '<option value="">Choisissez votre gagnante</option>';
+  select.innerHTML = '<option value="">Choisissez votre gagnante</option>';
 
   data.forEach(candidate => {
     const option = document.createElement("option");
@@ -504,10 +516,17 @@ async function renderPrediction(){
     select.appendChild(option);
   });
 
-  if(db.predictions[db.nick]){
-    select.value = db.predictions[db.nick];
-    status.textContent =
-      "Pronostic enregistré : " + db.predictions[db.nick];
+  // Le pronostic est relu depuis la base (et non depuis le stockage local),
+  // afin qu'il disparaisse bien après une réinitialisation.
+  const { data: mine } = await window.missSupabase
+    .from("guest_predictions")
+    .select("predicted_winner")
+    .eq("guest_id", getGuestId())
+    .limit(1);
+
+  if(mine && mine.length){
+    select.value = mine[0].predicted_winner;
+    status.textContent = "Pronostic enregistré : " + mine[0].predicted_winner;
   } else {
     status.textContent = "";
   }
@@ -518,12 +537,12 @@ async function savePrediction(){
     return toast("Entrez d'abord votre pseudo.");
   }
 
-  const candidate = document.getElementById("prediction").value;
+  const candidate = $("prediction").value;
 
   if(!candidate){
     return toast("Choisissez une candidate.");
   }
-let quiz
+
   const guestId = getGuestId();
 
   const { error } = await window.missSupabase
@@ -543,117 +562,251 @@ let quiz
   db.predictions[db.nick] = candidate;
   persist();
 
-  document.getElementById("predictionStatus").textContent =
-    "Pronostic enregistré : " + candidate;
-
+  $("predictionStatus").textContent = "Pronostic enregistré : " + candidate;
   toast("Pronostic enregistré !");
 }
-function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
 
-async function answerQuiz(i){
-  if(qi >= quiz.length) return;
-  let q = quiz[qi % quiz.length];
+/* ---------- Quiz (0,5 point par bonne réponse) ---------- */
+let answering = false;
 
-  if(i === q[2]){
-    const guestId = getGuestId();
-    const guestName = db.nick || "Invité";
-
-    const { data, error } = await window.missSupabase
-      .from("quiz_scores")
-      .select("points")
-      .eq("guest_id", guestId)
-      .maybeSingle();
-
-    if(error){
-      document.getElementById("quizResult").textContent =
-        "Erreur lors de l'enregistrement des points.";
-      return;
-    }
-
-    const newPoints = (data?.points || 0) + 10;
-
-    const { error: saveError } = await window.missSupabase
-      .from("quiz_scores")
-      .upsert({
-        guest_id: guestId,
-        guest_name: guestName,
-        points: newPoints,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "guest_id" });
-
-    if(saveError){
-      document.getElementById("quizResult").textContent =
-        "Impossible d'enregistrer les points.";
-      return;
-    }
-
-    db.points[guestName] = newPoints;
-    persist();
-
-    document.getElementById("quizResult").textContent =
-      "Bonne réponse ! +10 points";
-  } else {
-    document.getElementById("quizResult").textContent =
-      "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
+function nextQuiz(){
+  if(qi >= quiz.length){
+    $("question").textContent = "Vous avez terminé le quiz.";
+    $("answers").innerHTML = "";
+    return;
   }
-
- qi++;
-
-if(qi >= quiz.length){
-  const guestName = db.nick || "Invité";
-
-  const { error } = await window.missSupabase
-    .from("quiz_participants")
-    .insert({ guest_name: guestName });
-
-  if(error){
-    document.getElementById("quizResult").textContent =
-      "Quiz terminé, mais impossible d'enregistrer la participation.";
-  } else {
-    document.getElementById("quizResult").textContent =
-      "Bravo ! Quiz terminé. Votre participation est enregistrée.";
-  }
+  let q = quiz[qi];
+  $("question").textContent = q[0];
+  $("answers").innerHTML = q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${esc(a)}</button>`).join("");
+  $("quizResult").textContent = "Question " + (qi+1) + " / " + quiz.length;
 }
-}
- 
-async function renderLeaderboard(){
-  const container = document.getElementById("leaderboard");
 
-  container.innerHTML =
-    '<p class="muted">Chargement du classement...</p>';
+async function checkQuizParticipation(){
+  if(!db.nick){ nextQuiz(); return; }
 
   const { data, error } = await window.missSupabase
-    .from("quiz_scores")
-    .select("guest_name, points")
-    .order("points", { ascending: false });
+    .from("quiz_participants")
+    .select("guest_name")
+    .eq("guest_name", db.nick)
+    .limit(1);
 
   if(error){
-    container.innerHTML =
-      '<p class="muted">Impossible de charger le classement.</p>';
+    $("quizResult").textContent = "Impossible de vérifier votre participation.";
     return;
   }
 
-  container.innerHTML = data.length
-    ? data.map((row, i) =>
-        `<div class="row">
-          <b>${i + 1}. ${row.guest_name}</b>
-          <span class="stat">${row.points} pts</span>
-        </div>`
-      ).join("")
-    : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé au quiz.</p>';
-}  
-async function renderScreen(){
-  const title = document.getElementById("screenTitle");
-  const sub = document.getElementById("screenSub");
-  const results = document.getElementById("screenResults");
+  if(data && data.length){
+    qi = quiz.length;
+    $("question").textContent = "Vous avez déjà participé au quiz.";
+    $("answers").innerHTML = "";
+    $("quizResult").textContent = "Une seule participation est autorisée par pseudo.";
+  } else {
+    nextQuiz();
+  }
+}
 
-  const selectedStage = document.getElementById("stage").value;
+async function answerQuiz(i){
+  if(answering || qi >= quiz.length) return;
+  if(!db.nick) return toast("Entrez d'abord votre pseudo.");
 
-const stage = selectedStage === "Top 12" ? "top12" :
-              selectedStage === "Top 5" ? "top5" : "finale";
+  answering = true;
+  document.querySelectorAll("#answers button").forEach(b => b.disabled = true);
 
-  sub.textContent = db.announcement;
-  results.innerHTML = '<p class="muted">Chargement des votes...</p>';
+  try{
+    let q = quiz[qi];
+
+    if(i === q[2]){
+      const guestId = getGuestId();
+      const guestName = db.nick;
+
+      const { data, error } = await window.missSupabase
+        .from("quiz_scores")
+        .select("points")
+        .eq("guest_id", guestId)
+        .maybeSingle();
+
+      if(error){
+        $("quizResult").textContent = "Erreur lors de l'enregistrement des points.";
+        document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
+        return;
+      }
+
+      const newPoints = Number(data?.points || 0) + POINTS.quiz;
+
+      const { error: saveError } = await window.missSupabase
+        .from("quiz_scores")
+        .upsert({
+          guest_id: guestId,
+          guest_name: guestName,
+          points: newPoints,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "guest_id" });
+
+      if(saveError){
+        console.error(saveError);
+        $("quizResult").textContent = "Impossible d'enregistrer les points.";
+        document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
+        return;
+      }
+
+      db.points[guestName] = newPoints;
+      persist();
+
+      $("quizResult").textContent = "Bonne réponse ! +" + fmt(POINTS.quiz) + " point";
+    } else {
+      $("quizResult").textContent = "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
+    }
+
+    qi++;
+
+    if(qi >= quiz.length){
+      const { error } = await window.missSupabase
+        .from("quiz_participants")
+        .insert({ guest_name: db.nick });
+
+      $("quizResult").textContent = error
+        ? "Quiz terminé, mais impossible d'enregistrer la participation."
+        : "Bravo ! Quiz terminé. Votre participation est enregistrée.";
+    }
+  } finally {
+    answering = false;
+  }
+}
+
+/* ---------- Calcul des points ---------- */
+async function fetchAll(table, cols, orderCol){
+  const size = 1000;
+  let all = [], useOrder = !!orderCol;
+  for(let from = 0; ; from += size){
+    let q = window.missSupabase.from(table).select(cols);
+    if(useOrder) q = q.order(orderCol);
+    const { data, error } = await q.range(from, from + size - 1);
+    if(error){
+      if(useOrder && from === 0){ useOrder = false; from = -size; continue; }
+      throw error;
+    }
+    all = all.concat(data);
+    if(data.length < size) break;
+  }
+  return all;
+}
+
+// Retourne le classement des invités et, pour chaque candidate officielle,
+// la liste des invités qui ont voté juste.
+async function computeScoring(){
+  const [votes, preds, quizRows, results] = await Promise.all([
+    fetchAll("votes", "guest_id,guest_name,stage,candidate_name", "id"),
+    fetchAll("guest_predictions", "guest_id,guest_name,predicted_winner"),
+    fetchAll("quiz_scores", "guest_id,guest_name,points"),
+    fetchAll("contest_results", "stage,candidate_name")
+  ]);
+
+  const official = {top12:[], top5:[], finale:[]};
+  results.forEach(r => { if(official[r.stage] && !official[r.stage].includes(r.candidate_name)) official[r.stage].push(r.candidate_name); });
+
+  const guests = new Map();
+  const get = (id, name) => {
+    if(!guests.has(id)) guests.set(id, {id, name:"Invité", picks:{top12:new Set(), top5:new Set(), finale:new Set()}, quiz:0});
+    const g = guests.get(id);
+    if(name) g.name = name;
+    return g;
+  };
+
+  votes.forEach(v => { if(v.guest_id && get(v.guest_id, v.guest_name).picks[v.stage]) get(v.guest_id, v.guest_name).picks[v.stage].add(v.candidate_name); });
+  // Le pronostic de la gagnante compte comme un choix pour la finale.
+  preds.forEach(p => { if(p.guest_id && p.predicted_winner) get(p.guest_id, p.guest_name).picks.finale.add(p.predicted_winner); });
+  quizRows.forEach(r => { if(r.guest_id) get(r.guest_id, r.guest_name).quiz = Number(r.points) || 0; });
+
+  const list = [...guests.values()].map(g => {
+    const hit = k => official[k].filter(n => g.picks[k].has(n)).length;
+    const h12 = hit("top12"), h5 = hit("top5"), hF = hit("finale") > 0 ? 1 : 0;
+    const p12 = h12 * POINTS.top12, p5 = h5 * POINTS.top5, pF = hF * POINTS.finale;
+    return {name:g.name, h12, h5, hF, p12, p5, pF, quiz:g.quiz, total:p12 + p5 + pF + g.quiz};
+  });
+  list.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
+
+  const byStage = {};
+  STAGES.forEach(([key]) => {
+    byStage[key] = official[key].map(name => {
+      const voters = [...guests.values()].filter(g => g.picks[key].has(name)).map(g => g.name)
+        .sort((a, b) => a.localeCompare(b, "fr"));
+      return {name, region:regionOf(name), voters, points:voters.length * POINTS[key], each:POINTS[key]};
+    }).sort((a, b) => a.region.localeCompare(b.region, "fr"));
+  });
+
+  return {guests:list, byStage};
+}
+
+/* ---------- Classement général ---------- */
+async function renderLeaderboard(){
+  const container = $("leaderboard");
+  container.innerHTML = '<p class="muted">Chargement du classement...</p>';
+
+  let sc;
+  try{ sc = await computeScoring(); }
+  catch(e){
+    console.error(e);
+    container.innerHTML = '<p class="muted">Impossible de charger le classement.</p>';
+    return;
+  }
+
+  if(!sc.guests.length){
+    container.innerHTML = '<p class="muted">Le classement apparaîtra lorsque les invités auront voté ou participé au quiz.</p>';
+    return;
+  }
+
+  let rank = 0, prev = null;
+  const rows = sc.guests.map((g, i) => {
+    if(g.total !== prev){ rank = i + 1; prev = g.total; }
+    return `<tr class="${rank===1&&g.total>0?"top":""}">
+      <td class="num">${rank}</td>
+      <td>${esc(g.name)}</td>
+      <td class="num">${fmt(g.p12)}</td>
+      <td class="num">${fmt(g.p5)}</td>
+      <td class="num">${fmt(g.pF)}</td>
+      <td class="num">${fmt(g.quiz)}</td>
+      <td class="num"><b>${fmt(g.total)}</b></td>
+    </tr>`;
+  }).join("");
+
+  container.innerHTML = `<div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th class="num">#</th><th>Invité</th><th class="num">Top 12</th><th class="num">Top 5</th><th class="num">Gagnante</th><th class="num">Quiz</th><th class="num">Total</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- Grand écran ---------- */
+function officialTablesHtml(sc){
+  let html = "";
+  STAGES.forEach(([key, label, rule]) => {
+    const rows = sc.byStage[key];
+    if(!rows.length) return;
+    html += `<h3>♛ ${esc(label)} <span class="muted" style="font-size:14px">· ${esc(rule)}</span></h3>
+      <div class="tbl-wrap"><table class="tbl screen-tbl">
+      <thead><tr><th>Région</th><th>Candidate</th><th>Invités ayant correctement voté</th><th class="num">Points attribués</th></tr></thead><tbody>` +
+      rows.map(r => `<tr>
+        <td>${esc(r.region)}</td>
+        <td><b>${esc(r.name)}</b></td>
+        <td><b>${r.voters.length}</b>${r.voters.length ? `<div class="names">${esc(r.voters.join(", "))}</div>` : ""}</td>
+        <td class="num"><b>${pts(r.points)}</b><div class="names">${r.voters.length} × ${pts(r.each)}</div></td>
+      </tr>`).join("") + `</tbody></table></div>`;
+  });
+  return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
+}
+
+async function renderOfficialScreen(){
+  const box = $("officialResultsDisplay");
+  try{
+    const sc = await computeScoring();
+    box.innerHTML = officialTablesHtml(sc);
+  }catch(e){
+    console.error(e);
+    box.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
+  }
+}
+
+async function renderLiveVotes(){
+  const results = $("screenResults");
+  const stage = stageKeyOf($("stage").value);
 
   const { data, error } = await window.missSupabase
     .from("votes")
@@ -661,150 +814,204 @@ const stage = selectedStage === "Top 12" ? "top12" :
     .eq("stage", stage);
 
   if(error){
-    results.innerHTML =
-      '<p class="muted">Impossible de charger les votes.</p>';
+    results.innerHTML = '<p class="muted">Impossible de charger les votes.</p>';
     return;
   }
 
   const counts = {};
-
-  data.forEach(vote => {
-    counts[vote.candidate_name] =
-      (counts[vote.candidate_name] || 0) + 1;
-  });
-
-  const sorted = Object.entries(counts)
-    .sort((a, b) => b[1] - a[1]);
-
-  title.textContent = "MISS FRANCE 2027";
+  data.forEach(vote => { counts[vote.candidate_name] = (counts[vote.candidate_name] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
   results.innerHTML = sorted.length
     ? sorted.map(([name, count], i) => `
         <div class="panel">
-          <h3>${i + 1}. ${name}</h3>
+          <h3>${i + 1}. ${esc(name)}</h3>
           <div class="stat">${count} vote(s)</div>
-        </div>
-      `).join("")
+        </div>`).join("")
     : '<p class="muted">Aucun vote pour cette manche.</p>';
-  const officialContainer = document.getElementById("officialResultsDisplay");
-
-  const { data: officialData, error: officialError } =
-    await window.missSupabase
-      .from("contest_results")
-      .select("candidate_name")
-      .eq("stage", stage);
-
-  officialContainer.innerHTML = "";
-
-  if(officialError){
-    officialContainer.textContent = "Impossible de charger les résultats officiels.";
-  } else if(!officialData.length){
-    officialContainer.textContent = "Les résultats officiels seront annoncés prochainement.";
-  } else {
-    officialData.forEach(result => {
-      const card = document.createElement("div");
-      card.className = "panel";
-
-const candidateInfo = candidates.find(candidate => candidate[1] === result.candidate_name);
-const name = document.createElement("h3");
-name.textContent = candidateInfo
-  ? "♛ " + candidateInfo[0] + " — " + result.candidate_name
-  : "♛ " + result.candidate_name;
-      card.appendChild(name);
-      officialContainer.appendChild(card);
-    });
-  }
 }
+
+function stageKeyOf(label){return label==="Top 12"?"top12":label==="Top 5"?"top5":"finale"}
+
+async function renderScreen(){
+  $("screenTitle").textContent = "MISS FRANCE 2027";
+  $("screenSub").textContent = db.announcement;
+  await Promise.all([renderOfficialScreen(), renderLiveVotes()]);
+}
+
+/* ---------- Espace organisateur ---------- */
+async function refreshAdminState(){
+  const { data } = await window.missSupabase.auth.getSession();
+  const session = data && data.session;
+  $("adminLoginBox").classList.toggle("hidden", !!session);
+  $("adminControls").classList.toggle("hidden", !session);
+  if(session){
+    $("adminWho").textContent = "Connecté : " + (session.user.email || "administrateur");
+    renderAdmin();
+    fillOfficialCandidates();
+  }
+  return !!session;
+}
+
 async function adminLogin(){
-  const email = prompt("Adresse e-mail administrateur :");
-  if(!email) return;
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
 
-  const password = prompt("Mot de passe administrateur :");
-  if(!password) return;
+  if(!email || !password){
+    toast("Saisissez l'e-mail et le mot de passe administrateur.");
+    return;
+  }
 
-  const { data, error } = await window.missSupabase.auth.signInWithPassword({
-    email,
-    password
-  });
+  const { error } = await window.missSupabase.auth.signInWithPassword({ email, password });
 
   if(error){
     toast("Connexion refusée : " + error.message);
     return;
   }
 
-  document.getElementById("adminControls").classList.remove("hidden");
+  $("adminPassword").value = "";
   toast("Connexion administrateur réussie !");
-  renderAdmin();
-}function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
-function fillOfficialCandidates(){
-  const container = document.getElementById("officialCandidatesList");
+  refreshAdminState();
+}
+
+async function adminLogout(){
+  await window.missSupabase.auth.signOut();
+  $("officialCandidatesList").innerHTML = "";
+  refreshAdminState();
+  toast("Déconnecté.");
+}
+
+function updateAnnouncement(){
+  db.announcement = $("announcement").value || db.announcement;
+  db.active = $("adminStage").value;
+  persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.");
+}
+
+async function loadOfficial(){
+  const { data, error } = await window.missSupabase.from("contest_results").select("stage,candidate_name");
+  if(error) throw error;
+  const r = {top12:[], top5:[], finale:[]};
+  data.forEach(x => { if(r[x.stage]) r[x.stage].push(x.candidate_name); });
+  return r;
+}
+
+function updateOfficialCounter(){
+  const stage = $("officialStage").value;
+  const n = document.querySelectorAll(".officialCandidateCheckbox:checked").length;
+  $("officialCounter").textContent = n + " / " + OFFICIAL_MAX[stage] + " sélectionnée(s)";
+}
+
+async function fillOfficialCandidates(){
+  const container = $("officialCandidatesList");
+  const stage = $("officialStage").value;
+  const max = OFFICIAL_MAX[stage];
+
+  let off;
+  try{ off = await loadOfficial(); }
+  catch(e){
+    console.error(e);
+    container.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
+    return;
+  }
+
+  // Le Top 5 se choisit parmi le Top 12 publié, la gagnante parmi le Top 5 publié.
+  const parent = stage === "top5" ? "top12" : stage === "finale" ? "top5" : null;
+  let list = candidates.map(c => ({region:c[0], name:c[1]}));
+  let hint = stage === "top12" ? "Cochez exactement 12 candidates qualifiées au Top 12."
+           : stage === "top5" ? "Cochez exactement 5 candidates qualifiées au Top 5."
+           : "Sélectionnez la gagnante finale.";
+  if(parent && off[parent].length){
+    list = list.filter(c => off[parent].includes(c.name));
+    hint += " La liste est limitée aux candidates publiées à l'étape précédente.";
+  }
+  $("officialHint").textContent = hint;
 
   container.innerHTML = "";
-
-  candidates.forEach(candidate => {
+  list.forEach(c => {
     const label = document.createElement("label");
-    label.style.display = "block";
-    label.style.margin = "8px 0";
+    label.className = "opt";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = candidate[1];
-    checkbox.className = "officialCandidateCheckbox";
+    const input = document.createElement("input");
+    input.type = max === 1 ? "radio" : "checkbox";
+    input.name = "officialPick";
+    input.value = c.name;
+    input.className = "officialCandidateCheckbox";
+    input.checked = off[stage].includes(c.name);
 
-    label.appendChild(checkbox);
-    label.appendChild(
-      document.createTextNode(" " + candidate[0] + " — " + candidate[1])
-    );
-
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(c.region + " — " + c.name));
     container.appendChild(label);
   });
+  updateOfficialCounter();
 }
+
+$("officialCandidatesList").addEventListener("change", e => {
+  const max = OFFICIAL_MAX[$("officialStage").value];
+  if(e.target.checked && document.querySelectorAll(".officialCandidateCheckbox:checked").length > max){
+    e.target.checked = false;
+    toast("Maximum " + max + " candidates pour cette étape.");
+  }
+  updateOfficialCounter();
+});
+
 async function publishOfficialResult(){
-  const stage = document.getElementById("officialStage").value;
-  const message = document.getElementById("officialResultMessage");
+  const stage = $("officialStage").value;
+  const max = OFFICIAL_MAX[stage];
+  const message = $("officialResultMessage");
 
-  const selectedCandidates = [
-    ...document.querySelectorAll(".officialCandidateCheckbox:checked")
-  ].map(checkbox => checkbox.value);
+  if(!(await refreshAdminState())){
+    message.textContent = "Connexion administrateur requise.";
+    return;
+  }
 
-  if(selectedCandidates.length === 0){
-    message.textContent = "Veuillez cocher au moins une candidate.";
+  const selected = [...document.querySelectorAll(".officialCandidateCheckbox:checked")].map(c => c.value);
+
+  if(selected.length !== max){
+    message.textContent = "Sélectionnez exactement " + max + " candidate(s) (" + selected.length + " sélectionnée(s)).";
     return;
   }
 
   message.textContent = "Publication en cours...";
 
-  const results = selectedCandidates.map(name => ({
-    candidate_name: name,
-    stage: stage
-  }));
-
-  const { error } = await window.missSupabase
-    .from("contest_results")
-    .insert(results);
-
-  if(error){
-    message.textContent = "Erreur lors de la publication.";
-    console.error(error);
+  // On remplace les résultats de l'étape pour éviter les doublons en cas de correction.
+  const { error: delError } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
+  if(delError){
+    console.error(delError);
+    message.textContent = "Erreur lors de la publication : " + delError.message;
     return;
   }
 
-  message.textContent =
-    selectedCandidates.length + " candidate(s) publiée(s) avec succès !";
+  const { error } = await window.missSupabase
+    .from("contest_results")
+    .insert(selected.map(name => ({candidate_name:name, stage})));
 
-  document.querySelectorAll(".officialCandidateCheckbox")
-    .forEach(checkbox => checkbox.checked = false);
+  if(error){
+    console.error(error);
+    message.textContent = "Erreur lors de la publication : " + error.message;
+    return;
+  }
+
+  message.textContent = selected.length + " candidate(s) publiée(s) avec succès !";
+  fillOfficialCandidates();
 }
+
+async function clearOfficialStage(){
+  const stage = $("officialStage").value;
+  const message = $("officialResultMessage");
+  if(!(await refreshAdminState())){ message.textContent = "Connexion administrateur requise."; return; }
+  if(!confirm("Retirer les résultats officiels de cette étape ?")) return;
+
+  const { error } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
+  if(error){ console.error(error); message.textContent = "Erreur : " + error.message; return; }
+  message.textContent = "Résultats de l'étape retirés.";
+  fillOfficialCandidates();
+}
+
 async function renderAdmin(){
-  const container = document.getElementById("adminResults");
+  const container = $("adminResults");
+  const stage = stageKeyOf($("adminStage").value);
 
-  const selectedStage = document.getElementById("adminStage").value;
-
-  const stage = selectedStage === "Top 12" ? "top12" :
-                selectedStage === "Top 5" ? "top5" : "finale";
-
-  container.innerHTML =
-    '<p class="muted">Chargement des votes...</p>';
+  container.innerHTML = '<p class="muted">Chargement des votes...</p>';
 
   const { data, error } = await window.missSupabase
     .from("votes")
@@ -812,30 +1019,28 @@ async function renderAdmin(){
     .eq("stage", stage);
 
   if(error){
-    container.innerHTML =
-      '<p class="muted">Impossible de charger les votes.</p>';
+    container.innerHTML = '<p class="muted">Impossible de charger les votes.</p>';
     return;
   }
 
   const counts = {};
-
-  data.forEach(vote => {
-    counts[vote.candidate_name] =
-      (counts[vote.candidate_name] || 0) + 1;
-  });
-
-  const sorted = Object.entries(counts)
-    .sort((a, b) => b[1] - a[1]);
+  data.forEach(vote => { counts[vote.candidate_name] = (counts[vote.candidate_name] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
   container.innerHTML = sorted.length
-    ? sorted.map(([name, count], i) =>
-        `<p>${i + 1}. ${name} — <b>${count}</b> vote(s)</p>`
-      ).join("")
+    ? sorted.map(([name, count], i) => `<p>${i + 1}. ${esc(name)} — <b>${count}</b> vote(s)</p>`).join("")
     : '<p class="muted">Aucun vote pour cette manche.</p>';
 }
+
 function exportData(){let a=document.createElement("a"),b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="miss-france-2027-soiree.json";a.click();URL.revokeObjectURL(a.href)}
+
 async function resetData(){
-  if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores et résultats ? Les candidates et les pseudos seront conservés.")){
+  if(!(await refreshAdminState())){
+    toast("Connexion administrateur requise.");
+    return;
+  }
+
+  if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores, participations au quiz et résultats officiels ? Les 31 candidates, le mot de passe des invités et la connexion administrateur sont conservés.")){
     return;
   }
 
@@ -851,7 +1056,24 @@ async function resetData(){
     return;
   }
 
-  toast("Tous les résultats ont été réinitialisés !");
+  db.predictions = {};
+  db.points = {};
+  persist();
+
+  toast("Toute la soirée a été réinitialisée !");
   location.reload();
-}renderCandidates();nextQuiz();if(db.nick)document.getElementById("nickname").value=db.nick;
+}
+
+/* ---------- Démarrage ---------- */
+renderCandidates();
+if(db.nick){
+  $("nickname").value = db.nick;
+}
+checkQuizParticipation();
+
+setInterval(() => {
+  if(!$("ecran").classList.contains("hidden")){
+    renderScreen();
+  }
+}, 5000);
 </script></body></html>
