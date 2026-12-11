@@ -322,7 +322,7 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <header><div class="crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
-<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="quizTab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
+<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="quizTab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab hidden" id="pronosticsTab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
 </nav>
 <main>
 <section id="accueil" class="view">
@@ -333,7 +333,7 @@ window.missSupabase = window.supabase.createClient(
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
-<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div></section>
+<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 1 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
@@ -361,6 +361,11 @@ window.missSupabase = window.supabase.createClient(
 <div id="officialCandidatesList"></div>
 <div class="row"><button class="primary" onclick="publishOfficialResult()">PUBLIER LE RÉSULTAT OFFICIEL</button><button onclick="clearOfficialStage()">Retirer les résultats de cette étape</button></div>
 <p id="officialResultMessage" class="muted"></p></div>
+<div class="admin-box"><h3>Pronostics</h3>
+<p class="muted">Les pronostics sont cachés aux invités tant que vous ne les avez pas lancés.</p>
+<p id="pronosticsStateLabel" class="pill"></p>
+<div class="row"><button class="primary" onclick="setPronosticsOpen(true)">LANCER LES PRONOSTICS</button><button onclick="setPronosticsOpen(false)">Fermer les pronostics</button></div>
+<p id="pronosticsStateMessage" class="muted"></p></div>
 <div class="admin-box"><h3>Quiz</h3>
 <p class="muted">Le quiz est caché aux invités tant que vous ne l'avez pas lancé.</p>
 <p id="quizStateLabel" class="pill"></p>
@@ -540,6 +545,7 @@ function show(tab){
   $(tab).classList.remove("hidden");
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
   if(tab==="quiz")syncQuizTab();
+  if(tab==="pronostics")syncPronosticsTab();
   if(tab==="vote")renderVote();
   if(tab==="classement")renderLeaderboard();
   if(tab==="ecran")renderScreen();
@@ -788,6 +794,10 @@ async function savePrediction(candidate){
     return toast("Entrez d'abord votre pseudo.");
   }
 
+  if(!(await getPronosticsOpen())){
+    return toast("Les pronostics ne sont pas ouverts.");
+  }
+
   if(await getVotesClosed()){
     return toast("Les votes sont clos.");
   }
@@ -977,6 +987,45 @@ async function setQuizOpen(open){
   msg.textContent = open ? "Quiz lancé : il apparaît chez les invités." : "Quiz fermé.";
   syncQuizTab();
   updateQuizStateLabel();
+}
+
+/* ---------- Ouverture des pronostics par l'organisateur ---------- */
+async function getPronosticsOpen(){
+  const { data, error } = await window.missSupabase
+    .from("event_state").select("value").eq("key", "pronostics_open").limit(1);
+  if(error) return false;
+  return !!(data && data.length && data[0].value === "true");
+}
+
+async function syncPronosticsTab(){
+  const open = await getPronosticsOpen();
+  $("pronosticsTab").classList.toggle("hidden", !open);
+  $("pronosticBody").classList.toggle("hidden", !open);
+  $("pronosticClosedMsg").classList.toggle("hidden", open);
+  return open;
+}
+
+async function updatePronosticsStateLabel(){
+  const open = await getPronosticsOpen();
+  $("pronosticsStateLabel").textContent = open ? "Pronostics ouverts" : "Pronostics fermés";
+}
+
+async function setPronosticsOpen(open){
+  const msg = $("pronosticsStateMessage");
+  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+
+  const { error } = await window.missSupabase
+    .from("event_state")
+    .upsert({ key: "pronostics_open", value: open ? "true" : "false" }, { onConflict: "key" });
+
+  if(error){
+    console.error(error);
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+  msg.textContent = open ? "Pronostics lancés : ils apparaissent chez les invités." : "Pronostics fermés.";
+  syncPronosticsTab();
+  updatePronosticsStateLabel();
 }
 
 /* ---------- Calcul des points ---------- */
@@ -1291,6 +1340,7 @@ async function refreshAdminState(){
     fillOfficialCandidates();
     updateVotesStateLabel();
     updateQuizStateLabel();
+    updatePronosticsStateLabel();
   }
   return !!session;
 }
@@ -1577,7 +1627,8 @@ if(db.nick){
 checkQuizParticipation();
 syncAdminTab();
 syncQuizTab();
-setInterval(syncQuizTab, 8000);
+syncPronosticsTab();
+setInterval(() => { syncQuizTab(); syncPronosticsTab(); }, 8000);
 
 setInterval(() => {
   if(!$("ecran").classList.contains("hidden")){
