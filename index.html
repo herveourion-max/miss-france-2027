@@ -61,7 +61,45 @@ let db=JSON.parse(localStorage.getItem("mf27db")||'{"votes":{},"predictions":{},
 const quiz=[["Combien de candidates régionales sont en lice cette année ?",["12","25","31"],2],["Quelle étape vient après le Top 12 ?",["Top 5","Top 20","Demi-finale à 8"],0],["Quel territoire est représenté par Miss Tahiti ?",["La Polynésie française","La Guyane","La Réunion"],0],["Quel est le rôle d’un pronostic ?",["Voter officiellement","Prédire la gagnante","Choisir le jury"],1],["Les votes de cette application sont-ils officiels ?",["Oui","Non, ils sont ludiques"],1]];
 let qi=0;
 function persist(){localStorage.setItem("mf27db",JSON.stringify(db))}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+
+function renderCandidates(){
+  const grid = document.getElementById("candidateGrid");
+
+  grid.innerHTML = candidates.map((candidate, index) => `
+    <div class="candidate" onclick="openCandidate(${index})"
+         style="cursor:pointer">
+      <div class="avatar">♛</div>
+      <div>
+        <b>${candidate[1]}</b>
+        <small>${candidate[0]}</small>
+        <small style="color:#e8c976">Voir la fiche →</small>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openCandidate(index){
+  const candidate = candidates[index];
+
+  const grid = document.getElementById("candidateGrid");
+
+  grid.innerHTML = `
+    <div class="panel" style="grid-column:1/-1">
+      <button onclick="renderCandidates()">← Retour aux candidates</button>
+      <div style="text-align:center;padding:25px">
+        <div class="crown" style="font-size:55px">♛</div>
+        <h2>${candidate[1]}</h2>
+        <p class="stat">${candidate[0]}</p>
+        <p class="muted">
+          Candidate régionale de Miss France 2027
+        </p>
+        <p>Portrait et informations personnelles à compléter.</p>
+      </div>
+    </div>
+  `;
+}
+
+  function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function saveNick(){let n=document.getElementById("nickname").value.trim();if(!n)return toast("Choisissez un pseudo.");db.nick=n;persist();toast("Bienvenue "+n+" !")}
