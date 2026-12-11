@@ -306,6 +306,15 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 .vc-label{color:rgba(255,217,230,.88);font-size:clamp(12px,3vw,16px);letter-spacing:1px;text-align:center}
 .vote-counter.bump .vc-num{animation:vcBump .4s ease}
 @keyframes vcBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* MESSAGE À TOUS */
+.broadcast{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,2,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.broadcast-card{width:100%;max-width:520px;text-align:center;padding:30px 22px;border:3px solid transparent;border-radius:24px;background:linear-gradient(145deg,#4a1640,#1c0a18 60%,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 65%,#f2dda0) border-box;box-shadow:0 0 60px #e0457b66;animation:bcPulse 1.2s ease-in-out infinite alternate}
+.bc-icon{font-size:56px;animation:bcRing 1s ease-in-out infinite}
+#broadcastText{font:700 clamp(24px,6.5vw,40px) Georgia,serif;color:#fff6d6;margin:12px 0 20px;overflow-wrap:anywhere}
+@keyframes bcPulse{from{box-shadow:0 0 30px #e0457b44}to{box-shadow:0 0 80px #f2dda0aa}}
+@keyframes bcRing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.broadcast-card,.bc-icon{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -369,6 +378,18 @@ window.missSupabase = window.supabase.createClient(
 <div id="officialCandidatesList"></div>
 <div class="row"><button class="primary" onclick="publishOfficialResult()">PUBLIER LE RÉSULTAT OFFICIEL</button><button onclick="clearOfficialStage()">Retirer les résultats de cette étape</button></div>
 <p id="officialResultMessage" class="muted"></p></div>
+<div class="admin-box"><h3>Message à tous les invités</h3>
+<p class="muted">Le message s'affiche en grand sur les téléphones ouverts sur le site, avec vibration (Android) et fanfare.</p>
+<label for="broadcastInput">Message (140 caractères max)</label>
+<input id="broadcastInput" maxlength="140" placeholder="Ex. Votez maintenant pour le Top 12 !">
+<div class="row">
+<button type="button" onclick="fillBroadcast(this.dataset.t)" data-t="Votez maintenant !">Votez maintenant !</button>
+<button type="button" onclick="fillBroadcast(this.dataset.t)" data-t="Les votes ferment dans 2 minutes !">Fin dans 2 min</button>
+<button type="button" onclick="fillBroadcast(this.dataset.t)" data-t="Le quiz est ouvert !">Quiz ouvert</button>
+<button type="button" onclick="fillBroadcast(this.dataset.t)" data-t="Pensez à valider vos votes !">Validez vos votes</button>
+</div>
+<p><button class="primary" onclick="sendBroadcast()">ENVOYER À TOUS</button></p>
+<p id="broadcastMessage" class="muted"></p></div>
 <div class="admin-box"><h3>Pronostics</h3>
 <p class="muted">Les pronostics sont cachés aux invités tant que vous ne les avez pas lancés.</p>
 <p id="pronosticsStateLabel" class="pill"></p>
@@ -386,7 +407,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -1047,6 +1068,96 @@ async function setPronosticsOpen(open){
   updatePronosticsStateLabel();
 }
 
+/* ---------- Message à tous (bannière + vibration + fanfare) ---------- */
+// Pour jouer votre propre musique à la place de la fanfare, mettez ici l'adresse d'un fichier audio
+// (mp3) que vous hébergez vous-même, par exemple "/musique.mp3" après l'avoir ajouté à GitHub.
+const MESSAGE_SOUND_URL = "";
+
+let audioCtx = null;
+function unlockAudio(){
+  try{
+    if(!audioCtx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }catch(e){}
+}
+["pointerdown","touchstart","keydown"].forEach(ev => document.addEventListener(ev, unlockAudio, {passive:true}));
+
+function playFanfare(){
+  if(MESSAGE_SOUND_URL){
+    try{ new Audio(MESSAGE_SOUND_URL).play().catch(() => {}); return; }catch(e){}
+  }
+  if(!audioCtx) return;
+  try{ audioCtx.resume(); }catch(e){}
+  const notes = [[523.25,0,.18],[659.25,.18,.18],[783.99,.36,.18],[1046.5,.54,.45],[783.99,1.05,.18],[1046.5,1.23,.18],[1318.5,1.41,.7]];
+  const t0 = audioCtx.currentTime + .05;
+  notes.forEach(([f, at, d]) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t0 + at);
+    g.gain.linearRampToValueAtTime(.25, t0 + at + .03);
+    g.gain.exponentialRampToValueAtTime(.001, t0 + at + d + .25);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t0 + at); o.stop(t0 + at + d + .3);
+  });
+}
+
+function showBroadcast(text){
+  $("broadcastText").textContent = text;
+  $("broadcast").classList.remove("hidden");
+  try{ if(navigator.vibrate) navigator.vibrate([300,150,300,150,600]); }catch(e){}
+  playFanfare();
+  clearTimeout(window._bcTimer);
+  window._bcTimer = setTimeout(closeBroadcast, 15000);
+}
+
+function closeBroadcast(){
+  $("broadcast").classList.add("hidden");
+  try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
+}
+
+async function checkBroadcast(){
+  if(document.body.classList.contains("locked")) return;
+  const { data, error } = await window.missSupabase
+    .from("event_state").select("value").eq("key", "broadcast").limit(1);
+  if(error || !data || !data.length) return;
+
+  let m;
+  try{ m = JSON.parse(data[0].value); }catch(e){ return; }
+  if(!m || !m.id || !m.text) return;
+
+  let seen = null;
+  try{ seen = localStorage.getItem("mf27_last_broadcast"); }catch(e){}
+  if(String(m.id) === seen) return;
+  try{ localStorage.setItem("mf27_last_broadcast", String(m.id)); }catch(e){}
+
+  if(Date.now() - m.id > 120000) return; // message ancien : pas d'alerte
+  showBroadcast(m.text);
+}
+
+function fillBroadcast(t){ $("broadcastInput").value = t; }
+
+async function sendBroadcast(){
+  const msg = $("broadcastMessage");
+  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+
+  const text = $("broadcastInput").value.trim();
+  if(!text){ msg.textContent = "Écrivez un message."; return; }
+
+  const { error } = await window.missSupabase
+    .from("event_state")
+    .upsert({ key: "broadcast", value: JSON.stringify({ id: Date.now(), text }) }, { onConflict: "key" });
+
+  if(error){
+    console.error(error);
+    msg.textContent = "Erreur : " + error.message;
+    return;
+  }
+  msg.textContent = "Message envoyé à tous les invités.";
+}
+
 /* ---------- Calcul des points ---------- */
 async function fetchAll(table, cols, orderCol){
   const size = 1000;
@@ -1651,6 +1762,7 @@ syncAdminTab();
 syncQuizTab();
 syncPronosticsTab();
 setInterval(() => { syncQuizTab(); syncPronosticsTab(); }, 8000);
+setInterval(checkBroadcast, 5000);
 
 setInterval(() => {
   if(!$("ecran").classList.contains("hidden")){
