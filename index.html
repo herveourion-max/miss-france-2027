@@ -211,7 +211,42 @@ async function renderPrediction(){
     status.textContent = "";
   }
 }
-function savePrediction(){if(!db.nick)return toast("Entrez d'abord votre pseudo.");let n=document.getElementById("prediction").value;if(!n)return toast("Choisissez une candidate.");db.predictions[db.nick]=n;persist();renderPrediction();toast("Pronostic enregistré !")}
+
+async function savePrediction(){
+  if(!db.nick){
+    return toast("Entrez d'abord votre pseudo.");
+  }
+
+  const candidate = document.getElementById("prediction").value;
+
+  if(!candidate){
+    return toast("Choisissez une candidate.");
+  }
+
+  const guestId = getGuestId();
+
+  const { error } = await window.missSupabase
+    .from("guest_predictions")
+    .upsert({
+      guest_id: guestId,
+      guest_name: db.nick,
+      predicted_winner: candidate,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "guest_id" });
+
+  if(error){
+    console.error(error);
+    return toast("Erreur lors de l'enregistrement du pronostic.");
+  }
+
+  db.predictions[db.nick] = candidate;
+  persist();
+
+  document.getElementById("predictionStatus").textContent =
+    "Pronostic enregistré : " + candidate;
+
+  toast("Pronostic enregistré !");
+}
 function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
 
 async function answerQuiz(i){
