@@ -448,7 +448,23 @@ async function answerQuiz(i){
       "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
   }
 
-  qi++;
+ qi++;
+
+if(qi >= quiz.length){
+  const guestName = db.nick || "Invité";
+
+  const { error } = await window.missSupabase
+    .from("quiz_participants")
+    .insert({ guest_name: guestName });
+
+  if(error){
+    document.getElementById("quizResult").textContent =
+      "Quiz terminé, mais impossible d'enregistrer la participation.";
+  } else {
+    document.getElementById("quizResult").textContent =
+      "Bravo ! Quiz terminé. Votre participation est enregistrée.";
+  }
+}
 }
  
 async function renderLeaderboard(){
