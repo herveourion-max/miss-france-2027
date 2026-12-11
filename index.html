@@ -160,7 +160,6 @@ function renderCandidates(){
   `).join("");
 }
 
-```javascript
 function openCandidate(index){
   const candidate = candidates[index];
   const grid = document.getElementById("candidateGrid");
@@ -214,7 +213,6 @@ function openCandidate(index){
     </div>
   `;
 }
-```
 
   function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
