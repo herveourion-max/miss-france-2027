@@ -304,7 +304,45 @@ const stage = selectedStage === "Top 12" ? "top12" :
 }
 function adminLogin(){if(document.getElementById("pin").value==="2027"){document.getElementById("adminControls").classList.remove("hidden");toast("Mode organisateur de démonstration ouvert.");renderAdmin()}else toast("Code incorrect.")}
 function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
-function renderAdmin(){let s=document.getElementById("adminStage").value,counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("adminResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<p>${n} — <b>${c}</b> vote(s)</p>`).join("")||'<p class="muted">Aucun vote pour cette manche.</p>'}
+
+async function renderAdmin(){
+  const container = document.getElementById("adminResults");
+
+  const selectedStage = document.getElementById("adminStage").value;
+
+  const stage = selectedStage === "Top 12" ? "top12" :
+                selectedStage === "Top 5" ? "top5" : "finale";
+
+  container.innerHTML =
+    '<p class="muted">Chargement des votes...</p>';
+
+  const { data, error } = await window.missSupabase
+    .from("votes")
+    .select("candidate_name")
+    .eq("stage", stage);
+
+  if(error){
+    container.innerHTML =
+      '<p class="muted">Impossible de charger les votes.</p>';
+    return;
+  }
+
+  const counts = {};
+
+  data.forEach(vote => {
+    counts[vote.candidate_name] =
+      (counts[vote.candidate_name] || 0) + 1;
+  });
+
+  const sorted = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]);
+
+  container.innerHTML = sorted.length
+    ? sorted.map(([name, count], i) =>
+        `<p>${i + 1}. ${name} — <b>${count}</b> vote(s)</p>`
+      ).join("")
+    : '<p class="muted">Aucun vote pour cette manche.</p>';
+}
 function exportData(){let a=document.createElement("a"),b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="miss-france-2027-soiree.json";a.click();URL.revokeObjectURL(a.href)}
 function resetData(){if(confirm("Effacer les données locales de cette démo ?")){localStorage.removeItem("mf27db");location.reload()}}
 renderCandidates();nextQuiz();if(db.nick)document.getElementById("nickname").value=db.nick;
