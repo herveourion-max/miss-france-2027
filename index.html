@@ -295,7 +295,7 @@ window.missSupabase = window.supabase.createClient(
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div></section>
-<section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
+<section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 1 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
 <div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
@@ -365,7 +365,7 @@ const candidates = [
 ];
 
 let db=JSON.parse(localStorage.getItem("mf27db")||'{"votes":{},"predictions":{},"points":{},"nick":"","announcement":"Bienvenue à la soirée Miss France 2027 !","active":"Top 12"}');
-const quiz=[["Combien de candidates régionales sont en lice cette année ?",["12","25","31"],2],["Quelle étape vient après le Top 12 ?",["Top 5","Top 20","Demi-finale à 8"],0],["Quel territoire est représenté par Miss Tahiti ?",["La Polynésie française","La Guyane","La Réunion"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2]];
+const quiz=[["Qui préside la société Miss France depuis 2021 ?",["Alexia Laroche-Joubert","Sylvie Tellier","Geneviève de Fontenay"],0],["Quelle est la taille minimum (pieds nus) ?",["1m70","1m75","Aucune, le critère a été supprimé"],0],["En quelle année a eu lieu la toute première élection de Miss France ?",["1927","1937","1947"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2],["Miss France 2024, Eve Gilles, représentait quelle région ?",["Languedoc","Nord-Pas-de-Calais","Guyane"],1],["Dans quelle ville a eu lieu l'élection de Miss France 2024 ?",["Caen","Déols","Dijon"],2],["Qui était Miss France 2023 ?",["Indira Ampiot","Diane Leyre","Amandine Petit"],0]];
 let qi=0;
 function persist(){localStorage.setItem("mf27db",JSON.stringify(db))}
 
@@ -444,7 +444,7 @@ function openCandidate(index){
 
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
-const POINTS = {top12:1, top5:2, finale:5, pronostic:10, quiz:0.5};
+const POINTS = {top12:1, top5:2, finale:5, pronostic:10, quiz:1};
 const OFFICIAL_MAX = {top12:12, top5:5, finale:1};
 const STAGES = [
   ["top12","Top 12","1 point par bonne candidate"],
