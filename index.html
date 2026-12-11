@@ -175,6 +175,11 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .winner-pred{font-size:clamp(15px,2.4vw,24px);color:var(--gold2);margin:8px 12px}
 @keyframes glow{from{box-shadow:0 0 30px #d8b45e44}to{box-shadow:0 0 80px #f2dda0aa}}
 .winner{animation:glow 2.4s ease-in-out infinite alternate}
+.logo-mf{display:block;margin:0 auto;max-width:100%}
+header .logo-mf{height:48px;width:auto}
+.gate-crown .logo-mf{width:min(70%,260px);height:auto}
+.screen-logo .logo-mf{height:90px;width:auto}
+.winner-crown .logo-mf{height:clamp(70px,14vw,140px);width:auto}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
 .opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
@@ -189,6 +194,43 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
  #voteList .candidate small,#predictionList .candidate small{font-size:13px}
  #voteList .candidate button,#predictionList .candidate button{width:100%;font-size:14px;padding:9px 8px;white-space:normal}
 }
+
+/* DÉGRADÉS OR */
+:root{--goldgrad:linear-gradient(135deg,#fff3c4 0%,#f2dda0 22%,#d8b45e 50%,#b78a35 75%,#f2dda0 100%)}
+body{background:radial-gradient(ellipse at 50% -5%,#4d3a15 0,transparent 55%),radial-gradient(ellipse at 50% 105%,#3a2c10 0,transparent 55%),#090909;background-attachment:fixed}
+h1,h2,.stat,.pname,.winner-name{background:var(--goldgrad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+header{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#d8b45e,#f2dda0,#d8b45e,transparent) 1}
+footer{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,#8a6a28,transparent) 1}
+.panel{border:1px solid transparent;background:linear-gradient(145deg,#1a1a1a,#0f0f0f) padding-box,linear-gradient(135deg,#f2dda0,#6d5420 45%,#d8b45e 100%) border-box}
+.candidate{border:1px solid transparent;background:linear-gradient(145deg,#161616,#0c0c0c) padding-box,linear-gradient(135deg,#d8b45e99,#57452255 50%,#d8b45e99) border-box}
+.gate-card{border:1px solid transparent;background:linear-gradient(145deg,#17130d,#080808) padding-box,var(--goldgrad) border-box}
+.pill{background:linear-gradient(135deg,#2e2411,#14100a)}
+.tab{background:linear-gradient(180deg,#241e12,#14110a)}
+.tab.active{background:var(--goldgrad);color:#171107;border-color:transparent;box-shadow:0 0 14px #d8b45e55}
+button.primary{background:linear-gradient(135deg,#fff0b8,#e3c06c 35%,#b78a35 70%,#f1d78f);background-size:200% 200%;box-shadow:0 4px 18px #d8b45e33;transition:background-position .6s,transform .15s,box-shadow .3s}
+button.primary:hover:not(:disabled){background-position:100% 100%;box-shadow:0 6px 26px #d8b45e77;transform:translateY(-1px)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#d8b45e;box-shadow:0 0 0 2px #d8b45e44}
+.tbl th{border-bottom:none;background:linear-gradient(90deg,#b78a35,#f2dda0,#b78a35) bottom/100% 2px no-repeat}
+.pod.p1{background:linear-gradient(180deg,#7a5c1c,#2a2110 60%,#14100a)}
+.pod.p2{background:linear-gradient(180deg,#5a5a5a,#232220 60%,#12110f);border-color:#b9b9b9}
+.pod.p3{background:linear-gradient(180deg,#7a4a22,#241a10 60%,#12100c);border-color:#b7773c}
+.chip.q12{background:linear-gradient(135deg,#3a2c10,#1a140a)}
+@keyframes shine{to{background-position:200% center}}
+header h1,.gate-card h1,.winner-name{animation:shine 5s linear infinite}
+@media (prefers-reduced-motion:reduce){header h1,.gate-card h1,.winner-name,.winner{animation:none}}
+
+/* ENCADRÉS : fonds et bordures dégradés or (renforcé) */
+.panel{border:2px solid transparent;background:linear-gradient(145deg,#3d2f12 0%,#1c160a 35%,#120f08 70%,#2e2410 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 30%,#6d5420 60%,#f2dda0 100%) border-box;box-shadow:0 0 24px #d8b45e22,0 12px 30px #0005}
+.candidate{border:2px solid transparent;background:linear-gradient(145deg,#33270f 0%,#17120a 55%,#241b0c 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#8a6a28 50%,#d8b45e 100%) border-box}
+.stat-card,.chip{background:linear-gradient(145deg,#2c2211,#120f08)}
+.stat-card{border:1px solid #8a6a28}
+.chip.out{background:#111}
+.tbl-wrap{border:1px solid #6d5420;border-radius:12px;background:linear-gradient(145deg,#1f180b,#0f0d07);padding:2px 6px}
+.winner{border:3px solid transparent;background:linear-gradient(145deg,#4a3814,#1a140a 55%,#0e0b05) padding-box,var(--goldgrad) border-box}
+.gate-card{border:2px solid transparent}
+button:not(.primary){border:1px solid transparent;background:linear-gradient(180deg,#2a2213,#14110a) padding-box,linear-gradient(135deg,#f2dda0,#6d5420 50%,#d8b45e) border-box}
+.admin-box{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#d8b45e,transparent) 1}
+input,select,textarea{background:linear-gradient(180deg,#14110a,#0b0b0b)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -201,7 +243,7 @@ window.missSupabase = window.supabase.createClient(
 </script>
   <div id="guestGate">
   <div class="gate-card">
-    <div class="gate-crown">♛</div>
+    <div class="gate-crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div>
     <p style="letter-spacing:4px;text-transform:uppercase">Une soirée d'exception</p>
     <h1>MISS FRANCE 2027</h1>
     <p>Bienvenue à la grande soirée !<br>Entrez le code d'accès pour découvrir l'univers de l'élection.</p>
@@ -211,7 +253,7 @@ window.missSupabase = window.supabase.createClient(
     <p style="font-size:12px;letter-spacing:2px">✦ NOIR &amp; OR · ÉDITION 2027 ✦</p>
   </div>
 </div>
-<header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
+<header><div class="crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
 <button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
 </nav>
@@ -227,7 +269,7 @@ window.missSupabase = window.supabase.createClient(
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
-<section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
+<section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
 <div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
@@ -1068,7 +1110,7 @@ function winnerBannerHtml(name, sc){
   const info = candidates.find(c => c[1] === name);
   const guessers = (sc.byStage.pronostic[0] && sc.byStage.pronostic[0].voters) || [];
   return `<div class="winner">
-    <div class="winner-crown">♛</div>
+    <div class="winner-crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div>
     <p class="winner-kicker">MISS FRANCE 2027</p>
     ${info ? `<img class="winner-photo" src="${esc(info[2])}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
     <h2 class="winner-name">${esc(name)}</h2>
