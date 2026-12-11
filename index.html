@@ -73,15 +73,88 @@ footer{text-align:center;color:#8f8778;padding:28px 12px;font-size:12px}
     height:auto;
   }
 }
+/* PAGE D'ACCUEIL MISS FRANCE */
+body.locked > header,
+body.locked > nav,
+body.locked > main,
+body.locked > footer {
+  display:none !important;
+}
+
+#guestGate {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow:auto;
+  background:
+    radial-gradient(ellipse at 50% 35%,#59421c 0%,#21170b 35%,#050505 78%);
+}
+
+.gate-card {
+  width:100%;
+  max-width:480px;
+  text-align:center;
+  padding:38px 25px;
+  border:1px solid #c9a34e;
+  border-radius:24px;
+  background:linear-gradient(145deg,#17130d,#080808);
+  box-shadow:0 0 45px #d8b45e35;
+}
+
+.gate-crown {
+  font-size:85px;
+  color:#f2dda0;
+  text-shadow:0 0 25px #e8c15e;
+  margin-bottom:12px;
+}
+
+.gate-card h1 {
+  font:clamp(28px,7vw,42px) Georgia,serif;
+  letter-spacing:4px;
+  color:#f2dda0;
+}
+
+.gate-card p {
+  color:#c9b991;
+  line-height:1.7;
+}
+
+.gate-card button {
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  letter-spacing:2px;
+}
+
+.gate-error {
+  color:#ff9999 !important;
+  min-height:24px;
+}
 </style></head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<body>
+<body class="locked">
 <script>
 window.missSupabase = window.supabase.createClient(
   'https://wfbuwobxbsfxazmrxbah.supabase.co',
   'sb_publishable_gnPUbpw3AYgUu4nk1ZkKPQ_m_XvqY-t'
 );
 </script>
+  <div id="guestGate">
+  <div class="gate-card">
+    <div class="gate-crown">♛</div>
+    <p style="letter-spacing:4px;text-transform:uppercase">Une soirée d'exception</p>
+    <h1>MISS FRANCE 2027</h1>
+    <p>Bienvenue à la grande soirée !<br>Entrez le code d'accès pour découvrir l'univers de l'élection.</p>
+    <input id="guestPassword" type="password" placeholder="Mot de passe de la soirée" autocomplete="current-password">
+    <button class="primary" onclick="enterGuestSite()">ENTRER DANS LA SOIRÉE</button>
+    <p id="gateError" class="gate-error"></p>
+    <p style="font-size:12px;letter-spacing:2px">✦ NOIR & OR · ÉDITION 2027 ✦</p>
+  </div>
+</div>
 <header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR & OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
 <button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
@@ -213,8 +286,36 @@ function openCandidate(index){
     </div>
   `;
 }
+async function enterGuestSite(){
+  const password = document.getElementById("guestPassword").value;
+  const errorBox = document.getElementById("gateError");
 
-  function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+  if(!password){
+    errorBox.textContent = "Veuillez saisir le mot de passe.";
+    return;
+  }
+
+  errorBox.textContent = "Vérification en cours...";
+
+  const { data, error } = await window.missSupabase.functions.invoke(
+    "guest-access",
+    { body: { password } }
+  );
+
+  if(error || !data || !data.success){
+    errorBox.textContent = "Mot de passe incorrect. Réessayez.";
+    return;
+  }
+
+  sessionStorage.setItem("mf27_guest_access", "ok");
+  document.getElementById("guestGate").style.display = "none";
+  document.body.classList.remove("locked");
+}
+  if(sessionStorage.getItem("mf27_guest_access") === "ok"){
+  document.getElementById("guestGate").style.display = "none";
+  document.body.classList.remove("locked");
+}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function saveNick(){let n=document.getElementById("nickname").value.trim();if(!n)return toast("Choisissez un pseudo.");db.nick=n;persist();toast("Bienvenue "+n+" !")}
