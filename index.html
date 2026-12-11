@@ -160,33 +160,61 @@ function renderCandidates(){
   `).join("");
 }
 
+```javascript
 function openCandidate(index){
   const candidate = candidates[index];
   const grid = document.getElementById("candidateGrid");
 
   grid.innerHTML = `
-    <div class="panel" style="grid-column:1/-1">
+    <div class="panel" style="grid-column:1/-1;text-align:center;padding:20px">
+
       <button onclick="renderCandidates()">← Retour aux candidates</button>
 
-      <div style="text-align:center;padding:25px">
+      <div style="padding:15px 5px">
 
         <img src="${candidate[2]}"
              alt="${candidate[1]}"
              onerror="this.style.display='none'"
-             style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
+             style="width:280px;max-width:100%;height:auto;object-fit:cover;border-radius:18px;border:2px solid #e8c976;box-shadow:0 0 20px #b58b3b55;margin:20px auto">
 
-        <h2>${candidate[1]}</h2>
-        <p class="stat">${candidate[0]}</p>
+        <p style="color:#e8c976;letter-spacing:3px;text-transform:uppercase">
+          MISS FRANCE 2027
+        </p>
 
-        <p><b>Âge :</b> ${candidate[3]}</p>
-        <p><b>Taille :</b> ${candidate[4]}</p>
-        <p><b>Études :</b> ${candidate[5]}</p>
-        <p><b>Profession :</b> ${candidate[6]}</p>
+        <h2 style="font-size:26px;margin:10px 0">${candidate[1]}</h2>
 
+        <p class="stat" style="color:#e8c976;font-size:17px">
+          ${candidate[0]}
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:25px;text-align:left">
+
+          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
+            <small style="color:#e8c976">ÂGE</small>
+            <p><b>${candidate[3]}</b></p>
+          </div>
+
+          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
+            <small style="color:#e8c976">TAILLE</small>
+            <p><b>${candidate[4]}</b></p>
+          </div>
+
+          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
+            <small style="color:#e8c976">ÉTUDES</small>
+            <p><b>${candidate[5]}</b></p>
+          </div>
+
+          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
+            <small style="color:#e8c976">PROFESSION</small>
+            <p><b>${candidate[6]}</b></p>
+          </div>
+
+        </div>
       </div>
     </div>
   `;
 }
+```
 
   function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function show(tab){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="vote")renderVote();if(tab==="classement")renderLeaderboard();if(tab==="ecran")renderScreen();if(tab==="pronostics")renderPrediction()}
