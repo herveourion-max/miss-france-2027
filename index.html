@@ -178,7 +178,17 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
 .opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
-@media(max-width:600px){#voteList .candidate img.vote-photo{width:62px;height:76px}#voteList .candidate{flex-direction:row}}
+.candidate>div{min-width:0}
+.candidate b{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #voteList,#predictionList{grid-template-columns:1fr;gap:10px}
+ #voteList .candidate,#predictionList .candidate{flex-direction:row;align-items:center;gap:12px;padding:10px;font-size:15px}
+ #voteList .candidate img.vote-photo,#predictionList .candidate img.vote-photo{width:64px;height:80px;max-width:64px;object-fit:cover;flex:none}
+ #voteList .candidate>div,#predictionList .candidate>div{min-width:0;flex:1}
+ #voteList .candidate b,#predictionList .candidate b{display:block;font-size:16px;line-height:1.25}
+ #voteList .candidate small,#predictionList .candidate small{font-size:13px}
+ #voteList .candidate button,#predictionList .candidate button{width:100%;font-size:14px;padding:9px 8px;white-space:normal}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
