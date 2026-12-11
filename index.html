@@ -565,8 +565,27 @@ const stage = selectedStage === "Top 12" ? "top12" :
       `).join("")
     : '<p class="muted">Aucun vote pour cette manche.</p>';
 }
-function adminLogin(){if(document.getElementById("pin").value==="2027"){document.getElementById("adminControls").classList.remove("hidden");toast("Mode organisateur de démonstration ouvert.");renderAdmin()}else toast("Code incorrect.")}
-function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
+async function adminLogin(){
+  const email = prompt("Adresse e-mail administrateur :");
+  if(!email) return;
+
+  const password = prompt("Mot de passe administrateur :");
+  if(!password) return;
+
+  const { data, error } = await window.missSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    toast("Connexion refusée : " + error.message);
+    return;
+  }
+
+  document.getElementById("adminControls").classList.remove("hidden");
+  toast("Connexion administrateur réussie !");
+  renderAdmin();
+}function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
 
 async function renderAdmin(){
   const container = document.getElementById("adminResults");
@@ -607,6 +626,24 @@ async function renderAdmin(){
     : '<p class="muted">Aucun vote pour cette manche.</p>';
 }
 function exportData(){let a=document.createElement("a"),b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="miss-france-2027-soiree.json";a.click();URL.revokeObjectURL(a.href)}
-function resetData(){if(confirm("Effacer les données locales de cette démo ?")){localStorage.removeItem("mf27db");location.reload()}}
-renderCandidates();nextQuiz();if(db.nick)document.getElementById("nickname").value=db.nick;
+async function resetData(){
+  if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores et résultats ? Les candidates et les pseudos seront conservés.")){
+    return;
+  }
+
+  const { data, error } = await window.missSupabase.functions.invoke("reset-results");
+
+  if(error){
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  if(!data || !data.success){
+    toast("La réinitialisation a échoué.");
+    return;
+  }
+
+  toast("Tous les résultats ont été réinitialisés !");
+  location.reload();
+}renderCandidates();nextQuiz();if(db.nick)document.getElementById("nickname").value=db.nick;
 </script></body></html>
