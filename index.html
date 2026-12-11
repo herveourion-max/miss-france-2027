@@ -315,6 +315,12 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 @keyframes bcPulse{from{box-shadow:0 0 30px #e0457b44}to{box-shadow:0 0 80px #f2dda0aa}}
 @keyframes bcRing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.broadcast-card,.bc-icon{animation:none}}
+
+/* MODE TV (adresse …/#tv) : Grand écran seul, texte agrandi */
+body.tv-mode header,body.tv-mode nav,body.tv-mode footer{display:none!important}
+body.tv-mode main{max-width:none;padding:18px 3vw;zoom:1.3}
+body.tv-mode{cursor:none}
+body.tv-mode #ecran .panel>p:last-child{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1758,6 +1764,14 @@ if(db.nick){
   $("nickname").value = db.nick;
 }
 checkQuizParticipation();
+// Mode TV : l'adresse se terminant par #tv affiche uniquement le Grand écran, sans menu.
+function applyTvMode(){
+  const tv = location.hash.toLowerCase() === "#tv";
+  document.body.classList.toggle("tv-mode", tv);
+  if(tv) show("ecran");
+}
+window.addEventListener("hashchange", applyTvMode);
+applyTvMode();
 syncAdminTab();
 syncQuizTab();
 syncPronosticsTab();
