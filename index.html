@@ -180,7 +180,7 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <header><div class="crown">♛</div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
-<button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
+<button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
 </nav>
 <main>
 <section id="accueil" class="view">
@@ -191,7 +191,7 @@ window.missSupabase = window.supabase.createClient(
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p id="voteStatus" class="muted"></p></div></section>
-<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><select id="prediction"></select><button id="predictionBtn" class="primary" onclick="savePrediction()">Enregistrer mon pronostic</button><p id="predictionStatus" class="muted"></p></div></section>
+<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
@@ -539,61 +539,52 @@ async function castVote(stageKey, candidateName){
 
 /* ---------- Pronostic ---------- */
 async function renderPrediction(){
-  const select = $("prediction");
   const status = $("predictionStatus");
 
-  const { data, error } = await window.missSupabase
-    .from("candidates")
-    .select("name, region")
-    .order("region");
-
-  if(error){
-    status.textContent = "Impossible de charger les candidates.";
-    return;
-  }
-
-  select.innerHTML = '<option value="">Choisissez votre gagnante</option>';
-
-  data.forEach(candidate => {
-    const option = document.createElement("option");
-    option.value = candidate.name;
-    option.textContent = candidate.name + " — " + candidate.region;
-    select.appendChild(option);
-  });
-
-  // Le pronostic est relu depuis la base (et non depuis le stockage local),
-  // afin qu'il disparaisse bien après une réinitialisation.
-  const { data: mine } = await window.missSupabase
+  const { data: mine, error } = await window.missSupabase
     .from("guest_predictions")
     .select("predicted_winner")
     .eq("guest_id", getGuestId())
     .limit(1);
 
-  if(mine && mine.length){
-    select.value = mine[0].predicted_winner;
-    select.disabled = true;
-    $("predictionBtn").disabled = true;
-    status.textContent = "Pronostic enregistré (définitif) : " + mine[0].predicted_winner;
-  } else {
-    select.disabled = false;
-    $("predictionBtn").disabled = false;
-    status.textContent = "";
+  if(error){
+    status.textContent = "Impossible de charger votre pronostic.";
+    return;
   }
+
+  const chosen = (mine && mine.length) ? mine[0].predicted_winner : null;
+  status.textContent = chosen ? "Pronostic enregistré (définitif) : " + chosen : "";
+
+  $("predictionList").innerHTML = candidates.map(c => {
+    const isChosen = chosen === c[1];
+    return `<div class="candidate"${isChosen ? ' style="border-color:#e8c976;box-shadow:0 0 18px #d8b45e55"' : ""}>
+      <img class="vote-photo" src="${esc(c[2])}" alt="${esc(c[1])}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">
+      <div style="flex:1">
+        <b>${esc(c[1])}</b>
+        <small>${esc(c[0])}</small>
+        <button type="button" data-candidate="${encodeURIComponent(c[1])}" ${chosen ? "disabled" : ""}>
+          ${isChosen ? "♛ Mon pronostic" : "Pronostiquer"}
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll("#predictionList button[data-candidate]").forEach(button => {
+    button.addEventListener("click", () => savePrediction(decodeURIComponent(button.dataset.candidate)));
+  });
 }
 
-async function savePrediction(){
+async function savePrediction(candidate){
   if(!db.nick){
     return toast("Entrez d'abord votre pseudo.");
   }
 
-  const candidate = $("prediction").value;
-
-  if(!candidate){
-    return toast("Choisissez une candidate.");
-  }
-
   if(await getVotesClosed()){
     return toast("Les votes sont clos.");
+  }
+
+  if(!confirm("Confirmer votre pronostic : " + candidate + " ?\nIl sera définitif et ne pourra plus être modifié.")){
+    return;
   }
 
   const guestId = getGuestId();
