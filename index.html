@@ -178,7 +178,39 @@ async function castVote(stageKey, candidateName){
   toast("Vote enregistré !");
   await renderVote();
 }
-function renderPrediction(){document.getElementById("predictionStatus").textContent=db.predictions[db.nick]?"Pronostic enregistré : "+db.predictions[db.nick]:""}
+
+async function renderPrediction(){
+  const select = document.getElementById("prediction");
+  const status = document.getElementById("predictionStatus");
+
+  const { data, error } = await window.missSupabase
+    .from("candidates")
+    .select("name, region")
+    .order("region");
+
+  if(error){
+    status.textContent = "Impossible de charger les candidates.";
+    return;
+  }
+
+  select.innerHTML =
+    '<option value="">Choisissez votre gagnante</option>';
+
+  data.forEach(candidate => {
+    const option = document.createElement("option");
+    option.value = candidate.name;
+    option.textContent = candidate.name + " — " + candidate.region;
+    select.appendChild(option);
+  });
+
+  if(db.predictions[db.nick]){
+    select.value = db.predictions[db.nick];
+    status.textContent =
+      "Pronostic enregistré : " + db.predictions[db.nick];
+  } else {
+    status.textContent = "";
+  }
+}
 function savePrediction(){if(!db.nick)return toast("Entrez d'abord votre pseudo.");let n=document.getElementById("prediction").value;if(!n)return toast("Choisissez une candidate.");db.predictions[db.nick]=n;persist();renderPrediction();toast("Pronostic enregistré !")}
 function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
 
