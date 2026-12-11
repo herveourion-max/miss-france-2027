@@ -137,7 +137,7 @@ const candidates = [
 ];
 
 let db=JSON.parse(localStorage.getItem("mf27db")||'{"votes":{},"predictions":{},"points":{},"nick":"","announcement":"Bienvenue à la soirée Miss France 2027 !","active":"Top 12"}');
-const quiz=[["Combien de candidates régionales sont en lice cette année ?",["12","25","31"],2],["Quelle étape vient après le Top 12 ?",["Top 5","Top 20","Demi-finale à 8"],0],["Quel territoire est représenté par Miss Tahiti ?",["La Polynésie française","La Guyane","La Réunion"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],1],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],3]];
+const quiz=[["Combien de candidates régionales sont en lice cette année ?",["12","25","31"],2],["Quelle étape vient après le Top 12 ?",["Top 5","Top 20","Demi-finale à 8"],0],["Quel territoire est représenté par Miss Tahiti ?",["La Polynésie française","La Guyane","La Réunion"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"]0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2]];
 let qi=0;
 function persist(){localStorage.setItem("mf27db",JSON.stringify(db))}
 
