@@ -158,7 +158,9 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .medal{font-size:clamp(34px,6vw,60px);line-height:1.1}
 .pname{font:700 clamp(16px,2.6vw,28px) Georgia,serif;color:var(--gold2);word-break:break-word}
 .ppts{font-size:clamp(14px,2vw,22px);color:var(--muted);margin-top:4px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;text-align:left}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;text-align:left}
+.chip.has-photo{display:flex;gap:10px;align-items:center}
+.chip-photo{width:54px;height:68px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--gold)}
 .chip{border:1px solid #3a3020;border-radius:12px;padding:8px 10px;background:#111;transition:all .5s}
 .chip small{display:block;color:var(--muted);font-size:11px}
 .chip b{font-size:14px}
@@ -220,7 +222,6 @@ window.missSupabase = window.supabase.createClient(
 <div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
-<div style="text-align:left;margin-top:26px"><h2>Les miss sélectionnées</h2><div id="screenSelected"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
@@ -964,24 +965,6 @@ function officialTablesHtml(sc){
   return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
 }
 
-function selectedHtml(sc){
-  let html = "";
-  [["top12","Top 12"],["top5","Top 5"]].forEach(([key, label]) => {
-    const rows = sc.byStage[key];
-    html += `<h3>♛ ${label}${rows.length ? " · " + rows.length + " qualifiées" : ""}</h3>`;
-    html += rows.length
-      ? `<div class="grid">` + rows.map(r => {
-          const info = candidates.find(c => c[1] === r.name);
-          return `<div class="candidate">
-            ${info ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(r.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">` : '<div class="avatar">♛</div>'}
-            <div style="flex:1"><b>${esc(r.name)}</b><small>${esc(r.region)}</small></div>
-          </div>`;
-        }).join("") + `</div>`
-      : '<p class="muted">Les qualifiées seront annoncées prochainement.</p>';
-  });
-  return html;
-}
-
 function podiumHtml(sc){
   const top = sc.guests.filter(g => g.total > 0).slice(0, 3);
   if(!top.length) return '<p class="muted">Le podium apparaîtra dès les premiers points.</p>';
@@ -998,7 +981,10 @@ function wallHtml(sc){
   const chips = candidates.map(c => {
     const n = c[1];
     const cls = !active ? "" : (w && n === w) ? "win" : q5.includes(n) ? "q5" : q12.includes(n) ? "q12" : "out";
-    return `<div class="chip ${cls}"><small>${esc(c[0])}</small><b>${esc(n)}</b></div>`;
+    const photo = (cls && cls !== "out")
+      ? `<img class="chip-photo" src="${esc(c[2])}" alt="${esc(n)}" loading="lazy" onerror="this.style.display='none'">`
+      : "";
+    return `<div class="chip ${cls}${photo ? " has-photo" : ""}">${photo}<div><small>${esc(c[0])}</small><b>${esc(n)}</b></div></div>`;
   }).join("");
   return `<div class="wall">${chips}</div>
     <p class="muted" style="margin-top:10px">${active ? "Qualifiée Top 12 · <span style='color:#f2dda0'>Qualifiée Top 5</span> · ♛ Gagnante" : "Les 31 candidates : les qualifiées s'illumineront au fil de la soirée."}</p>`;
@@ -1097,7 +1083,6 @@ async function renderOfficialScreen(){
     $("screenPodium").innerHTML = podiumHtml(sc);
     $("screenWall").innerHTML = wallHtml(sc);
     $("screenStats").innerHTML = statsHtml(sc);
-    $("screenSelected").innerHTML = selectedHtml(sc);
     $("screenRanking").innerHTML = sc.guests.length
       ? leaderboardHtml(sc.guests, "screen-tbl")
       : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé.</p>';
