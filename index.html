@@ -173,6 +173,23 @@ window.missSupabase = window.supabase.createClient(
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement des invités</h2><p class="muted">Les points sont attribués aux pronostics et au quiz dans cette version locale.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p><div id="screenResults" class="grid"></div><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></div></section>
 <section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2><p class="muted">Démo locale : cet accès n'est pas sécurisé pour un événement public.</p><label>Code organisateur de démonstration</label><input id="pin" type="password" placeholder="Code (démo : 2027)"><button onclick="adminLogin()">Déverrouiller</button><div id="adminControls" class="hidden"><h3>Contrôle des manches</h3><label>Manche active</label><select id="adminStage"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><label>Annonce affichée sur l'écran</label><input id="announcement" placeholder="Ex. Le Top 12 est annoncé !"><button class="primary" onclick="updateAnnouncement()">Mettre à jour l'écran</button><h3>Résultats de la manche</h3><div id="adminResults"></div><button onclick="exportData()">Exporter les données (JSON)</button><button onclick="resetData()">Réinitialiser la démo</button></div></div></section>
+<h3>Publication des résultats officiels</h3>
+
+<label>Étape de l'élection</label>
+<select id="officialStage">
+  <option value="top12">Qualification au Top 12</option>
+  <option value="top5">Qualification au Top 5</option>
+  <option value="finale">Résultat final</option>
+</select>
+
+<label>Nom de la candidate</label>
+<input id="officialCandidate" placeholder="Nom de la candidate">
+
+<button class="primary" onclick="publishOfficialResult()">
+  PUBLIER LE RÉSULTAT OFFICIEL
+</button>
+
+<div id="officialResultMessage"></div>
 </main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="toast"></div>
 <script>
 const candidates = [
@@ -687,7 +704,34 @@ async function adminLogin(){
   toast("Connexion administrateur réussie !");
   renderAdmin();
 }function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
+async function publishOfficialResult(){
+  const candidate = document.getElementById("officialCandidate").value.trim();
+  const stage = document.getElementById("officialStage").value;
+  const message = document.getElementById("officialResultMessage");
 
+  if(!candidate){
+    message.textContent = "Veuillez saisir le nom de la candidate.";
+    return;
+  }
+
+  message.textContent = "Publication en cours...";
+
+  const { error } = await window.missSupabase
+    .from("contest_results")
+    .insert([{
+      candidate_name: candidate,
+      stage: stage
+    }]);
+
+  if(error){
+    message.textContent = "Erreur lors de la publication.";
+    console.error(error);
+    return;
+  }
+
+  message.textContent = "Résultat officiel publié avec succès !";
+  document.getElementById("officialCandidate").value = "";
+}
 async function renderAdmin(){
   const container = document.getElementById("adminResults");
 
