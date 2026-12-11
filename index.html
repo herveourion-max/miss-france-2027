@@ -185,9 +185,7 @@ window.missSupabase = window.supabase.createClient(
 </select>
 
 <label>Nom de la candidate</label>
-<select id="officialCandidate">
-  <option value="">Choisir une candidate</option>
-</select>
+<div id="officialCandidatesList"></div>
 <button class="primary" onclick="publishOfficialResult()">
   PUBLIER LE RÉSULTAT OFFICIEL
 </button>
@@ -733,35 +731,51 @@ async function adminLogin(){
   renderAdmin();
 }function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
 function fillOfficialCandidates(){
-  const select = document.getElementById("officialCandidate");
+  const container = document.getElementById("officialCandidatesList");
 
-  select.innerHTML = '<option value="">Choisir une candidate</option>';
+  container.innerHTML = "";
 
   candidates.forEach(candidate => {
-    const option = document.createElement("option");
-    option.value = candidate[1];
-    option.textContent = candidate[1];
-    select.appendChild(option);
+    const label = document.createElement("label");
+    label.style.display = "block";
+    label.style.margin = "8px 0";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = candidate[1];
+    checkbox.className = "officialCandidateCheckbox";
+
+    label.appendChild(checkbox);
+    label.appendChild(
+      document.createTextNode(" " + candidate[0] + " — " + candidate[1])
+    );
+
+    container.appendChild(label);
   });
 }
-  async function publishOfficialResult(){
-  const candidate = document.getElementById("officialCandidate").value.trim();
+async function publishOfficialResult(){
   const stage = document.getElementById("officialStage").value;
   const message = document.getElementById("officialResultMessage");
 
-  if(!candidate){
-    message.textContent = "Veuillez saisir le nom de la candidate.";
+  const selectedCandidates = [
+    ...document.querySelectorAll(".officialCandidateCheckbox:checked")
+  ].map(checkbox => checkbox.value);
+
+  if(selectedCandidates.length === 0){
+    message.textContent = "Veuillez cocher au moins une candidate.";
     return;
   }
 
   message.textContent = "Publication en cours...";
 
+  const results = selectedCandidates.map(name => ({
+    candidate_name: name,
+    stage: stage
+  }));
+
   const { error } = await window.missSupabase
     .from("contest_results")
-    .insert([{
-      candidate_name: candidate,
-      stage: stage
-    }]);
+    .insert(results);
 
   if(error){
     message.textContent = "Erreur lors de la publication.";
@@ -769,8 +783,11 @@ function fillOfficialCandidates(){
     return;
   }
 
-  message.textContent = "Résultat officiel publié avec succès !";
-  document.getElementById("officialCandidate").value = "";
+  message.textContent =
+    selectedCandidates.length + " candidate(s) publiée(s) avec succès !";
+
+  document.querySelectorAll(".officialCandidateCheckbox")
+    .forEach(checkbox => checkbox.checked = false);
 }
 async function renderAdmin(){
   const container = document.getElementById("adminResults");
