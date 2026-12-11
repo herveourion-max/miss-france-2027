@@ -262,8 +262,10 @@ async function renderScreen(){
   const sub = document.getElementById("screenSub");
   const results = document.getElementById("screenResults");
 
-  const stage = db.active === "Top 12" ? "top12" :
-                db.active === "Top 5" ? "top5" : "finale";
+  const selectedStage = document.getElementById("stage").value;
+
+const stage = selectedStage === "Top 12" ? "top12" :
+              selectedStage === "Top 5" ? "top5" : "finale";
 
   sub.textContent = db.announcement;
   results.innerHTML = '<p class="muted">Chargement des votes...</p>';
