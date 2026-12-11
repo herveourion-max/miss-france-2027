@@ -298,6 +298,14 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 .winner-pred{color:#ffd9e6}
 .bar{background:#3a1a30}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* COMPTEUR DE VOTES : grand, translucide, collé en haut */
+.vote-counter{position:sticky;top:var(--stickyTop,120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:6px 14px;margin:6px auto 12px;width:fit-content;min-width:160px;border-radius:18px;background:rgba(20,6,15,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.vc-num{font:700 clamp(46px,12vw,84px) Georgia,serif;color:rgba(246,227,180,.82);line-height:1;text-shadow:0 0 24px rgba(224,69,123,.5)}
+.vc-num small{font-size:.45em;opacity:.7}
+.vc-label{color:rgba(255,217,230,.88);font-size:clamp(12px,3vw,16px);letter-spacing:1px;text-align:center}
+.vote-counter.bump .vc-num{animation:vcBump .4s ease}
+@keyframes vcBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -332,7 +340,7 @@ window.missSupabase = window.supabase.createClient(
 </div><div class="panel"><h2>Les étapes de vote</h2><p>① Top 12 · ② Top 5 · ③ Pronostic de la gagnante</p><p class="muted">Les votes de votre soirée sont ludiques et indépendants du vote officiel Miss France.</p></div>
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
-<section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
+<section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 1 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
@@ -709,6 +717,17 @@ async function renderVote(){
         castVote(stageKey, decodeURIComponent(button.dataset.candidate));
       });
     });
+
+  const counter = $("voteCounter");
+  const counterHtml = `<span class="vc-num">${total}<small> / ${maxVotes}</small></span><span class="vc-label">${
+    closed ? "Votes clos" : validated ? "✓ Votes validés" : s + " · pas encore validé"}</span>`;
+  counter.classList.toggle("hidden", !!elig.notice);
+  if(counter.innerHTML !== counterHtml){
+    counter.innerHTML = counterHtml;
+    counter.classList.remove("bump");
+    void counter.offsetWidth;
+    counter.classList.add("bump");
+  }
 
   $("validateVotesBtn").disabled = closed || validated || !total;
   $("validateVotesBtn").textContent = validated ? "✓ Votes validés" : "Valider mes votes";
@@ -1613,8 +1632,11 @@ async function resetData(){
 // Le menu collant se cale sous l'en-tête, quelle que soit sa hauteur (logo agrandi).
 (function(){
   const header = document.querySelector("header"), nav = $("nav");
-  const sync = () => { nav.style.top = header.offsetHeight + "px"; };
-  if(window.ResizeObserver) new ResizeObserver(sync).observe(header);
+  const sync = () => {
+    nav.style.top = header.offsetHeight + "px";
+    document.documentElement.style.setProperty("--stickyTop", (header.offsetHeight + nav.offsetHeight) + "px");
+  };
+  if(window.ResizeObserver){ const ro = new ResizeObserver(sync); ro.observe(header); ro.observe(nav); }
   window.addEventListener("resize", sync);
   window.addEventListener("load", sync);
   sync();
