@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#14060f">
 <title>Miss France 2027 — La soirée</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--gold:#d8b45e;--gold2:#f2dda0;--muted:#b7ad98;--line:#574522}
@@ -258,6 +258,46 @@ header .logo-mf{height:68px;width:auto}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
 @media(max-width:600px){header .logo-mf{height:56px}.screen-logo .logo-mf{height:130px}}
 @media (prefers-reduced-motion:reduce){.logo-mf,.gate-crown::before,.gate-crown::after,header .crown::before,header .crown::after,.screen-logo::before,.screen-logo::after,.winner-crown::before,.winner-crown::after{animation:none}}
+
+/* THÈME « BORDEAUX NUIT & OR CHAMPAGNE » : classe et festif */
+:root{--bg:#14060f;--panel:#1d0c18;--muted:#d3b9c8;--line:#74305a;--rose:#e0457b;--rose2:#ff8fb7;--champ:#f6e3b4}
+body{background:radial-gradient(ellipse at 15% -5%,#611a45 0,transparent 52%),radial-gradient(ellipse at 90% 105%,#4d2a12 0,transparent 50%),radial-gradient(ellipse at 50% 50%,#240a1d 0,#14060f 80%);background-attachment:fixed;color:#fbf3ea}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(#f6e3b4 1px,transparent 1.6px),radial-gradient(#ff9bc0 1px,transparent 1.6px),radial-gradient(#f6e3b4 .8px,transparent 1.3px);background-size:150px 150px,230px 230px,90px 90px;background-position:20px 30px,100px 120px,50px 60px;animation:starDrift 60s linear infinite}
+@keyframes starDrift{to{background-position:20px 330px,100px 420px,50px 240px}}
+header{background:linear-gradient(180deg,#2a0c22ee,#14060fee);border-image:linear-gradient(90deg,transparent,#d8b45e,#e0457b,#d8b45e,transparent) 1}
+nav{background:#14060fee}
+footer{color:#b79bab}
+.panel{background:linear-gradient(145deg,#2c1026 0%,#180914 45%,#12060f 70%,#26102a 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 28%,#c2416f 62%,#f2dda0 100%) border-box;box-shadow:0 0 26px #e0457b22,0 12px 30px #0007}
+.candidate{background:linear-gradient(145deg,#2a0f24 0%,#14060f 60%,#200a1c 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#a8325f 50%,#d8b45e 100%) border-box}
+.stat-card,.chip{background:linear-gradient(145deg,#2a0f24,#14060f)}
+.stat-card{border:1px solid #a8325f}
+.chip{border-color:#4a2040}
+.chip.out{background:#14060f}
+.chip.q12{border-color:var(--gold);background:linear-gradient(135deg,#40163a,#1c0a18)}
+.chip.q5{border-color:var(--champ);background:linear-gradient(135deg,#a8325f,#3a1230);box-shadow:0 0 14px #e0457b88}
+.chip.win{background:linear-gradient(135deg,#fff0b8,#d8b45e);box-shadow:0 0 28px #f6e3b4}
+.tbl-wrap{border:1px solid #74305a;background:linear-gradient(145deg,#220c1d,#12060f)}
+.tbl td{border-bottom:1px solid #4a2040}
+.tbl tbody tr:nth-child(even) td{background:#ffffff0a}
+.tbl th{color:#ffe9b8;background:linear-gradient(90deg,#d8b45e,#e0457b,#d8b45e) bottom/100% 2px no-repeat}
+.winner{background:linear-gradient(145deg,#4a1640,#1c0a18 55%,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 65%,#f2dda0) border-box}
+.pod.p1{background:linear-gradient(180deg,#a8325f,#2c1026 60%,#14060f);border-color:#f2dda0}
+.pod.p2{background:linear-gradient(180deg,#6d5a78,#241230 60%,#12060f);border-color:#cfc5da}
+.pod.p3{background:linear-gradient(180deg,#8a4a2a,#2a1218 60%,#12060f);border-color:#c98a5a}
+.pill{background:linear-gradient(135deg,#40163a,#1c0a18);border-color:#a8325f;color:#ffe9b8}
+.gate-card{background:linear-gradient(145deg,#2c1026,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 70%,#f2dda0) border-box;box-shadow:0 0 50px #e0457b33}
+#guestGate{background:radial-gradient(ellipse at 50% 30%,#6a1d4a 0%,#2a0c22 38%,#0e040a 80%)}
+.gate-card p,.muted{color:var(--muted)}
+.panel h3{-webkit-text-fill-color:#ffd9e6;color:#ffd9e6}
+.tab{background:linear-gradient(180deg,#34122c,#180914)}
+button:not(.primary){background:linear-gradient(180deg,#34122c,#180914) padding-box,linear-gradient(135deg,#f2dda0,#a8325f 50%,#d8b45e) border-box}
+.tab.active{box-shadow:0 0 16px #e0457b66}
+input,select,textarea{background:linear-gradient(180deg,#1d0c18,#12060f);border-color:#74305a}
+input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2px #e0457b55}
+.opt{border-color:#4a2040}
+.winner-pred{color:#ffd9e6}
+.bar{background:#3a1a30}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -365,7 +405,7 @@ const candidates = [
 ];
 
 let db=JSON.parse(localStorage.getItem("mf27db")||'{"votes":{},"predictions":{},"points":{},"nick":"","announcement":"Bienvenue à la soirée Miss France 2027 !","active":"Top 12"}');
-const quiz=[["Qui préside la société Miss France depuis 2021 ?",["Alexia Laroche-Joubert","Sylvie Tellier","Geneviève de Fontenay"],0],["Quelle est la taille minimum (pieds nus) ?",["1m70","1m75","Aucune, le critère a été supprimé"],0],["En quelle année a eu lieu la toute première élection de Miss France ?",["1927","1937","1947"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2],["Miss France 2024, Eve Gilles, représentait quelle région ?",["Languedoc","Nord-Pas-de-Calais","Guyane"],1],["Dans quelle ville a eu lieu l'élection de Miss France 2024 ?",["Caen","Déols","Dijon"],2],["Qui était Miss France 2023 ?",["Indira Ampiot","Diane Leyre","Amandine Petit"],0]];
+const quiz=[["Qui est l'actuel président de la société Miss France ?",["Alexia Laroche-Joubert","Frédéric Gilbert","Sylvie Tellier"],1],["Quelle est la taille minimum (pieds nus) ?",["1m70","1m75","Aucune, le critère a été supprimé"],0],["En quelle année a eu lieu la toute première élection de Miss France ?",["1927","1937","1947"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2],["Miss France 2024, Eve Gilles, représentait quelle région ?",["Languedoc","Nord-Pas-de-Calais","Guyane"],1],["Dans quelle ville a eu lieu l'élection de Miss France 2024 ?",["Caen","Déols","Dijon"],2],["Qui était Miss France 2023 ?",["Indira Ampiot","Diane Leyre","Amandine Petit"],0]];
 let qi=0;
 function persist(){localStorage.setItem("mf27db",JSON.stringify(db))}
 
