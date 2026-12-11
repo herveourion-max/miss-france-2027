@@ -146,6 +146,12 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .tbl tr.top td{color:var(--gold2);font-weight:700}
 .screen-tbl{font-size:clamp(15px,2.2vw,22px)}
 .vote-photo{width:62px;height:76px;object-fit:cover;border-radius:10px;flex:none}
+.winner{text-align:center;padding:30px 10px;margin:10px 0 26px;border:2px solid var(--gold);border-radius:22px;background:radial-gradient(ellipse at top,#3a2c10,#0e0b05);box-shadow:0 0 60px #d8b45e55}
+.winner-crown{font-size:clamp(60px,12vw,120px);color:var(--gold2);text-shadow:0 0 30px #e8c15e;line-height:1}
+.winner-kicker{letter-spacing:6px;color:var(--gold2);font-size:clamp(14px,3vw,24px)}
+.winner-photo{width:min(60vw,320px);max-height:60vh;object-fit:cover;border-radius:20px;border:3px solid var(--gold2);box-shadow:0 0 40px #b58b3b88;margin:14px auto;display:block}
+.winner-name{font:clamp(34px,9vw,84px) Georgia,serif;color:var(--gold2);margin:8px 0}
+.winner-region{font-size:clamp(20px,4vw,40px);color:var(--gold);margin:0 0 8px}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
 .opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
@@ -185,10 +191,11 @@ window.missSupabase = window.supabase.createClient(
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteList" class="grid"></div><p id="voteStatus" class="muted"></p></div></section>
-<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne.</p><select id="prediction"></select><button class="primary" onclick="savePrediction()">Enregistrer mon pronostic</button><p id="predictionStatus" class="muted"></p></div></section>
+<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><select id="prediction"></select><button id="predictionBtn" class="primary" onclick="savePrediction()">Enregistrer mon pronostic</button><p id="predictionStatus" class="muted"></p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div></section>
-<section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bonne réponse au quiz = 0,5 pt. Les points des votes sont comptés après la publication des résultats officiels.</p><div id="leaderboard"></div></div></section>
+<section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
+<div id="winnerBanner"></div>
 <div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
@@ -210,6 +217,11 @@ window.missSupabase = window.supabase.createClient(
 <div id="officialCandidatesList"></div>
 <div class="row"><button class="primary" onclick="publishOfficialResult()">PUBLIER LE RÉSULTAT OFFICIEL</button><button onclick="clearOfficialStage()">Retirer les résultats de cette étape</button></div>
 <p id="officialResultMessage" class="muted"></p></div>
+<div class="admin-box"><h3>Fin des votes</h3>
+<p class="muted">À la fin des votes, les invités ne peuvent plus voter ni modifier leur pronostic, et la gagnante officielle s'affiche en grand sur le Grand écran. Publiez d'abord la gagnante finale ci-dessus.</p>
+<p id="votesStateLabel" class="pill"></p>
+<div class="row"><button class="primary" onclick="endVotes()">LANCER LA FIN DES VOTES</button><button onclick="reopenVotes()">Rouvrir les votes</button></div>
+<p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
 </main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="toast"></div>
@@ -328,7 +340,7 @@ function openCandidate(index){
 
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
-const POINTS = {top12:1, top5:2, finale:5, quiz:0.5};
+const POINTS = {top12:1, top5:2, finale:5, pronostic:10, quiz:0.5};
 const OFFICIAL_MAX = {top12:12, top5:5, finale:1};
 const STAGES = [
   ["top12","Top 12","1 point par bonne candidate"],
@@ -403,13 +415,30 @@ function getGuestId(){
 
 function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
 
+async function eligibleCandidates(s){
+  const all = candidates.map(x => x[1]);
+  if(s === "Top 12") return {list: all, notice: ""};
+  let off;
+  try{ off = await loadOfficial(); }
+  catch(e){ return {list: [], notice: "Impossible de charger les qualifiées."}; }
+  if(s === "Top 5"){
+    const list = all.filter(n => off.top12.includes(n));
+    return {list, notice: list.length ? "" : "Le vote du Top 5 ouvrira dès que les 12 qualifiées seront annoncées."};
+  }
+  const list = all.filter(n => off.top5.includes(n));
+  return {list, notice: list.length ? "" : "Le vote final ouvrira dès que les 5 finalistes seront annoncées."};
+}
+
 async function renderVote(){
-  let s = document.getElementById("stage").value;
-  let stageKey = s === "Top 12" ? "top12" : s === "Top 5" ? "top5" : "finale";
+  let s = $("stage").value;
+  let stageKey = stageKeyOf(s);
   let maxVotes = s === "Top 12" ? 12 : s === "Top 5" ? 5 : 3;
 
-  document.getElementById("stageHint").textContent =
-    "Choisissez jusqu'à " + maxVotes + " candidates.";
+  $("stageHint").textContent = s === "Top 12"
+    ? "Choisissez jusqu'à " + maxVotes + " candidates."
+    : s === "Top 5"
+    ? "Choisissez jusqu'à " + maxVotes + " candidates parmi les 12 qualifiées."
+    : "Choisissez jusqu'à " + maxVotes + " candidates parmi les 5 finalistes.";
 
   let {data, error} = await window.missSupabase
     .from("votes")
@@ -417,19 +446,19 @@ async function renderVote(){
     .eq("stage", stageKey);
 
   if(error){
-    document.getElementById("voteStatus").textContent =
-      "Impossible de charger les votes.";
+    $("voteStatus").textContent = "Impossible de charger les votes.";
     return;
   }
 
+  const closed = await getVotesClosed();
+  const elig = await eligibleCandidates(s);
+
   let myVotes = data.filter(v => v.guest_id === getGuestId());
   let selected = myVotes.map(v => v.candidate_name);
-  let p = pool(s);
 
-  document.getElementById("voteList").innerHTML = p.map(n => {
+  $("voteList").innerHTML = elig.list.map(n => {
     let already = selected.includes(n);
     let limitReached = selected.length >= maxVotes;
-
     const info = candidates.find(c => c[1] === n);
     const photo = info
       ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(n)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">`
@@ -442,7 +471,7 @@ async function renderVote(){
         <small>${esc(info ? info[0] : "")}</small>
         <button type="button"
           data-candidate="${encodeURIComponent(n)}"
-          ${already || limitReached ? "disabled" : ""}>
+          ${already || limitReached || closed ? "disabled" : ""}>
           ${already ? "✓ Sélectionnée" : "Voter pour elle"}
         </button>
       </div>
@@ -456,12 +485,20 @@ async function renderVote(){
       });
     });
 
-  document.getElementById("voteStatus").textContent =
-    selected.length + " / " + maxVotes + " votes utilisés.";
+  $("voteStatus").textContent = closed
+    ? "Les votes sont clos."
+    : elig.notice || (selected.length + " / " + maxVotes + " votes utilisés.");
 }
 
 async function castVote(stageKey, candidateName){
   if(!db.nick) return toast("Entrez d'abord votre pseudo.");
+  if(await getVotesClosed()) return toast("Les votes sont clos.");
+
+  const label = stageKey === "top12" ? "Top 12" : stageKey === "top5" ? "Top 5" : "Finale";
+  const elig = await eligibleCandidates(label);
+  if(!elig.list.includes(candidateName)){
+    return toast("Cette candidate n'est pas sélectionnable à cette étape.");
+  }
 
   let maxVotes = stageKey === "top12" ? 12 :
                  stageKey === "top5" ? 5 : 3;
@@ -534,8 +571,12 @@ async function renderPrediction(){
 
   if(mine && mine.length){
     select.value = mine[0].predicted_winner;
-    status.textContent = "Pronostic enregistré : " + mine[0].predicted_winner;
+    select.disabled = true;
+    $("predictionBtn").disabled = true;
+    status.textContent = "Pronostic enregistré (définitif) : " + mine[0].predicted_winner;
   } else {
+    select.disabled = false;
+    $("predictionBtn").disabled = false;
     status.textContent = "";
   }
 }
@@ -551,16 +592,33 @@ async function savePrediction(){
     return toast("Choisissez une candidate.");
   }
 
+  if(await getVotesClosed()){
+    return toast("Les votes sont clos.");
+  }
+
   const guestId = getGuestId();
+
+  // Un pronostic est définitif : on refuse s'il en existe déjà un.
+  const { data: existing } = await window.missSupabase
+    .from("guest_predictions")
+    .select("guest_id")
+    .eq("guest_id", guestId)
+    .limit(1);
+
+  if(existing && existing.length){
+    toast("Votre pronostic est déjà enregistré et ne peut plus être modifié.");
+    renderPrediction();
+    return;
+  }
 
   const { error } = await window.missSupabase
     .from("guest_predictions")
-    .upsert({
+    .insert({
       guest_id: guestId,
       guest_name: db.nick,
       predicted_winner: candidate,
       updated_at: new Date().toISOString()
-    }, { onConflict: "guest_id" });
+    });
 
   if(error){
     console.error(error);
@@ -570,8 +628,8 @@ async function savePrediction(){
   db.predictions[db.nick] = candidate;
   persist();
 
-  $("predictionStatus").textContent = "Pronostic enregistré : " + candidate;
   toast("Pronostic enregistré !");
+  renderPrediction();
 }
 
 /* ---------- Quiz (0,5 point par bonne réponse) ---------- */
@@ -699,37 +757,48 @@ async function fetchAll(table, cols, orderCol){
   return all;
 }
 
+async function getVotesClosed(){
+  const { data, error } = await window.missSupabase
+    .from("event_state").select("value").eq("key", "votes_closed").limit(1);
+  if(error) return false;
+  return !!(data && data.length && data[0].value === "true");
+}
+
 // Retourne le classement des invités et, pour chaque candidate officielle,
-// la liste des invités qui ont voté juste.
+// la liste des invités qui ont voté juste. La gagnante n'est prise en compte
+// (points, tableaux, annonce) qu'une fois la fin des votes lancée.
 async function computeScoring(){
-  const [votes, preds, quizRows, results] = await Promise.all([
+  const [votes, preds, quizRows, results, closed] = await Promise.all([
     fetchAll("votes", "guest_id,guest_name,stage,candidate_name", "id"),
     fetchAll("guest_predictions", "guest_id,guest_name,predicted_winner"),
     fetchAll("quiz_scores", "guest_id,guest_name,points"),
-    fetchAll("contest_results", "stage,candidate_name")
+    fetchAll("contest_results", "stage,candidate_name"),
+    getVotesClosed()
   ]);
 
   const official = {top12:[], top5:[], finale:[]};
   results.forEach(r => { if(official[r.stage] && !official[r.stage].includes(r.candidate_name)) official[r.stage].push(r.candidate_name); });
+  if(!closed) official.finale = [];
+  const winner = official.finale[0] || null;
 
   const guests = new Map();
   const get = (id, name) => {
-    if(!guests.has(id)) guests.set(id, {id, name:"Invité", picks:{top12:new Set(), top5:new Set(), finale:new Set()}, quiz:0});
+    if(!guests.has(id)) guests.set(id, {id, name:"Invité", picks:{top12:new Set(), top5:new Set(), finale:new Set()}, pred:null, quiz:0});
     const g = guests.get(id);
     if(name) g.name = name;
     return g;
   };
 
   votes.forEach(v => { if(v.guest_id && get(v.guest_id, v.guest_name).picks[v.stage]) get(v.guest_id, v.guest_name).picks[v.stage].add(v.candidate_name); });
-  // Le pronostic de la gagnante compte comme un choix pour la finale.
-  preds.forEach(p => { if(p.guest_id && p.predicted_winner) get(p.guest_id, p.guest_name).picks.finale.add(p.predicted_winner); });
+  preds.forEach(p => { if(p.guest_id) get(p.guest_id, p.guest_name).pred = p.predicted_winner || null; });
   quizRows.forEach(r => { if(r.guest_id) get(r.guest_id, r.guest_name).quiz = Number(r.points) || 0; });
 
   const list = [...guests.values()].map(g => {
     const hit = k => official[k].filter(n => g.picks[k].has(n)).length;
     const h12 = hit("top12"), h5 = hit("top5"), hF = hit("finale") > 0 ? 1 : 0;
-    const p12 = h12 * POINTS.top12, p5 = h5 * POINTS.top5, pF = hF * POINTS.finale;
-    return {name:g.name, h12, h5, hF, p12, p5, pF, quiz:g.quiz, total:p12 + p5 + pF + g.quiz};
+    const hP = (winner && g.pred === winner) ? 1 : 0;
+    const p12 = h12 * POINTS.top12, p5 = h5 * POINTS.top5, pF = hF * POINTS.finale, pP = hP * POINTS.pronostic;
+    return {name:g.name, h12, h5, hF, hP, p12, p5, pF, pP, quiz:g.quiz, total:p12 + p5 + pF + pP + g.quiz};
   });
   list.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
 
@@ -741,8 +810,13 @@ async function computeScoring(){
       return {name, region:regionOf(name), voters, points:voters.length * POINTS[key], each:POINTS[key]};
     }).sort((a, b) => a.region.localeCompare(b.region, "fr"));
   });
+  byStage.pronostic = winner ? [(() => {
+    const voters = [...guests.values()].filter(g => g.pred === winner).map(g => g.name)
+      .sort((a, b) => a.localeCompare(b, "fr"));
+    return {name:winner, region:regionOf(winner), voters, points:voters.length * POINTS.pronostic, each:POINTS.pronostic};
+  })()] : [];
 
-  return {guests:list, byStage};
+  return {guests:list, byStage, closed, winner};
 }
 
 /* ---------- Classement général ---------- */
@@ -772,25 +846,28 @@ async function renderLeaderboard(){
       <td class="num">${fmt(g.p12)}</td>
       <td class="num">${fmt(g.p5)}</td>
       <td class="num">${fmt(g.pF)}</td>
+      <td class="num">${fmt(g.pP)}</td>
       <td class="num">${fmt(g.quiz)}</td>
       <td class="num"><b>${fmt(g.total)}</b></td>
     </tr>`;
   }).join("");
 
   container.innerHTML = `<div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th class="num">#</th><th>Invité</th><th class="num">Top 12</th><th class="num">Top 5</th><th class="num">Gagnante</th><th class="num">Quiz</th><th class="num">Total</th></tr></thead>
+    <thead><tr><th class="num">#</th><th>Invité</th><th class="num">Top 12</th><th class="num">Top 5</th><th class="num">Gagnante</th><th class="num">Pronostic</th><th class="num">Quiz</th><th class="num">Total</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 
 /* ---------- Grand écran ---------- */
 function officialTablesHtml(sc){
   let html = "";
-  STAGES.forEach(([key, label, rule]) => {
+  const blocks = [...STAGES, ["pronostic","Pronostic de la gagnante","10 points en plus pour un bon pronostic"]];
+  blocks.forEach(([key, label, rule]) => {
     const rows = sc.byStage[key];
     if(!rows.length) return;
+    const colVoters = key === "pronostic" ? "Invités ayant correctement pronostiqué" : "Invités ayant correctement voté";
     html += `<h3>♛ ${esc(label)} <span class="muted" style="font-size:14px">· ${esc(rule)}</span></h3>
       <div class="tbl-wrap"><table class="tbl screen-tbl">
-      <thead><tr><th>Région</th><th>Candidate</th><th>Invités ayant correctement voté</th><th class="num">Points attribués</th></tr></thead><tbody>` +
+      <thead><tr><th>Région</th><th>Candidate</th><th>${colVoters}</th><th class="num">Points attribués</th></tr></thead><tbody>` +
       rows.map(r => `<tr>
         <td>${esc(r.region)}</td>
         <td><b>${esc(r.name)}</b></td>
@@ -801,10 +878,23 @@ function officialTablesHtml(sc){
   return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
 }
 
+function winnerBannerHtml(name){
+  const info = candidates.find(c => c[1] === name);
+  return `<div class="winner">
+    <div class="winner-crown">♛</div>
+    <p class="winner-kicker">MISS FRANCE 2027</p>
+    ${info ? `<img class="winner-photo" src="${esc(info[2])}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
+    <h2 class="winner-name">${esc(name)}</h2>
+    <p class="winner-region">${esc(info ? info[0] : "")}</p>
+    <p class="muted">Les votes sont clos · Félicitations à la gagnante !</p>
+  </div>`;
+}
+
 async function renderOfficialScreen(){
   const box = $("officialResultsDisplay");
   try{
     const sc = await computeScoring();
+    $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner) : "";
     box.innerHTML = officialTablesHtml(sc);
   }catch(e){
     console.error(e);
@@ -857,6 +947,7 @@ async function refreshAdminState(){
     $("adminWho").textContent = "Connecté : " + (session.user.email || "administrateur");
     renderAdmin();
     fillOfficialCandidates();
+    updateVotesStateLabel();
   }
   return !!session;
 }
@@ -1013,6 +1104,55 @@ async function clearOfficialStage(){
   if(error){ console.error(error); message.textContent = "Erreur : " + error.message; return; }
   message.textContent = "Résultats de l'étape retirés.";
   fillOfficialCandidates();
+}
+
+async function updateVotesStateLabel(){
+  const closed = await getVotesClosed();
+  $("votesStateLabel").textContent = closed ? "Votes clos" : "Votes ouverts";
+}
+
+async function setVotesClosed(closed){
+  const { error } = await window.missSupabase
+    .from("event_state")
+    .upsert({ key: "votes_closed", value: closed ? "true" : "false" }, { onConflict: "key" });
+  return error;
+}
+
+async function endVotes(){
+  const msg = $("votesStateMessage");
+  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+
+  let off;
+  try{ off = await loadOfficial(); }
+  catch(e){ msg.textContent = "Impossible de charger les résultats officiels."; return; }
+
+  if(off.finale.length !== 1){
+    msg.textContent = "Publiez d'abord la gagnante finale (étape « Gagnante finale »).";
+    return;
+  }
+
+  if(!confirm("Lancer la fin des votes ? Les invités ne pourront plus voter et la gagnante sera affichée en grand sur le Grand écran.")) return;
+
+  const error = await setVotesClosed(true);
+  if(error){
+    console.error(error);
+    msg.textContent = "Erreur : " + error.message + " (la table event_state existe-t-elle ? voir le script SQL)";
+    return;
+  }
+  msg.textContent = "Votes clos. La gagnante est affichée sur le Grand écran.";
+  updateVotesStateLabel();
+  renderScreen();
+}
+
+async function reopenVotes(){
+  const msg = $("votesStateMessage");
+  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+  if(!confirm("Rouvrir les votes ? La gagnante ne sera plus affichée.")) return;
+  const error = await setVotesClosed(false);
+  if(error){ console.error(error); msg.textContent = "Erreur : " + error.message; return; }
+  msg.textContent = "Votes rouverts.";
+  updateVotesStateLabel();
+  renderScreen();
 }
 
 async function renderAdmin(){
