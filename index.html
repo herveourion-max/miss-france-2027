@@ -684,6 +684,32 @@ const stage = selectedStage === "Top 12" ? "top12" :
         </div>
       `).join("")
     : '<p class="muted">Aucun vote pour cette manche.</p>';
+  const officialContainer = document.getElementById("officialResultsDisplay");
+
+  const { data: officialData, error: officialError } =
+    await window.missSupabase
+      .from("contest_results")
+      .select("candidate_name")
+      .eq("stage", stage);
+
+  officialContainer.innerHTML = "";
+
+  if(officialError){
+    officialContainer.textContent = "Impossible de charger les résultats officiels.";
+  } else if(!officialData.length){
+    officialContainer.textContent = "Les résultats officiels seront annoncés prochainement.";
+  } else {
+    officialData.forEach(result => {
+      const card = document.createElement("div");
+      card.className = "panel";
+
+      const name = document.createElement("h3");
+      name.textContent = "♛ " + result.candidate_name;
+
+      card.appendChild(name);
+      officialContainer.appendChild(card);
+    });
+  }
 }
 async function adminLogin(){
   const email = prompt("Adresse e-mail administrateur :");
