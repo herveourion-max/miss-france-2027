@@ -339,6 +339,17 @@ body.tv-mode #ecran .panel>p:last-child{display:none}
 .g-total{font:700 clamp(26px,3.4vw,40px) Georgia,serif;color:rgba(246,227,180,.96);text-align:right}
 .g-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 6px;color:var(--muted);font-size:14px}
 .g-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* Jauges compactes */
+.gauges{display:grid;grid-template-columns:1fr;gap:6px 26px;margin:8px 0}
+@media(min-width:900px){.gauges{grid-template-columns:1fr 1fr}}
+.g-row{grid-template-columns:34px 1fr 52px;gap:8px}
+.g-rank{font-size:17px}
+.g-name{font-size:14px;margin-bottom:2px;line-height:1.15}
+.g-bar{height:12px;border-radius:7px}
+.g-total{font-size:19px}
+.g-legend{font-size:12px;margin:8px 0 2px;gap:4px 14px}
+.g-legend i{width:10px;height:10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -379,7 +390,7 @@ window.missSupabase = window.supabase.createClient(
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 1 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
-<div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
+<div style="text-align:left;margin-top:10px"><h2>Le classement des invités</h2><div id="screenRanking"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
@@ -1308,7 +1319,8 @@ async function renderLeaderboard(){
     return;
   }
 
-  container.innerHTML = leaderboardHtml(sc.guests);
+  container.innerHTML = sc.guests.length ? gaugesHtml(sc.guests) : '<p class="muted">Aucun participant pour le moment.</p>';
+  growGauges(container);
 }
 
 /* ---------- Grand écran ---------- */
@@ -1474,7 +1486,6 @@ async function renderOfficialScreen(){
       confettiFor = sc.winner;
       launchConfetti();
     }
-    $("screenPodium").innerHTML = podiumHtml(sc);
     $("screenWall").innerHTML = wallHtml(sc);
     $("screenStats").innerHTML = statsHtml(sc);
     const rankHtml = sc.guests.length
