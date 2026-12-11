@@ -227,7 +227,33 @@ function getGuestId(){
   return id;
 }
 renderCandidates();
-nextQuiz();
+if(db.nick){
+  window.missSupabase
+    .from("quiz_participants")
+    .select("guest_name")
+    .eq("guest_name", db.nick)
+    .maybeSingle()
+    .then(({data, error}) => {
+      if(error){
+        document.getElementById("quizResult").textContent =
+          "Impossible de vérifier votre participation.";
+        return;
+      }
+
+      if(data){
+        qi = quiz.length;
+        document.getElementById("question").textContent =
+          "Vous avez déjà participé au quiz.";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("quizResult").textContent =
+          "Une seule participation est autorisée par pseudo.";
+      } else {
+        nextQuiz();
+      }
+    });
+} else {
+  nextQuiz();
+}
 
 if(db.nick){
   document.getElementById("nickname").value=db.nick;
@@ -403,6 +429,7 @@ let quiz
 function nextQuiz(){let q=quiz[qi%quiz.length];document.getElementById("question").textContent=q[0];document.getElementById("answers").innerHTML=q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${a}</button>`).join("");document.getElementById("quizResult").textContent="Question "+(qi%quiz.length+1)+" / "+quiz.length}
 
 async function answerQuiz(i){
+  if(qi >= quiz.length) return;
   let q = quiz[qi % quiz.length];
 
   if(i === q[2]){
