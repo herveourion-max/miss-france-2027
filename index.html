@@ -320,6 +320,8 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 body.tv-mode header,body.tv-mode nav,body.tv-mode footer{display:none!important}
 body.tv-mode main{max-width:none;padding:18px 3vw;zoom:1.3}
 body.tv-mode{cursor:none}
+body.tv-mode .tv-hide,body.tv-mode #winnerBanner{display:none!important}
+body.tv-mode .podium{margin:18px 0 26px}
 body.tv-mode #ecran .panel>p:last-child{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -362,9 +364,9 @@ window.missSupabase = window.supabase.createClient(
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
 <div style="text-align:left;margin-top:10px"><h2>Le podium des invités</h2><div id="screenPodium"></div><div id="screenRanking"></div></div>
-<div style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
-<div style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
-<div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
+<div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
+<div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
+<div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
 <section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2>
 <div id="adminLoginBox"><p class="muted">Accès réservé à l'organisateur : connectez-vous avec le compte administrateur.</p>
@@ -1425,7 +1427,7 @@ async function renderOfficialScreen(){
   try{
     const sc = await computeScoring();
     $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner, sc) : "";
-    if(sc.closed && sc.winner && confettiFor !== sc.winner && !$("ecran").classList.contains("hidden")){
+    if(sc.closed && sc.winner && confettiFor !== sc.winner && !$("ecran").classList.contains("hidden") && !document.body.classList.contains("tv-mode")){
       confettiFor = sc.winner;
       launchConfetti();
     }
@@ -1772,6 +1774,14 @@ function applyTvMode(){
 }
 window.addEventListener("hashchange", applyTvMode);
 applyTvMode();
+// En mode TV, la page défile doucement si le classement dépasse l'écran.
+setInterval(() => {
+  if(!document.body.classList.contains("tv-mode")) return;
+  const maxY = document.documentElement.scrollHeight - window.innerHeight;
+  if(maxY <= 10) return;
+  const y = window.scrollY;
+  window.scrollTo({ top: y >= maxY - 5 ? 0 : Math.min(maxY, y + window.innerHeight * 0.7), behavior: "smooth" });
+}, 6000);
 syncAdminTab();
 syncQuizTab();
 syncPronosticsTab();
