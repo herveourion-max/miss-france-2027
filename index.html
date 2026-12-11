@@ -350,6 +350,14 @@ body.tv-mode #ecran .panel>p:last-child{display:none}
 .g-total{font-size:19px}
 .g-legend{font-size:12px;margin:8px 0 2px;gap:4px 14px}
 .g-legend i{width:10px;height:10px}
+
+body.tv-mode #screenSub,body.tv-mode #screenRankTitle,body.tv-mode #ecran .muted{display:none!important}
+#classement h2{font-size:20px}
+#classement .muted{font-size:12px}
+#classement .g-name{font-size:12px}
+#classement .g-total{font-size:16px}
+#classement .g-rank{font-size:14px}
+#classement .g-bar{height:10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -390,7 +398,7 @@ window.missSupabase = window.supabase.createClient(
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 1 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
-<div style="text-align:left;margin-top:10px"><h2>Le classement des invités</h2><div id="screenRanking"></div></div>
+<div style="text-align:left;margin-top:10px"><h2 id="screenRankTitle">Le classement des invités</h2><div id="screenRanking"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
@@ -1362,7 +1370,7 @@ function gaugesHtml(guests){
     </div>`;
   }).join("");
   return `<div class="gauges">${rows}</div>
-    <div class="g-legend"><span><i class="s12"></i>Top 12 (1 pt)</span><span><i class="s5"></i>Top 5 (2 pts)</span><span><i class="sF"></i>Gagnante (5 pts)</span><span><i class="sP"></i>Pronostic (10 pts)</span><span><i class="sQ"></i>Quiz (1 pt)</span></div>`;
+    `;
 }
 
 function growGauges(box){
