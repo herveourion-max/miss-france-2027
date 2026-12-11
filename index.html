@@ -322,7 +322,7 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <header><div class="crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
-<button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab" data-tab="admin">Organisateur</button>
+<button class="tab active" data-tab="accueil">Accueil</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
 </nav>
 <main>
 <section id="accueil" class="view">
@@ -1220,6 +1220,20 @@ async function renderScreen(){
 }
 
 /* ---------- Espace organisateur ---------- */
+// L'onglet Organisateur reste caché pour les invités : il apparaît seulement
+// avec l'adresse secrète « …/#organisateur » ou si l'administrateur est déjà connecté.
+async function syncAdminTab(){
+  let visible = location.hash.toLowerCase() === "#organisateur";
+  if(!visible){
+    try{
+      const { data } = await window.missSupabase.auth.getSession();
+      visible = !!(data && data.session);
+    }catch(e){}
+  }
+  $("adminTab").classList.toggle("hidden", !visible);
+}
+window.addEventListener("hashchange", syncAdminTab);
+
 async function refreshAdminState(){
   const { data } = await window.missSupabase.auth.getSession();
   const session = data && data.session;
@@ -1253,12 +1267,15 @@ async function adminLogin(){
   $("adminPassword").value = "";
   toast("Connexion administrateur réussie !");
   refreshAdminState();
+  syncAdminTab();
 }
 
 async function adminLogout(){
   await window.missSupabase.auth.signOut();
   $("officialCandidatesList").innerHTML = "";
-  refreshAdminState();
+  if(location.hash) history.replaceState(null, "", location.pathname + location.search);
+  await syncAdminTab();
+  show("accueil");
   toast("Déconnecté.");
 }
 
@@ -1511,6 +1528,7 @@ if(db.nick){
   $("nickname").value = db.nick;
 }
 checkQuizParticipation();
+syncAdminTab();
 
 setInterval(() => {
   if(!$("ecran").classList.contains("hidden")){
