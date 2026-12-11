@@ -196,6 +196,8 @@ window.missSupabase = window.supabase.createClient(
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><p class="muted">Points cumulés : bonne candidate au Top 12 = 1 pt · au Top 5 = 2 pts · bonne gagnante = 5 pts · bon pronostic de la gagnante = +10 pts · bonne réponse au quiz = 0,5 pt. Les points sont comptés après la publication des résultats officiels ; la gagnante est comptée à la fin des votes.</p><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown" style="font-size:55px">♛</div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
 <div id="winnerBanner"></div>
+<div style="text-align:left;margin-top:10px"><h2>Les miss sélectionnées</h2><div id="screenSelected"></div></div>
+<div style="text-align:left;margin-top:26px"><h2>Points des participants</h2><div id="screenRanking"></div></div>
 <div style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <div style="text-align:left;margin-top:10px"><h3>Votes de la soirée</h3><div id="screenResults" class="grid"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
@@ -811,6 +813,27 @@ async function computeScoring(){
 }
 
 /* ---------- Classement général ---------- */
+function leaderboardHtml(guests, extraClass){
+  let rank = 0, prev = null;
+  const rows = guests.map((g, i) => {
+    if(g.total !== prev){ rank = i + 1; prev = g.total; }
+    return `<tr class="${rank===1&&g.total>0?"top":""}">
+      <td class="num">${rank}</td>
+      <td>${esc(g.name)}</td>
+      <td class="num">${fmt(g.p12)}</td>
+      <td class="num">${fmt(g.p5)}</td>
+      <td class="num">${fmt(g.pF)}</td>
+      <td class="num">${fmt(g.pP)}</td>
+      <td class="num">${fmt(g.quiz)}</td>
+      <td class="num"><b>${fmt(g.total)}</b></td>
+    </tr>`;
+  }).join("");
+
+  return `<div class="tbl-wrap"><table class="tbl ${extraClass || ""}">
+    <thead><tr><th class="num">#</th><th>Invité</th><th class="num">Top 12</th><th class="num">Top 5</th><th class="num">Gagnante</th><th class="num">Pronostic</th><th class="num">Quiz</th><th class="num">Total</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
 async function renderLeaderboard(){
   const container = $("leaderboard");
   container.innerHTML = '<p class="muted">Chargement du classement...</p>';
@@ -828,24 +851,7 @@ async function renderLeaderboard(){
     return;
   }
 
-  let rank = 0, prev = null;
-  const rows = sc.guests.map((g, i) => {
-    if(g.total !== prev){ rank = i + 1; prev = g.total; }
-    return `<tr class="${rank===1&&g.total>0?"top":""}">
-      <td class="num">${rank}</td>
-      <td>${esc(g.name)}</td>
-      <td class="num">${fmt(g.p12)}</td>
-      <td class="num">${fmt(g.p5)}</td>
-      <td class="num">${fmt(g.pF)}</td>
-      <td class="num">${fmt(g.pP)}</td>
-      <td class="num">${fmt(g.quiz)}</td>
-      <td class="num"><b>${fmt(g.total)}</b></td>
-    </tr>`;
-  }).join("");
-
-  container.innerHTML = `<div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th class="num">#</th><th>Invité</th><th class="num">Top 12</th><th class="num">Top 5</th><th class="num">Gagnante</th><th class="num">Pronostic</th><th class="num">Quiz</th><th class="num">Total</th></tr></thead>
-    <tbody>${rows}</tbody></table></div>`;
+  container.innerHTML = leaderboardHtml(sc.guests);
 }
 
 /* ---------- Grand écran ---------- */
@@ -869,6 +875,24 @@ function officialTablesHtml(sc){
   return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
 }
 
+function selectedHtml(sc){
+  let html = "";
+  [["top12","Top 12"],["top5","Top 5"]].forEach(([key, label]) => {
+    const rows = sc.byStage[key];
+    html += `<h3>♛ ${label}${rows.length ? " · " + rows.length + " qualifiées" : ""}</h3>`;
+    html += rows.length
+      ? `<div class="grid">` + rows.map(r => {
+          const info = candidates.find(c => c[1] === r.name);
+          return `<div class="candidate">
+            ${info ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(r.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">` : '<div class="avatar">♛</div>'}
+            <div style="flex:1"><b>${esc(r.name)}</b><small>${esc(r.region)}</small></div>
+          </div>`;
+        }).join("") + `</div>`
+      : '<p class="muted">Les qualifiées seront annoncées prochainement.</p>';
+  });
+  return html;
+}
+
 function winnerBannerHtml(name){
   const info = candidates.find(c => c[1] === name);
   return `<div class="winner">
@@ -886,6 +910,10 @@ async function renderOfficialScreen(){
   try{
     const sc = await computeScoring();
     $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner) : "";
+    $("screenSelected").innerHTML = selectedHtml(sc);
+    $("screenRanking").innerHTML = sc.guests.length
+      ? leaderboardHtml(sc.guests, "screen-tbl")
+      : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé.</p>';
     box.innerHTML = officialTablesHtml(sc);
   }catch(e){
     console.error(e);
