@@ -145,9 +145,11 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .tbl .names{color:var(--muted);font-size:13px;margin-top:3px}
 .tbl tr.top td{color:var(--gold2);font-weight:700}
 .screen-tbl{font-size:clamp(15px,2.2vw,22px)}
+.vote-photo{width:62px;height:76px;object-fit:cover;border-radius:10px;flex:none}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .opt{display:block;margin:8px 0;padding:8px 10px;border:1px solid #3a3020;border-radius:10px;color:#f4e7c5;font-size:15px;cursor:pointer}
 .opt input{width:auto;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:600px){#voteList .candidate img.vote-photo{width:62px;height:76px}#voteList .candidate{flex-direction:row}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -428,10 +430,16 @@ async function renderVote(){
     let already = selected.includes(n);
     let limitReached = selected.length >= maxVotes;
 
+    const info = candidates.find(c => c[1] === n);
+    const photo = info
+      ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(n)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">`
+      : '<div class="avatar">♛</div>';
+
     return `<div class="candidate">
-      <div class="avatar">♛</div>
+      ${photo}
       <div style="flex:1">
-        <b>${n}</b>
+        <b>${esc(n)}</b>
+        <small>${esc(info ? info[0] : "")}</small>
         <button type="button"
           data-candidate="${encodeURIComponent(n)}"
           ${already || limitReached ? "disabled" : ""}>
