@@ -73,8 +73,20 @@ function getGuestId(){
   }
   return id;
 }
-function renderCandidates(){document.getElementById("candidateGrid").innerHTML=candidates.map(([r,n],i)=>`<div class="candidate"><div class="avatar">♛</div><div><b>${n}</b><small>Miss ${r}</small><a style="color:#d8b45e;font-size:12px" target="_blank" rel="noopener" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html">Portrait officiel ↗</a></div></div>`).join("");document.getElementById("prediction").innerHTML='<option value="">Choisir une candidate</option>'+candidates.map(([r,n])=>`<option value="${n}">${n} — ${r}</option>`).join("")}
-function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
+renderCandidates();
+nextQuiz();
+
+if(db.nick){
+  document.getElementById("nickname").value=db.nick;
+}
+
+setInterval(() => {
+  const screen = document.getElementById("ecran");
+
+  if(!screen.classList.contains("hidden")){
+    renderScreen();
+  }
+}, 5000);function pool(stage){if(stage==="Top 12"&&db.top12?.length)return db.top12;if(stage==="Top 5"&&db.top5?.length)return db.top5;if(stage==="Finale"&&db.finalists?.length)return db.finalists;return candidates.map(x=>x[1])}
 
 async function renderVote(){
   let s = document.getElementById("stage").value;
@@ -244,9 +256,50 @@ async function renderLeaderboard(){
         </div>`
       ).join("")
     : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé au quiz.</p>';
+}  
+async function renderScreen(){
+  const title = document.getElementById("screenTitle");
+  const sub = document.getElementById("screenSub");
+  const results = document.getElementById("screenResults");
+
+  const stage = db.active === "Top 12" ? "top12" :
+                db.active === "Top 5" ? "top5" : "finale";
+
+  sub.textContent = db.announcement;
+  results.innerHTML = '<p class="muted">Chargement des votes...</p>';
+
+  const { data, error } = await window.missSupabase
+    .from("votes")
+    .select("candidate_name")
+    .eq("stage", stage);
+
+  if(error){
+    results.innerHTML =
+      '<p class="muted">Impossible de charger les votes.</p>';
+    return;
+  }
+
+  const counts = {};
+
+  data.forEach(vote => {
+    counts[vote.candidate_name] =
+      (counts[vote.candidate_name] || 0) + 1;
+  });
+
+  const sorted = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1]);
+
+  title.textContent = "MISS FRANCE 2027";
+
+  results.innerHTML = sorted.length
+    ? sorted.map(([name, count], i) => `
+        <div class="panel">
+          <h3>${i + 1}. ${name}</h3>
+          <div class="stat">${count} vote(s)</div>
+        </div>
+      `).join("")
+    : '<p class="muted">Aucun vote pour cette manche.</p>';
 }
- 
-  function renderScreen(){document.getElementById("screenSub").textContent=db.announcement;let s=db.active;let counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("screenResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="panel"><h3>${n}</h3><div class="stat">${c} vote(s)</div></div>`).join("")||'<p class="muted">Les résultats apparaîtront ici.</p>'}
 function adminLogin(){if(document.getElementById("pin").value==="2027"){document.getElementById("adminControls").classList.remove("hidden");toast("Mode organisateur de démonstration ouvert.");renderAdmin()}else toast("Code incorrect.")}
 function updateAnnouncement(){db.announcement=document.getElementById("announcement").value||db.announcement;db.active=document.getElementById("adminStage").value;persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.")}
 function renderAdmin(){let s=document.getElementById("adminStage").value,counts={};Object.values(db.votes[s]||{}).forEach(n=>counts[n]=(counts[n]||0)+1);document.getElementById("adminResults").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<p>${n} — <b>${c}</b> vote(s)</p>`).join("")||'<p class="muted">Aucun vote pour cette manche.</p>'}
