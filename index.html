@@ -231,6 +231,16 @@ header h1,.gate-card h1,.winner-name{animation:shine 5s linear infinite}
 button:not(.primary){border:1px solid transparent;background:linear-gradient(180deg,#2a2213,#14110a) padding-box,linear-gradient(135deg,#f2dda0,#6d5420 50%,#d8b45e) border-box}
 .admin-box{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#d8b45e,transparent) 1}
 input,select,textarea{background:linear-gradient(180deg,#14110a,#0b0b0b)}
+
+/* LISIBILITÉ : titres clairs sur fonds sombres */
+.panel{background:linear-gradient(145deg,#241c0c 0%,#141008 40%,#0e0c07 70%,#1c160a 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 30%,#6d5420 60%,#f2dda0 100%) border-box}
+.candidate{background:linear-gradient(145deg,#1f180b 0%,#100d07 55%,#171108 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#8a6a28 50%,#d8b45e 100%) border-box}
+.stat-card,.chip{background:linear-gradient(145deg,#1c160a,#0e0c07)}
+.panel h2,.panel h3,.panel .stat,.pname,.winner-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff6d6;color:#fff6d6;animation:none;text-shadow:0 1px 8px #000c}
+.panel h3{-webkit-text-fill-color:#ffe9a6;color:#ffe9a6}
+.panel .winner-name{text-shadow:0 0 22px #d8b45e99,0 2px 8px #000c}
+.winner{background:linear-gradient(145deg,#2a200d,#120e06 55%,#0a0804) padding-box,var(--goldgrad) border-box}
+.tbl th{color:#fff0b8}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
