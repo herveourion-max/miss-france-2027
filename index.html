@@ -88,12 +88,19 @@ function openCandidate(index){
       <button onclick="renderCandidates()">← Retour aux candidates</button>
       <div style="text-align:center;padding:25px">
       
+
+Herve O <herve.ourion@gmail.com>
+10:24 (il y a 0 minute)
+À moi
+
 ${candidate[0] === "Alsace" ? `
-  <img
-    src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg"
-    alt="Miss Alsace"
-    style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;"
-  >
+  <img src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg"
+       alt="Miss Alsace"
+       style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
+` : candidate[0] === "Aquitaine" ? `
+  <img src="https://photos.tf1.fr/600/0/20261114_sipa-mf-studio26982-7f358c-531761-0@1x.jpg"
+       alt="Miss Aquitaine"
+       style="width:230px;max-width:100%;border-radius:15px;margin:20px auto;">
 ` : `
   <div class="crown" style="font-size:55px">♛</div>
 `}
