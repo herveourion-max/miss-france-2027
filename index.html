@@ -406,6 +406,10 @@ h2.sparkle-title{font-family:"Cormorant Garamond",Georgia,serif!important;font-s
 header .logo-mf{height:62px!important}
 @media(max-width:600px){header .logo-mf{height:54px!important}}
 body.tv-mode .back-fixed{display:none!important}
+
+.bubbles.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:8px auto}
+.bubbles.steps .b-step{width:100%;height:auto;aspect-ratio:1/1;font-size:clamp(11px,3.4vw,15px)}
+.bubbles.steps .b-step i{font-size:clamp(20px,7vw,30px)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -447,9 +451,9 @@ window.missSupabase = window.supabase.createClient(
 <button class="bubble b-step" onclick="goStep('classement')"><i>🏆</i>Classement</button>
 <button class="bubble b-step" onclick="goStep('ecran')"><i>📺</i>Grand écran</button>
 </div>
-<p class="muted" style="text-align:center;margin-top:14px">Vos votes sont ludiques et indépendants du vote officiel Miss France.</p>
+
 </section>
-<section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
+<section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
