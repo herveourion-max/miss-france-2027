@@ -383,6 +383,19 @@ body:not(.tv-mode) #screenRanking,body:not(.tv-mode) #screenRankTitle,body:not(.
 
 .sparkle-title{font-size:clamp(24px,6vw,40px);background:linear-gradient(100deg,#fff6d6 0%,#f2c75c 25%,#ffffff 45%,#f2c75c 65%,#fff6d6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:titleShine 3.2s linear infinite;filter:drop-shadow(0 0 8px #f2c75c88)}
 @keyframes titleShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
+
+.home-nick{padding:6px 8px;margin:0 0 8px;border-radius:30px}
+.nick-row input{padding:8px 14px}
+.nick-row button{padding:8px 16px}
+header{padding:6px 12px 6px}
+header .logo-mf{height:38px}
+header h1{font-size:clamp(16px,4vw,22px);margin:0;letter-spacing:1px}
+header p{display:none}
+header .crown{font-size:22px}
+header .crown::before,header .crown::after{font-size:14px}
+@media(max-width:600px){header .logo-mf{height:34px}}
+.bubbles{margin:4px 0 10px;gap:10px}
+.home-sub{margin:6px 0 2px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -411,8 +424,8 @@ window.missSupabase = window.supabase.createClient(
 </nav>
 <main>
 <section id="accueil" class="view">
-<div class="home-nick"><label for="nickname">Votre pseudo pour la soirée</label><div class="nick-row"><input id="nickname" placeholder="Ex. Camille" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
-<div class="home-hero"><h2 class="sparkle-title">Une soirée sous le signe de la couronne</h2><p class="muted">Votez, pronostiquez, jouez : faites dans l'ordre que vous voulez et découvrez le classement de votre groupe.</p></div>
+<div class="home-nick"><div class="nick-row"><input id="nickname" placeholder="Votre pseudo pour la soirée" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
+<h2 class="sparkle-title" style="text-align:center;margin:6px 0 4px">Une soirée sous le signe de la couronne</h2>
 <h3 class="home-sub">Vos étapes <span class="muted">— touchez une bulle</span></h3>
 <div class="bubbles steps">
 <button class="bubble b-step" onclick="goStep('candidates')"><i>👑</i>Candidates</button>
