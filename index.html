@@ -517,7 +517,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.</footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 44</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -631,6 +631,7 @@ function openCandidate(index){
   `;
 }
 
+window.addEventListener("error", e => { try{ toast("Erreur : " + e.message); }catch(_){} });
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
 const POINTS = {top12:1, top5:2, finale:5, pronostic:10, quiz:1};
@@ -702,7 +703,7 @@ function goStep(x){
   if(g && g.classList.contains("w-off")) return toast("Pas encore ouvert : patientez, l'organisateur le lancera !");
   if(x==="Top 12"||x==="Top 5"||x==="Finale"){
     show("vote");
-    const st=$("stage"); if(st){ st.value=x; if(typeof renderVote==="function") renderVote(); }
+    const st=$("stage"); if(st){ st.value=x; Promise.resolve(renderVote()).catch(e => { toast("Erreur : " + e.message); $("voteStatus").textContent = "Erreur : " + e.message; }); }
   } else show(x);
 }
 function saveNick(){
@@ -853,6 +854,7 @@ async function renderVote(){
     </div>`;
   }).join("");
 
+  if(!elig.list.length) $("voteList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ ' + esc(elig.notice || "Aucune candidate pour le moment.") + "</p>";
   document.querySelectorAll("#voteList button[data-candidate]")
     .forEach(button => {
       button.addEventListener("click", () => {
