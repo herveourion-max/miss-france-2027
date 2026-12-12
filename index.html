@@ -370,7 +370,7 @@ window.missSupabase = window.supabase.createClient(
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
-<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez, parmi les 3 dernières candidates, celle qui remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
+<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez, parmi les 5 dernières candidates, celle qui remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
@@ -416,8 +416,7 @@ window.missSupabase = window.supabase.createClient(
 <p class="muted">Les pronostics sont cachés aux invités tant que vous ne les avez pas lancés.</p>
 <p id="pronosticsStateLabel" class="pill"></p>
 <div class="row"><button class="primary" onclick="setPronosticsOpen(true)">LANCER LES PRONOSTICS</button><button onclick="setPronosticsOpen(false)">Fermer les pronostics</button></div>
-<p id="pronosticsStateMessage" class="muted"></p>
-<h3>Les 3 dernières candidates</h3><p class="muted">Cochez les 3 candidates parmi lesquelles les invités feront leur pronostic (+5 pts), puis enregistrez avant de lancer les pronostics.</p><div id="top3List"></div><button type="button" onclick="saveTop3()">Enregistrer les 3 dernières</button><p id="top3Msg" class="muted"></p></div>
+<p id="pronosticsStateMessage" class="muted"></p></div>
 <div class="admin-box"><h3>Quiz</h3>
 <p class="muted">Le quiz est caché aux invités tant que vous ne l'avez pas lancé.</p>
 <p id="quizStateLabel" class="pill"></p>
@@ -430,7 +429,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 48</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 49</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -770,9 +769,7 @@ await renderVote();
 }
 /* ---------- Pronostic ---------- */
 async function getTop3(){
-const { data, error } = await window.missSupabase.from("event_state").select("value").eq("key", "top3").limit(1);
-if(error || !data || !data.length) return [];
-try{ const a = JSON.parse(data[0].value); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+try{ return (await loadOfficial()).top5; }catch(e){ return []; }
 }
 
 async function renderPrediction(){
@@ -790,7 +787,7 @@ const chosen = (mine && mine.length) ? mine[0].predicted_winner : null;
 status.textContent = chosen ? "Pronostic enregistré (définitif) : " + chosen : "";
 const top3 = await getTop3();
 if(!top3.length){
-$("predictionList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ Les 3 dernières candidates seront annoncées : le pronostic s\'ouvrira alors.</p>';
+$("predictionList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ Les 5 finalistes seront annoncées : le pronostic s\'ouvrira alors.</p>';
 return;
 }
 $("predictionList").innerHTML = candidates.filter(c => top3.includes(c[1])).map(c => {
@@ -818,7 +815,7 @@ if(!(await getPronosticsOpen())){
 return toast("Les pronostics ne sont pas ouverts.");
 }
 if(!(await getTop3()).includes(candidate)){
-return toast("Cette candidate n'est pas parmi les 3 dernières.");
+return toast("Cette candidate n'est pas parmi les 5 dernières.");
 }
 if(await getVotesClosed()){
 return toast("Les votes sont clos.");
@@ -993,30 +990,6 @@ async function updatePronosticsStateLabel(){
 const open = await getPronosticsOpen();
 $("pronosticsStateLabel").textContent = open ? "Pronostics ouverts" : "Pronostics fermés";
 }
-async function fillTop3(){
-const box = $("top3List");
-let off = {top5:[]}; try{ off = await loadOfficial(); }catch(e){}
-const cur = await getTop3();
-const list = candidates.filter(c => !off.top5.length || off.top5.includes(c[1]));
-box.innerHTML = "";
-list.forEach(c => {
-const l = document.createElement("label"); l.className = "opt";
-const i = document.createElement("input"); i.type = "checkbox"; i.value = c[1]; i.className = "top3Box"; i.checked = cur.includes(c[1]);
-l.appendChild(i); l.appendChild(document.createTextNode(c[0] + " — " + c[1])); box.appendChild(l);
-});
-}
-$("top3List").addEventListener("change", e => {
-if(e.target.checked && document.querySelectorAll(".top3Box:checked").length > 3){ e.target.checked = false; toast("Maximum 3 candidates."); }
-});
-async function saveTop3(){
-const msg = $("top3Msg");
-if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-const sel = [...document.querySelectorAll(".top3Box:checked")].map(i => i.value);
-if(sel.length !== 3){ msg.textContent = "Cochez exactement 3 candidates (" + sel.length + " cochée(s))."; return; }
-const { error } = await window.missSupabase.from("event_state").upsert({ key: "top3", value: JSON.stringify(sel) }, { onConflict: "key" });
-msg.textContent = error ? "Erreur : " + error.message : "3 dernières enregistrées : " + sel.map(regionOf).join(", ") + ".";
-}
-
 async function setPronosticsOpen(open){
 const msg = $("pronosticsStateMessage");
 if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
@@ -1360,7 +1333,6 @@ fillOfficialCandidates();
 updateVotesStateLabel();
 updateQuizStateLabel();
 updatePronosticsStateLabel();
-fillTop3();
 }
 return !!session;
 }
