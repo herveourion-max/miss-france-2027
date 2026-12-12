@@ -410,6 +410,20 @@ body.tv-mode .back-fixed{display:none!important}
 .bubbles.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:8px auto}
 .bubbles.steps .b-step{width:100%;height:auto;aspect-ratio:1/1;font-size:clamp(11px,3.4vw,15px)}
 .bubbles.steps .b-step i{font-size:clamp(20px,7vw,30px)}
+
+.wheel-wrap{max-width:440px;margin:6px auto 14px}
+.wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 22px #000a)}
+.w-slice path{stroke:#d8b45e;stroke-width:2;transition:filter .2s,transform .2s;transform-origin:200px 200px}
+.w-slice{cursor:pointer;outline:none}
+.w-slice:hover path,.w-slice:focus path{filter:brightness(1.5) drop-shadow(0 0 8px #f2c75c)}
+.w-slice:active path{filter:brightness(1.8)}
+.w-ic{font-size:26px;text-anchor:middle}
+.w-lb{font:700 13px Georgia,serif;fill:#fff6d6;text-anchor:middle}
+.w-center{cursor:pointer;outline:none}
+.w-center circle{fill:url(#wgc);stroke:#fff3c4;stroke-width:3;filter:drop-shadow(0 0 10px #f2c75c88);transition:transform .2s;transform-origin:200px 200px}
+.w-center:hover circle,.w-center:focus circle{transform:scale(1.06)}
+.w-cic{font-size:34px;text-anchor:middle}
+.w-clb{font:700 15px Georgia,serif;fill:#2a1608;text-anchor:middle}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -441,16 +455,16 @@ window.missSupabase = window.supabase.createClient(
 <section id="accueil" class="view">
 <div class="home-nick"><div class="nick-row"><input id="nickname" placeholder="Votre pseudo pour la soirée" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
 <h2 class="sparkle-title" style="text-align:center;margin:6px 0 4px">Une soirée sous le signe de la couronne</h2>
-<div class="bubbles steps">
-<button class="bubble b-step" onclick="goStep('candidates')"><i>👑</i>Candidates</button>
-<button class="bubble b-step" onclick="goStep('Top 12')"><i>①</i>Top 12</button>
-<button class="bubble b-step" onclick="goStep('Top 5')"><i>②</i>Top 5</button>
-<button class="bubble b-step" onclick="goStep('pronostics')"><i>🔮</i>Pronostic</button>
-<button class="bubble b-step" onclick="goStep('Finale')"><i>③</i>Vote final</button>
-<button class="bubble b-step" onclick="goStep('quiz')"><i>❓</i>Quiz</button>
-<button class="bubble b-step" onclick="goStep('classement')"><i>🏆</i>Classement</button>
-<button class="bubble b-step" onclick="goStep('ecran')"><i>📺</i>Grand écran</button>
-</div>
+<div class="wheel-wrap"><svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Menu de la soirée">
+<defs><radialGradient id="wg1" cx="50%" cy="50%" r="60%"><stop offset="30%" stop-color="#3a1230"/><stop offset="100%" stop-color="#5e2248"/></radialGradient><radialGradient id="wg2" cx="50%" cy="50%" r="60%"><stop offset="30%" stop-color="#220b1b"/><stop offset="100%" stop-color="#43183a"/></radialGradient><radialGradient id="wgc" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="55%" stop-color="#e3c06c"/><stop offset="100%" stop-color="#b78a35"/></radialGradient></defs>
+<g class="w-slice" tabindex="0" role="button" aria-label="Top 12" onclick="goStep('Top 12')" onkeydown="if(event.key==='Enter')goStep('Top 12')"><path d="M205.4,8.1 A192,192 0 0 1 346.7,76.1 L264.2,145.8 A84,84 0 0 0 202.3,116.0 Z" fill="url(#wg1)"/><text x="259.9" y="69.7" class="w-ic">①</text><text x="259.9" y="92.7" class="w-lb">Top 12</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Top 5" onclick="goStep('Top 5')" onkeydown="if(event.key==='Enter')goStep('Top 5')"><path d="M353.4,84.5 A192,192 0 0 1 388.3,237.5 L282.4,216.4 A84,84 0 0 0 267.1,149.5 Z" fill="url(#wg2)"/><text x="334.5" y="163.3" class="w-ic">②</text><text x="334.5" y="186.3" class="w-lb">Top 5</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Pronostic" onclick="goStep('pronostics')" onkeydown="if(event.key==='Enter')goStep('pronostics')"><path d="M385.9,247.9 A192,192 0 0 1 288.1,370.6 L238.5,274.6 A84,84 0 0 0 281.3,221.0 Z" fill="url(#wg1)"/><text x="307.9" y="280.0" class="w-ic">🔮</text><text x="307.9" y="303.0" class="w-lb">Pronostic</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Vote final" onclick="goStep('Finale')" onkeydown="if(event.key==='Enter')goStep('Finale')"><path d="M278.4,375.2 A192,192 0 0 1 121.6,375.2 L165.7,276.7 A84,84 0 0 0 234.3,276.7 Z" fill="url(#wg2)"/><text x="200.0" y="332.0" class="w-ic">③</text><text x="200.0" y="355.0" class="w-lb">Vote final</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Quiz" onclick="goStep('quiz')" onkeydown="if(event.key==='Enter')goStep('quiz')"><path d="M111.9,370.6 A192,192 0 0 1 14.1,247.9 L118.7,221.0 A84,84 0 0 0 161.5,274.6 Z" fill="url(#wg1)"/><text x="92.1" y="280.0" class="w-ic">❓</text><text x="92.1" y="303.0" class="w-lb">Quiz</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Classement" onclick="goStep('classement')" onkeydown="if(event.key==='Enter')goStep('classement')"><path d="M11.7,237.5 A192,192 0 0 1 46.6,84.5 L132.9,149.5 A84,84 0 0 0 117.6,216.4 Z" fill="url(#wg2)"/><text x="65.5" y="163.3" class="w-ic">🏆</text><text x="65.5" y="186.3" class="w-lb">Classement</text></g>
+<g class="w-slice" tabindex="0" role="button" aria-label="Grand écran" onclick="goStep('ecran')" onkeydown="if(event.key==='Enter')goStep('ecran')"><path d="M53.3,76.1 A192,192 0 0 1 194.6,8.1 L197.7,116.0 A84,84 0 0 0 135.8,145.8 Z" fill="url(#wg1)"/><text x="140.1" y="69.7" class="w-ic">📺</text><text x="140.1" y="92.7" class="w-lb">Grand écran</text></g>
+<g class="w-center" tabindex="0" role="button" aria-label="Candidates" onclick="goStep('candidates')" onkeydown="if(event.key==='Enter')goStep('candidates')"><circle cx="200" cy="200" r="74"/><text x="200" y="198" class="w-cic">👑</text><text x="200" y="228" class="w-clb">Candidates</text></g></svg></div>
 
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
@@ -1858,83 +1872,4 @@ async function resetData(){
   }
 
   if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores, participations au quiz et résultats officiels ? Les 31 candidates, le mot de passe des invités et la connexion administrateur sont conservés.")){
-    return;
-  }
-
-  const { data, error } = await window.missSupabase.functions.invoke("reset-results");
-
-  if(error){
-    toast("Erreur : " + error.message);
-    return;
-  }
-
-  if(!data || !data.success){
-    toast("La réinitialisation a échoué.");
-    return;
-  }
-
-  db.predictions = {};
-  db.points = {};
-  persist();
-  ["top12","top5","finale"].forEach(k => setDraft(k, []));
-
-  toast("Toute la soirée a été réinitialisée !");
-  location.reload();
-}
-
-/* ---------- Démarrage ---------- */
-// Le menu collant se cale sous l'en-tête, quelle que soit sa hauteur (logo agrandi).
-(function(){
-  const header = document.querySelector("header"), nav = $("nav");
-  const sync = () => {
-    nav.style.top = header.offsetHeight + "px";
-    document.documentElement.style.setProperty("--stickyTop", (header.offsetHeight + nav.offsetHeight) + "px");
-  };
-  if(window.ResizeObserver){ const ro = new ResizeObserver(sync); ro.observe(header); ro.observe(nav); }
-  window.addEventListener("resize", sync);
-  window.addEventListener("load", sync);
-  sync();
-})();
-
-renderCandidates();
-if(db.nick){
-  $("nickname").value = db.nick;
-}
-checkQuizParticipation();
-// Mode TV : l'adresse se terminant par #tv affiche uniquement le Grand écran, sans menu.
-function applyTvMode(){
-  const tv = location.hash.toLowerCase() === "#tv";
-  document.body.classList.toggle("tv-mode", tv);
-  if(tv) show("ecran");
-}
-window.addEventListener("hashchange", applyTvMode);
-applyTvMode();
-
-/* Bouton retour sur chaque page */
-document.querySelectorAll(".view").forEach(v=>{
-  if(v.id==="accueil"||v.querySelector(".back-fixed")) return;
-  const panel=v.querySelector(".panel"); if(!panel) return;
-  const b=document.createElement("button");
-  b.className="back-fixed"; b.textContent="← Retour"; b.onclick=()=>show("accueil");
-  panel.insertBefore(b,panel.firstChild);
-});
-// En mode TV, la page défile doucement si le classement dépasse l'écran.
-setInterval(() => {
-  if(!document.body.classList.contains("tv-mode")) return;
-  const maxY = document.documentElement.scrollHeight - window.innerHeight;
-  if(maxY <= 10) return;
-  const y = window.scrollY;
-  window.scrollTo({ top: y >= maxY - 5 ? 0 : Math.min(maxY, y + window.innerHeight * 0.7), behavior: "smooth" });
-}, 6000);
-syncAdminTab();
-syncQuizTab();
-syncPronosticsTab();
-setInterval(() => { syncQuizTab(); syncPronosticsTab(); }, 8000);
-setInterval(checkBroadcast, 5000);
-
-setInterval(() => {
-  if(!$("ecran").classList.contains("hidden")){
-    renderScreen();
-  }
-}, 5000);
-</script></body></html>
+    r
