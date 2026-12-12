@@ -396,6 +396,11 @@ header .crown::before,header .crown::after{font-size:14px}
 @media(max-width:600px){header .logo-mf{height:34px}}
 .bubbles{margin:4px 0 10px;gap:10px}
 .home-sub{margin:6px 0 2px}
+
+.back-fixed{position:sticky;top:calc(var(--stickyTop,60px) + 6px);z-index:4;display:block;margin:0 0 10px;padding:8px 18px;border-radius:30px;background:linear-gradient(135deg,#fff0b8,#e3c06c 40%,#b78a35)!important;color:#171107!important;border:0!important;box-shadow:0 4px 14px #0008}
+
+h2.sparkle-title{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff6d6!important;-webkit-text-fill-color:#fff6d6!important;filter:none!important;font-weight:800;text-shadow:0 0 6px #000,0 2px 3px #000,0 0 14px #f2c75c;animation:titleGlow 2.4s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 10px #f2c75c}50%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 22px #ffe08a,0 0 34px #f2c75c}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -426,6 +431,7 @@ window.missSupabase = window.supabase.createClient(
 <section id="accueil" class="view">
 <div class="home-nick"><div class="nick-row"><input id="nickname" placeholder="Votre pseudo pour la soirée" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
 <h2 class="sparkle-title" style="text-align:center;margin:6px 0 4px">Une soirée sous le signe de la couronne</h2>
+<h3 class="home-sub">Vos étapes <span class="muted">— touchez une bulle</span></h3>
 <div class="bubbles steps">
 <button class="bubble b-step" onclick="goStep('candidates')"><i>👑</i>Candidates</button>
 <button class="bubble b-step" onclick="goStep('Top 12')"><i>①</i>Top 12</button>
@@ -438,7 +444,7 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <p class="muted" style="text-align:center;margin-top:14px">Vos votes sont ludiques et indépendants du vote officiel Miss France.</p>
 </section>
-<section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted"></p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
+<section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
 <section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
