@@ -380,6 +380,9 @@ body.tv-mode #screenSub,body.tv-mode #screenRankTitle,body.tv-mode #ecran .muted
 
 /* Grand écran version tous : sans classement ni stats */
 body:not(.tv-mode) #screenRanking,body:not(.tv-mode) #screenRankTitle,body:not(.tv-mode) #screenStats,body:not(.tv-mode) #screenStatsBlock{display:none!important}
+
+.sparkle-title{font-size:clamp(24px,6vw,40px);background:linear-gradient(100deg,#fff6d6 0%,#f2c75c 25%,#ffffff 45%,#f2c75c 65%,#fff6d6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:titleShine 3.2s linear infinite;filter:drop-shadow(0 0 8px #f2c75c88)}
+@keyframes titleShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -404,25 +407,22 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <header><div class="crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
-<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="quizTab" data-tab="quiz">Quiz</button><button class="tab" data-tab="candidates">Candidates</button><button class="tab hidden" id="pronosticsTab" data-tab="pronostics">Pronostics</button><button class="tab" data-tab="vote">Votes</button><button class="tab" data-tab="classement">Classement</button><button class="tab" data-tab="ecran">Grand écran</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
+<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="quizTab" data-tab="quiz">Quiz</button><button class="tab hidden" id="pronosticsTab" data-tab="pronostics">Pronostics</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
 </nav>
 <main>
 <section id="accueil" class="view">
 <div class="home-nick"><label for="nickname">Votre pseudo pour la soirée</label><div class="nick-row"><input id="nickname" placeholder="Ex. Camille" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
-<div class="home-hero"><span class="pill">BIENVENUE</span><h2>Une soirée sous le signe de la couronne</h2><p class="muted">Votez, pronostiquez, jouez : faites dans l'ordre que vous voulez et découvrez le classement de votre groupe.</p></div>
-<div class="bubbles">
-<div class="bubble b-round"><b>31</b><span>candidates</span></div>
-<div class="bubble b-round"><b>3</b><span>manches</span></div>
-<div class="bubble b-round"><b>♛</b><span>une gagnante</span></div>
-</div>
+<div class="home-hero"><h2 class="sparkle-title">Une soirée sous le signe de la couronne</h2><p class="muted">Votez, pronostiquez, jouez : faites dans l'ordre que vous voulez et découvrez le classement de votre groupe.</p></div>
 <h3 class="home-sub">Vos étapes <span class="muted">— touchez une bulle</span></h3>
 <div class="bubbles steps">
+<button class="bubble b-step" onclick="goStep('candidates')"><i>👑</i>Candidates</button>
 <button class="bubble b-step" onclick="goStep('Top 12')"><i>①</i>Top 12</button>
 <button class="bubble b-step" onclick="goStep('Top 5')"><i>②</i>Top 5</button>
 <button class="bubble b-step" onclick="goStep('pronostics')"><i>🔮</i>Pronostic</button>
 <button class="bubble b-step" onclick="goStep('Finale')"><i>③</i>Vote final</button>
 <button class="bubble b-step" onclick="goStep('quiz')"><i>❓</i>Quiz</button>
 <button class="bubble b-step" onclick="goStep('classement')"><i>🏆</i>Classement</button>
+<button class="bubble b-step" onclick="goStep('ecran')"><i>📺</i>Grand écran</button>
 </div>
 <p class="muted" style="text-align:center;margin-top:14px">Vos votes sont ludiques et indépendants du vote officiel Miss France.</p>
 </section>
