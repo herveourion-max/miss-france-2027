@@ -429,7 +429,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 49</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 50</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -1529,10 +1529,13 @@ try{
 const votes = await fetchAll("votes", "guest_id,guest_name,stage,candidate_name");
 let vals = [];
 try{ vals = await fetchAll("vote_validations", "guest_id,stage"); }catch(e){}
+let preds = [];
+try{ preds = await fetchAll("guest_predictions", "guest_id,guest_name,predicted_winner"); }catch(e){}
 const G = new Map();
+const mk = (id, name) => { if(!G.has(id)) G.set(id, {name:name || "Invité", top12:[], top5:[], finale:[], pron:[]}); const g = G.get(id); if(name) g.name = name; return g; };
+preds.forEach(p => { if(p.guest_id && p.predicted_winner) mk(p.guest_id, p.guest_name).pron.push(p.predicted_winner); });
 votes.forEach(v => {
-if(!G.has(v.guest_id)) G.set(v.guest_id, {name:v.guest_name || "Invité", top12:[], top5:[], finale:[]});
-const g = G.get(v.guest_id); if(v.guest_name) g.name = v.guest_name;
+const g = mk(v.guest_id, v.guest_name);
 if(g[v.stage]) g[v.stage].push(v.candidate_name);
 });
 const ok = new Set(vals.map(x => x.guest_id + "|" + x.stage));
@@ -1541,8 +1544,8 @@ if(!list.length){ box.innerHTML = '<p class="muted">Aucun votant pour le moment.
 const cell = (id, g, k, max) => g[k].length
 ? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].map(regionOf).join(", "))}</div>` : "—";
 const tot = k => list.filter(([, g]) => g[k].length).length;
-box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th></tr></thead><tbody>` +
-list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td></tr>`).join("") +
+box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th><th>Pronostic (${tot("pron")})</th></tr></thead><tbody>` +
+list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td><td>${g.pron.length ? "<b>" + esc(g.pron.map(regionOf).join(", ")) + "</b>" : "—"}</td></tr>`).join("") +
 '</tbody></table></div><p class="muted">✓ = votes validés · le nombre entre parenthèses = votants de la manche.</p>';
 }catch(e){ console.error(e); box.innerHTML = '<p class="muted">Impossible de charger les votants.</p>'; }
 }
