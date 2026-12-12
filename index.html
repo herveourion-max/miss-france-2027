@@ -423,6 +423,7 @@ body.tv-mode .back-fixed{display:none!important}
 .w-center:hover circle,.w-center:focus circle{transform:scale(1.06)}
 .w-cic{font-size:34px;text-anchor:middle}
 .w-clb{font:700 15px Georgia,serif;fill:#2a1608;text-anchor:middle}
+.w-off path{filter:grayscale(1) brightness(.55)}.w-off text{opacity:.4}.w-off{cursor:not-allowed}.w-off:hover path{filter:grayscale(1) brightness(.55)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -448,7 +449,7 @@ window.missSupabase = window.supabase.createClient(
 </div>
 <header><div class="crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h1>MISS FRANCE 2027</h1><p>LA SOIRÉE · ÉDITION NOIR &amp; OR</p><p class="muted">Samedi 12 décembre 2026 · Votre soirée entre amis</p></header>
 <nav id="nav">
-<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="quizTab" data-tab="quiz">Quiz</button><button class="tab hidden" id="pronosticsTab" data-tab="pronostics">Pronostics</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
+<button class="tab active" data-tab="accueil">Accueil</button><button class="tab hidden" id="adminTab" data-tab="admin">Organisateur</button>
 </nav>
 <main>
 <section id="accueil" class="view">
@@ -692,7 +693,13 @@ function show(tab){
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 
+function wheelState(go, open){
+  const g=document.querySelector('.w-slice[data-go="'+go+'"]');
+  if(g) g.classList.toggle("w-off", !open);
+}
 function goStep(x){
+  const g=document.querySelector('.w-slice[data-go="'+x+'"]');
+  if(g && g.classList.contains("w-off")) return toast("Pas encore ouvert : patientez, l'organisateur le lancera !");
   if(x==="Top 12"||x==="Top 5"||x==="Finale"){
     show("vote");
     const st=$("stage"); if(st){ st.value=x; if(typeof renderVote==="function") renderVote(); }
@@ -1103,7 +1110,7 @@ async function getQuizOpen(){
 
 async function syncQuizTab(){
   const open = await getQuizOpen();
-  $("quizTab").classList.toggle("hidden", !open);
+  wheelState("quiz", open);
   $("quizBody").classList.toggle("hidden", !open);
   $("quizClosedMsg").classList.toggle("hidden", open);
   return open;
@@ -1142,7 +1149,7 @@ async function getPronosticsOpen(){
 
 async function syncPronosticsTab(){
   const open = await getPronosticsOpen();
-  $("pronosticsTab").classList.toggle("hidden", !open);
+  wheelState("pronostics", open);
   $("pronosticBody").classList.toggle("hidden", !open);
   $("pronosticClosedMsg").classList.toggle("hidden", open);
   return open;
@@ -1832,7 +1839,7 @@ async function resetData(){
   let h='<svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Menu de la soirée"><defs>'
    +[["wg1","#3a1230","#5e2248"],["wg2","#220b1b","#43183a"]].map(g=>`<radialGradient id="${g[0]}" r="60%"><stop offset="30%" stop-color="${g[1]}"/><stop offset="100%" stop-color="${g[2]}"/></radialGradient>`).join("")
    +'<radialGradient id="wgc" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="55%" stop-color="#e3c06c"/><stop offset="100%" stop-color="#b78a35"/></radialGradient></defs>';
-  const slice=(go,body,cls)=>`<g class="${cls}" tabindex="0" role="button" onclick="goStep('${go}')" onkeydown="if(event.key==='Enter')goStep('${go}')">${body}</g>`;
+  const slice=(go,body,cls)=>`<g class="${cls}${go==="quiz"||go==="pronostics"?" w-off":""}" data-go="${go}" tabindex="0" role="button" onclick="goStep('${go}')" onkeydown="if(event.key==='Enter')goStep('${go}')">${body}</g>`;
   items.forEach(([go,ic,lab],k)=>{
     const a0=k*360/n+1.6,a1=(k+1)*360/n-1.6,m=(a0+a1)/2,t=P((R+r)/2,m);
     const [x0,y0]=P(R,a0),[x1,y1]=P(R,a1),[x2,y2]=P(r,a1),[x3,y3]=P(r,a0);
