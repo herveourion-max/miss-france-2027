@@ -26,96 +26,96 @@ label{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wra
 footer{text-align:center;color:#8f8778;padding:28px 12px;font-size:12px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e6c777;color:#171107;padding:12px 18px;border-radius:12px;display:none;z-index:10}
 @media(max-width:600px){
-  nav{
-    top:105px;
-  }
-  main{
-    padding:10px;
-  }
-  .panel{
-    padding:14px;
-  }
-  #candidateGrid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-  .candidate{
-    padding:10px;
-    gap:8px;
-    font-size:14px;
-  }
-  .candidate img{
-    width:100%;
-    height:150px;
-    object-fit:cover;
-    border-radius:10px;
-  }
-  .candidate b{
-    font-size:14px;
-  }
-  .candidate small{
-    font-size:12px;
-  }
-  .candidate img{
-    display:block;
-  }
-  .panel img{
-    max-width:100%;
-    height:auto;
-  }
+nav{
+top:105px;
+}
+main{
+padding:10px;
+}
+.panel{
+padding:14px;
+}
+#candidateGrid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.candidate{
+padding:10px;
+gap:8px;
+font-size:14px;
+}
+.candidate img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+.candidate b{
+font-size:14px;
+}
+.candidate small{
+font-size:12px;
+}
+.candidate img{
+display:block;
+}
+.panel img{
+max-width:100%;
+height:auto;
+}
 }
 body.locked > header,
 body.locked > nav,
 body.locked > main,
 body.locked > footer {
-  display:none !important;
+display:none !important;
 }
 #guestGate {
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  overflow:auto;
-  background:
-    radial-gradient(ellipse at 50% 35%,#59421c 0%,#21170b 35%,#050505 78%);
+position:fixed;
+inset:0;
+z-index:9999;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+overflow:auto;
+background:
+radial-gradient(ellipse at 50% 35%,#59421c 0%,#21170b 35%,#050505 78%);
 }
 .gate-card {
-  width:100%;
-  max-width:480px;
-  text-align:center;
-  padding:38px 25px;
-  border:1px solid #c9a34e;
-  border-radius:24px;
-  background:linear-gradient(145deg,#17130d,#080808);
-  box-shadow:0 0 45px #d8b45e35;
+width:100%;
+max-width:480px;
+text-align:center;
+padding:38px 25px;
+border:1px solid #c9a34e;
+border-radius:24px;
+background:linear-gradient(145deg,#17130d,#080808);
+box-shadow:0 0 45px #d8b45e35;
 }
 .gate-crown {
-  font-size:85px;
-  color:#f2dda0;
-  text-shadow:0 0 25px #e8c15e;
-  margin-bottom:12px;
+font-size:85px;
+color:#f2dda0;
+text-shadow:0 0 25px #e8c15e;
+margin-bottom:12px;
 }
 .gate-card h1 {
-  font:clamp(28px,7vw,42px) Georgia,serif;
-  letter-spacing:4px;
-  color:#f2dda0;
+font:clamp(28px,7vw,42px) Georgia,serif;
+letter-spacing:4px;
+color:#f2dda0;
 }
 .gate-card p {
-  color:#c9b991;
-  line-height:1.7;
+color:#c9b991;
+line-height:1.7;
 }
 .gate-card button {
-  width:100%;
-  padding:15px;
-  font-size:16px;
-  letter-spacing:2px;
+width:100%;
+padding:15px;
+font-size:16px;
+letter-spacing:2px;
 }
 .gate-error {
-  color:#ff9999 !important;
-  min-height:24px;
+color:#ff9999 !important;
+min-height:24px;
 }
 .tbl-wrap{overflow-x:auto;margin:10px 0 22px}
 table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
@@ -159,13 +159,13 @@ header .logo-mf{height:48px;width:auto}
 .candidate>div{min-width:0}
 .candidate b{overflow-wrap:anywhere}
 @media(max-width:600px){
- #voteList,#predictionList{grid-template-columns:1fr;gap:10px}
- #voteList .candidate,#predictionList .candidate{flex-direction:row;align-items:center;gap:12px;padding:10px;font-size:15px}
- #voteList .candidate img.vote-photo,#predictionList .candidate img.vote-photo{width:64px;height:80px;max-width:64px;object-fit:cover;flex:none}
- #voteList .candidate>div,#predictionList .candidate>div{min-width:0;flex:1}
- #voteList .candidate b,#predictionList .candidate b{display:block;font-size:16px;line-height:1.25}
- #voteList .candidate small,#predictionList .candidate small{font-size:13px}
- #voteList .candidate button,#predictionList .candidate button{width:100%;font-size:14px;padding:9px 8px;white-space:normal}
+#voteList,#predictionList{grid-template-columns:1fr;gap:10px}
+#voteList .candidate,#predictionList .candidate{flex-direction:row;align-items:center;gap:12px;padding:10px;font-size:15px}
+#voteList .candidate img.vote-photo,#predictionList .candidate img.vote-photo{width:64px;height:80px;max-width:64px;object-fit:cover;flex:none}
+#voteList .candidate>div,#predictionList .candidate>div{min-width:0;flex:1}
+#voteList .candidate b,#predictionList .candidate b{display:block;font-size:16px;line-height:1.25}
+#voteList .candidate small,#predictionList .candidate small{font-size:13px}
+#voteList .candidate button,#predictionList .candidate button{width:100%;font-size:14px;padding:9px 8px;white-space:normal}
 }
 :root{--goldgrad:linear-gradient(135deg,#fff3c4 0%,#f2dda0 22%,#d8b45e 50%,#b78a35 75%,#f2dda0 100%)}
 body{background:radial-gradient(ellipse at 50% -5%,#4d3a15 0,transparent 55%),radial-gradient(ellipse at 50% 105%,#3a2c10 0,transparent 55%),#090909;background-attachment:fixed}
@@ -267,7 +267,7 @@ body.tv-mode header,body.tv-mode nav,body.tv-mode footer{display:none!important}
 body.tv-mode main{max-width:none;padding:18px 3vw;zoom:1.3}
 body.tv-mode{cursor:none}
 body.tv-mode .tv-hide,body.tv-mode #winnerBanner{display:none!important}
-body.tv-mode 
+body.tv-mode
 body.tv-mode #ecran .panel>p:last-child{display:none}
 .gauges{display:flex;flex-direction:column;gap:16px;margin:14px 0}
 .g-row{display:grid;grid-template-columns:64px 1fr 110px;align-items:center;gap:12px}
@@ -341,8 +341,8 @@ body.tv-mode .back-fixed{display:none!important}
 <body class="locked">
 <script>
 window.missSupabase = window.supabase.createClient(
-  'https://wfbuwobxbsfxazmrxbah.supabase.co',
-  'sb_publishable_gnPUbpw3AYgUu4nk1ZkKPQ_m_XvqY-t'
+'https://wfbuwobxbsfxazmrxbah.supabase.co',
+'sb_publishable_gnPUbpw3AYgUu4nk1ZkKPQ_m_XvqY-t'
 );
 </script>
   <div id="guestGate">
@@ -370,7 +370,7 @@ window.missSupabase = window.supabase.createClient(
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><button class="back-fixed" onclick="show('accueil')">← Retour</button><h2>Les 31 candidates</h2><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
-<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez la candidate qui, selon vous, remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
+<section id="pronostics" class="view hidden"><div class="panel"><h2>Mon pronostic final</h2><p class="muted">Choisissez, parmi les 3 dernières candidates, celle qui remportera la couronne. Attention : votre pronostic est définitif, il ne pourra plus être modifié.</p><div id="pronosticBody" class="hidden"><p id="predictionStatus" class="muted"></p><div id="predictionList" class="grid"></div></div><p id="pronosticClosedMsg" class="muted">Les pronostics ne sont pas encore ouverts. Patientez : l'organisateur les lancera bientôt !</p></div></section>
 <section id="quiz" class="view hidden"><div class="panel"><h2>Quiz de la soirée</h2><div id="quizBody" class="hidden"><p id="question"></p><div id="answers" class="grid"></div><p id="quizResult" class="muted"></p><button onclick="nextQuiz()">Question suivante</button></div><p id="quizClosedMsg" class="muted">Le quiz n'est pas encore ouvert. Patientez : l'organisateur le lancera bientôt !</p></div></section>
 <section id="classement" class="view hidden"><div class="panel"><h2>Classement général</h2><div id="leaderboard"></div></div></section>
 <section id="ecran" class="view hidden"><div class="panel" style="text-align:center;padding:35px 15px"><div class="crown screen-logo" style="font-size:55px"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div><h2 id="screenTitle" style="font-size:clamp(30px,7vw,56px)">MISS FRANCE 2027</h2><p id="screenSub" class="stat">LA SOIRÉE</p>
@@ -416,7 +416,8 @@ window.missSupabase = window.supabase.createClient(
 <p class="muted">Les pronostics sont cachés aux invités tant que vous ne les avez pas lancés.</p>
 <p id="pronosticsStateLabel" class="pill"></p>
 <div class="row"><button class="primary" onclick="setPronosticsOpen(true)">LANCER LES PRONOSTICS</button><button onclick="setPronosticsOpen(false)">Fermer les pronostics</button></div>
-<p id="pronosticsStateMessage" class="muted"></p></div>
+<p id="pronosticsStateMessage" class="muted"></p>
+<h3>Les 3 dernières candidates</h3><p class="muted">Cochez les 3 candidates parmi lesquelles les invités feront leur pronostic (+5 pts), puis enregistrez avant de lancer les pronostics.</p><div id="top3List"></div><button type="button" onclick="saveTop3()">Enregistrer les 3 dernières</button><p id="top3Msg" class="muted"></p></div>
 <div class="admin-box"><h3>Quiz</h3>
 <p class="muted">Le quiz est caché aux invités tant que vous ne l'avez pas lancé.</p>
 <p id="quizStateLabel" class="pill"></p>
@@ -429,7 +430,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 47</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 48</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -464,1417 +465,1234 @@ const candidates = [
 ["Saint-Martin / Saint-Barthélemy","Naïla Parotte","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio29352-747b9b-27a661-0@1x.jpg","22 ans","Non communiqué","BTS comptabilité et gestion","Travaille pour une marque automobile"],
 ["Tahiti","Leia Diard","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28565-b54ee8-a0f6cc-0@1x.jpg","23 ans","Non communiqué","Licence d’administration économique et sociale","Enseigne le ’ori Tahiti"]
 ];
-
 let db=JSON.parse(localStorage.getItem("mf27db")||'{"votes":{},"predictions":{},"points":{},"nick":"","announcement":"Bienvenue à la soirée Miss France 2027 !","active":"Top 12"}');
 const quiz=[["Qui est l'actuel président de la société Miss France ?",["Alexia Laroche-Joubert","Frédéric Gilbert","Sylvie Tellier"],1],["Quelle est la taille minimum (pieds nus) ?",["1m70","1m75","Aucune, le critère a été supprimé"],0],["En quelle année a eu lieu la toute première élection de Miss France ?",["1927","1937","1947"],0],["Qui fut Miss 2000 ?",["Sonia Rolland","Elodie Gossuin","Sylvie Tellier"],0],["Combien de Miss France ont été élues Miss Univers?",["0","1","2"],2],["Miss France 2024, Eve Gilles, représentait quelle région ?",["Languedoc","Nord-Pas-de-Calais","Guyane"],1],["Dans quelle ville a eu lieu l'élection de Miss France 2024 ?",["Caen","Déols","Dijon"],2],["Qui était Miss France 2023 ?",["Indira Ampiot","Diane Leyre","Amandine Petit"],0]];
 let qi=0;
 function persist(){localStorage.setItem("mf27db",JSON.stringify(db))}
-
 function renderCandidates(){
-  const grid = document.getElementById("candidateGrid");
-
-  grid.innerHTML = candidates.map((candidate, index) => `
-    <div class="candidate" onclick="openCandidate(${index})"
-         style="cursor:pointer">
-      <img src="${candidate[2]}"
-           alt="${candidate[1]}"
-           onerror="this.style.display='none'"
-           style="width:75px;height:90px;object-fit:cover;border-radius:10px;">
-      <div>
-        <b>${candidate[1]}</b>
-        <small>${candidate[0]}</small>
-        <small style="color:#e8c976">Voir la fiche →</small>
-      </div>
-    </div>
-  `).join("");
+const grid = document.getElementById("candidateGrid");
+grid.innerHTML = candidates.map((candidate, index) => `
+<div class="candidate" onclick="openCandidate(${index})"
+style="cursor:pointer">
+<img src="${candidate[2]}"
+alt="${candidate[1]}"
+onerror="this.style.display='none'"
+style="width:75px;height:90px;object-fit:cover;border-radius:10px;">
+<div>
+<b>${candidate[1]}</b>
+<small>${candidate[0]}</small>
+<small style="color:#e8c976">Voir la fiche →</small>
+</div>
+</div>
+`).join("");
 }
-
 function openCandidate(index){
-  const candidate = candidates[index];
-  const grid = document.getElementById("candidateGrid");
-
-  grid.innerHTML = `
-    <div class="panel" style="grid-column:1/-1;text-align:center;padding:20px">
-
-      <button onclick="renderCandidates()">← Retour aux candidates</button>
-
-      <div style="padding:15px 5px">
-
-        <img src="${candidate[2]}"
-             alt="${candidate[1]}"
-             onerror="this.style.display='none'"
-             style="width:280px;max-width:100%;height:auto;object-fit:cover;border-radius:18px;border:2px solid #e8c976;box-shadow:0 0 20px #b58b3b55;margin:20px auto">
-
-        <p style="color:#e8c976;letter-spacing:3px;text-transform:uppercase">
-          MISS FRANCE 2027
-        </p>
-
-        <h2 style="font-size:26px;margin:10px 0">${candidate[1]}</h2>
-
-        <p class="stat" style="color:#e8c976;font-size:17px">
-          ${candidate[0]}
-        </p>
-
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:25px;text-align:left">
-
-          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
-            <small style="color:#e8c976">ÂGE</small>
-            <p><b>${candidate[3]}</b></p>
-          </div>
-
-          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
-            <small style="color:#e8c976">TAILLE</small>
-            <p><b>${candidate[4]}</b></p>
-          </div>
-
-          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
-            <small style="color:#e8c976">ÉTUDES</small>
-            <p><b>${candidate[5]}</b></p>
-          </div>
-
-          <div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
-            <small style="color:#e8c976">PROFESSION</small>
-            <p><b>${candidate[6]}</b></p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  `;
+const candidate = candidates[index];
+const grid = document.getElementById("candidateGrid");
+grid.innerHTML = `
+<div class="panel" style="grid-column:1/-1;text-align:center;padding:20px">
+<button onclick="renderCandidates()">← Retour aux candidates</button>
+<div style="padding:15px 5px">
+<img src="${candidate[2]}"
+alt="${candidate[1]}"
+onerror="this.style.display='none'"
+style="width:280px;max-width:100%;height:auto;object-fit:cover;border-radius:18px;border:2px solid #e8c976;box-shadow:0 0 20px #b58b3b55;margin:20px auto">
+<p style="color:#e8c976;letter-spacing:3px;text-transform:uppercase">
+MISS FRANCE 2027
+</p>
+<h2 style="font-size:26px;margin:10px 0">${candidate[1]}</h2>
+<p class="stat" style="color:#e8c976;font-size:17px">
+${candidate[0]}
+</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:25px;text-align:left">
+<div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
+<small style="color:#e8c976">ÂGE</small>
+<p><b>${candidate[3]}</b></p>
+</div>
+<div style="border:1px solid #b58b3b;border-radius:12px;padding:14px">
+<small style="color:#e8c976">TAILLE</small>
+<p><b>${candidate[4]}</b></p>
+</div>
+<div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
+<small style="color:#e8c976">ÉTUDES</small>
+<p><b>${candidate[5]}</b></p>
+</div>
+<div style="border:1px solid #b58b3b;border-radius:12px;padding:14px;grid-column:1/-1">
+<small style="color:#e8c976">PROFESSION</small>
+<p><b>${candidate[6]}</b></p>
+</div>
+</div>
+</div>
+</div>
+`;
 }
-
 window.addEventListener("error", e => { try{ toast("Erreur : " + e.message); }catch(_){} });
 /* ---------- Outils ---------- */
 const $ = id => document.getElementById(id);
-const POINTS = {top12:1, top5:2, finale:5, pronostic:10, quiz:1};
+const POINTS = {top12:1, top5:2, finale:5, pronostic:5, quiz:1};
 const OFFICIAL_MAX = {top12:12, top5:5, finale:1};
 const STAGES = [
-  ["top12","Top 12","1 point par bonne candidate"],
-  ["top5","Top 5","2 points par bonne candidate"],
-  ["finale","Gagnante finale","5 points pour la bonne gagnante"]
+["top12","Top 12","1 point par bonne candidate"],
+["top5","Top 5","2 points par bonne candidate"],
+["finale","Gagnante finale","5 points pour la bonne gagnante"]
 ];
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(n){return Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",")}
 function pts(n){return fmt(n)+(n>1?" pts":" pt")}
 function regionOf(name){const c=candidates.find(x=>x[1]===name);return c?c[0]:"—"}
-
 /* ---------- Accès invités ---------- */
 async function enterGuestSite(){
-  const password = $("guestPassword").value;
-  const errorBox = $("gateError");
-
-  if(!password){
-    errorBox.textContent = "Veuillez saisir le mot de passe.";
-    return;
-  }
-
-  errorBox.textContent = "Vérification en cours...";
-
-  const { data, error } = await window.missSupabase.functions.invoke(
-    "guest-access",
-    { body: { password } }
-  );
-
-  if(error || !data || !data.success){
-    errorBox.textContent = "Mot de passe incorrect. Réessayez.";
-    return;
-  }
-
-  sessionStorage.setItem("mf27_guest_access", "ok");
-  $("guestGate").style.display = "none";
-  document.body.classList.remove("locked");
+const password = $("guestPassword").value;
+const errorBox = $("gateError");
+if(!password){
+errorBox.textContent = "Veuillez saisir le mot de passe.";
+return;
+}
+errorBox.textContent = "Vérification en cours...";
+const { data, error } = await window.missSupabase.functions.invoke(
+"guest-access",
+{ body: { password } }
+);
+if(error || !data || !data.success){
+errorBox.textContent = "Mot de passe incorrect. Réessayez.";
+return;
+}
+sessionStorage.setItem("mf27_guest_access", "ok");
+$("guestGate").style.display = "none";
+document.body.classList.remove("locked");
 }
 if(sessionStorage.getItem("mf27_guest_access") === "ok"){
-  $("guestGate").style.display = "none";
-  document.body.classList.remove("locked");
+$("guestGate").style.display = "none";
+document.body.classList.remove("locked");
 }
 $("guestPassword").addEventListener("keydown", e => { if(e.key === "Enter") enterGuestSite(); });
-
 /* ---------- Navigation ---------- */
 function toast(s){let t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
 function show(tab){
-  document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
-  $(tab).classList.remove("hidden");
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
-  if(tab==="quiz")syncQuizTab();
-  if(tab==="pronostics")syncPronosticsTab();
-  if(tab==="vote")renderVote();
-  if(tab==="classement")renderLeaderboard();
-  if(tab==="ecran")renderScreen();
-  if(tab==="pronostics")renderPrediction();
-  if(tab==="admin")refreshAdminState();
+document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));
+$(tab).classList.remove("hidden");
+document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+if(tab==="quiz")syncQuizTab();
+if(tab==="pronostics")syncPronosticsTab();
+if(tab==="vote")renderVote();
+if(tab==="classement")renderLeaderboard();
+if(tab==="ecran")renderScreen();
+if(tab==="pronostics")renderPrediction();
+if(tab==="admin")refreshAdminState();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-
 function wheelState(go, open){
-  const g=document.querySelector('.w-slice[data-go="'+go+'"]');
-  if(g) g.classList.toggle("w-off", !open);
+const g=document.querySelector('.w-slice[data-go="'+go+'"]');
+if(g) g.classList.toggle("w-off", !open);
 }
 function goStep(x){
-  const g=document.querySelector('.w-slice[data-go="'+x+'"]');
-  if(g && g.classList.contains("w-off")) return toast("Pas encore ouvert : patientez, l'organisateur le lancera !");
-  if(x==="Top 12"||x==="Top 5"||x==="Finale"){
-    show("vote");
-    const st=$("stage"); if(st){ st.value=x; Promise.resolve(renderVote()).catch(e => { toast("Erreur : " + e.message); $("voteStatus").textContent = "Erreur : " + e.message; }); }
-  } else show(x);
+const g=document.querySelector('.w-slice[data-go="'+x+'"]');
+if(g && g.classList.contains("w-off")) return toast("Pas encore ouvert : patientez, l'organisateur le lancera !");
+if(x==="Top 12"||x==="Top 5"||x==="Finale"){
+show("vote");
+const st=$("stage"); if(st){ st.value=x; Promise.resolve(renderVote()).catch(e => { toast("Erreur : " + e.message); $("voteStatus").textContent = "Erreur : " + e.message; }); }
+} else show(x);
 }
 function saveNick(){
-  let n=$("nickname").value.trim();
-  if(!n)return toast("Choisissez un pseudo.");
-  db.nick=n;persist();toast("Bienvenue "+n+" !");
-  checkQuizParticipation();
+let n=$("nickname").value.trim();
+if(!n)return toast("Choisissez un pseudo.");
+db.nick=n;persist();toast("Bienvenue "+n+" !");
+checkQuizParticipation();
 }
 function getGuestId(){
-  let id = localStorage.getItem("mf27_guest_id");
-  if(!id){
-    id = crypto.randomUUID();
-    localStorage.setItem("mf27_guest_id", id);
-  }
-  return id;
+let id = localStorage.getItem("mf27_guest_id");
+if(!id){
+id = crypto.randomUUID();
+localStorage.setItem("mf27_guest_id", id);
 }
-
-
+return id;
+}
 async function isVotesValidated(stageKey){
-  const { data, error } = await window.missSupabase
-    .from("vote_validations")
-    .select("guest_id")
-    .eq("guest_id", getGuestId())
-    .eq("stage", stageKey)
-    .limit(1);
-  if(error) return false;
-  return !!(data && data.length);
+const { data, error } = await window.missSupabase
+.from("vote_validations")
+.select("guest_id")
+.eq("guest_id", getGuestId())
+.eq("stage", stageKey)
+.limit(1);
+if(error) return false;
+return !!(data && data.length);
 }
-
 function getDraft(stageKey){
-  try{ return JSON.parse(localStorage.getItem("mf27_draft_" + stageKey) || "[]"); }catch(e){ return []; }
+try{ return JSON.parse(localStorage.getItem("mf27_draft_" + stageKey) || "[]"); }catch(e){ return []; }
 }
 function setDraft(stageKey, arr){
-  try{ localStorage.setItem("mf27_draft_" + stageKey, JSON.stringify(arr)); }catch(e){}
+try{ localStorage.setItem("mf27_draft_" + stageKey, JSON.stringify(arr)); }catch(e){}
 }
 function maxVotesOf(stageKey){ return stageKey === "top12" ? 12 : stageKey === "top5" ? 5 : 3; }
-
 async function myServerVotes(stageKey){
-  const { data, error } = await window.missSupabase
-    .from("votes").select("candidate_name")
-    .eq("stage", stageKey).eq("guest_id", getGuestId());
-  if(error) throw error;
-  return data.map(v => v.candidate_name);
+const { data, error } = await window.missSupabase
+.from("votes").select("candidate_name")
+.eq("stage", stageKey).eq("guest_id", getGuestId());
+if(error) throw error;
+return data.map(v => v.candidate_name);
 }
-
 async function validateVotes(){
-  if(!db.nick) return toast("Entrez d'abord votre pseudo.");
-  const s = $("stage").value;
-  const stageKey = stageKeyOf(s);
-
-  if(await getVotesClosed()) return toast("Les votes sont clos.");
-  if(await isVotesValidated(stageKey)) return toast("Vos votes sont déjà validés pour cette manche.");
-
-  let server;
-  try{ server = await myServerVotes(stageKey); }
-  catch(e){ return toast("Impossible de vérifier vos votes."); }
-
-  const elig = await eligibleCandidates(s);
-  const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
-  const total = server.length + draft.length;
-
-  if(!total) return toast("Choisissez au moins une candidate avant de valider.");
-  if(total > maxVotesOf(stageKey)) return toast("Trop de candidates choisies.");
-
-  if(!confirm("Valider vos " + total + " vote(s) pour le " + s + " ?\nVous ne pourrez plus les modifier.")) return;
-
-  if(draft.length){
-    const { error } = await window.missSupabase.from("votes").insert(
-      draft.map(name => ({ guest_id: getGuestId(), guest_name: db.nick, stage: stageKey, candidate_name: name }))
-    );
-    if(error){
-      console.error(error);
-      return toast("Erreur lors de l'enregistrement des votes.");
-    }
-  }
-
-  const { error: insError } = await window.missSupabase
-    .from("vote_validations")
-    .insert({ guest_id: getGuestId(), stage: stageKey });
-
-  if(insError){
-    console.error(insError);
-    return toast("Erreur lors de la validation. Réessayez.");
-  }
-
-  setDraft(stageKey, []);
-  toast("Vos votes sont validés !");
-  await renderVote();
+if(!db.nick) return toast("Entrez d'abord votre pseudo.");
+const s = $("stage").value;
+const stageKey = stageKeyOf(s);
+if(await getVotesClosed()) return toast("Les votes sont clos.");
+if(await isVotesValidated(stageKey)) return toast("Vos votes sont déjà validés pour cette manche.");
+let server;
+try{ server = await myServerVotes(stageKey); }
+catch(e){ return toast("Impossible de vérifier vos votes."); }
+const elig = await eligibleCandidates(s);
+const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
+const total = server.length + draft.length;
+if(!total) return toast("Choisissez au moins une candidate avant de valider.");
+if(total > maxVotesOf(stageKey)) return toast("Trop de candidates choisies.");
+if(!confirm("Valider vos " + total + " vote(s) pour le " + s + " ?\nVous ne pourrez plus les modifier.")) return;
+if(draft.length){
+const { error } = await window.missSupabase.from("votes").insert(
+draft.map(name => ({ guest_id: getGuestId(), guest_name: db.nick, stage: stageKey, candidate_name: name }))
+);
+if(error){
+console.error(error);
+return toast("Erreur lors de l'enregistrement des votes.");
 }
-
+}
+const { error: insError } = await window.missSupabase
+.from("vote_validations")
+.insert({ guest_id: getGuestId(), stage: stageKey });
+if(insError){
+console.error(insError);
+return toast("Erreur lors de la validation. Réessayez.");
+}
+setDraft(stageKey, []);
+toast("Vos votes sont validés !");
+await renderVote();
+}
 async function eligibleCandidates(s){
-  const all = candidates.map(x => x[1]);
-  if(s === "Top 12") return {list: all, notice: ""};
-  let off;
-  try{ off = await loadOfficial(); }
-  catch(e){ return {list: [], notice: "Impossible de charger les qualifiées."}; }
-  if(s === "Top 5"){
-    const list = all.filter(n => off.top12.includes(n));
-    return {list, notice: list.length ? "" : "Le vote du Top 5 ouvrira dès que les 12 qualifiées seront annoncées."};
-  }
-  const list = all.filter(n => off.top5.includes(n));
-  return {list, notice: list.length ? "" : "Le vote final ouvrira dès que les 5 finalistes seront annoncées."};
+const all = candidates.map(x => x[1]);
+if(s === "Top 12") return {list: all, notice: ""};
+let off;
+try{ off = await loadOfficial(); }
+catch(e){ return {list: [], notice: "Impossible de charger les qualifiées."}; }
+if(s === "Top 5"){
+const list = all.filter(n => off.top12.includes(n));
+return {list, notice: list.length ? "" : "Le vote du Top 5 ouvrira dès que les 12 qualifiées seront annoncées."};
 }
-
+const list = all.filter(n => off.top5.includes(n));
+return {list, notice: list.length ? "" : "Le vote final ouvrira dès que les 5 finalistes seront annoncées."};
+}
 async function renderVote(){
-  let s = $("stage").value;
-  let stageKey = stageKeyOf(s);
-  let maxVotes = maxVotesOf(stageKey);
-
-  $("stageHint").textContent = (s === "Top 12"
-    ? "Choisissez jusqu'à " + maxVotes + " candidates."
-    : s === "Top 5"
-    ? "Choisissez jusqu'à " + maxVotes + " candidates parmi les 12 qualifiées."
-    : "Choisissez jusqu'à " + maxVotes + " candidates parmi les 5 finalistes.")
-    + " Vous pouvez changer d'avis tant que vous n'avez pas cliqué sur « Valider mes votes »."
-
-  let server;
-  try{ server = await myServerVotes(stageKey); }
-  catch(e){
-    $("voteStatus").textContent = "Impossible de charger les votes.";
-    return;
-  }
-
-  const closed = await getVotesClosed();
-  const elig = await eligibleCandidates(s);
-  const validated = await isVotesValidated(stageKey);
-
-  const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
-  setDraft(stageKey, draft);
-  const total = server.length + draft.length;
-
-  $("voteList").innerHTML = elig.list.map(n => {
-    const inServer = server.includes(n), inDraft = draft.includes(n);
-    const info = candidates.find(c => c[1] === n);
-    const photo = info
-      ? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(n)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">`
-      : '<div class="avatar">♛</div>';
-    const disabled = closed || validated || inServer || (!inDraft && total >= maxVotes);
-    const label = inServer ? "✓ Sélectionnée" : inDraft ? "✓ Choisie · Retirer" : "Voter pour elle";
-
-    return `<div class="candidate"${inServer || inDraft ? ' style="border-color:#e8c976;box-shadow:0 0 14px #d8b45e44"' : ""}>
-      ${photo}
-      <div style="flex:1">
-        <b>${esc(n)}</b>
-        <small>${esc(info ? info[0] : "")}</small>
-        <button type="button" data-candidate="${encodeURIComponent(n)}" ${disabled ? "disabled" : ""}>${label}</button>
-      </div>
-    </div>`;
-  }).join("");
-
-  if(!elig.list.length) $("voteList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ ' + esc(elig.notice || "Aucune candidate pour le moment.") + "</p>";
-  document.querySelectorAll("#voteList button[data-candidate]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        castVote(stageKey, decodeURIComponent(button.dataset.candidate));
-      });
-    });
-
-  const counter = $("voteCounter");
-  const counterHtml = `<span class="vc-num">${total}<small> / ${maxVotes}</small></span><span class="vc-label">${
-    closed ? "Votes clos" : validated ? "✓ Votes validés" : s + " · pas encore validé"}</span>`;
-  counter.classList.toggle("hidden", !!elig.notice);
-  if(counter.innerHTML !== counterHtml){
-    counter.innerHTML = counterHtml;
-    counter.classList.remove("bump");
-    void counter.offsetWidth;
-    counter.classList.add("bump");
-  }
-
-  $("validateVotesBtn").disabled = closed || validated || !total;
-  $("validateVotesBtn").textContent = validated ? "✓ Votes validés" : "Valider mes votes";
-
-  $("voteStatus").textContent = closed
-    ? "Les votes sont clos."
-    : validated
-    ? "✓ Vos votes sont validés pour cette manche (" + total + " choisie(s))."
-    : elig.notice || (total + " / " + maxVotes + " choisies · pas encore validé.");
+let s = $("stage").value;
+let stageKey = stageKeyOf(s);
+let maxVotes = maxVotesOf(stageKey);
+$("stageHint").textContent = (s === "Top 12"
+? "Choisissez jusqu'à " + maxVotes + " candidates."
+: s === "Top 5"
+? "Choisissez jusqu'à " + maxVotes + " candidates parmi les 12 qualifiées."
+: "Choisissez jusqu'à " + maxVotes + " candidates parmi les 5 finalistes.")
++ " Vous pouvez changer d'avis tant que vous n'avez pas cliqué sur « Valider mes votes »."
+let server;
+try{ server = await myServerVotes(stageKey); }
+catch(e){
+$("voteStatus").textContent = "Impossible de charger les votes.";
+return;
 }
-
-// Cliquer sur une candidate l'ajoute (ou la retire) du brouillon ;
-// les votes ne sont enregistrés qu'à la validation.
+const closed = await getVotesClosed();
+const elig = await eligibleCandidates(s);
+const validated = await isVotesValidated(stageKey);
+const draft = getDraft(stageKey).filter(n => elig.list.includes(n) && !server.includes(n));
+setDraft(stageKey, draft);
+const total = server.length + draft.length;
+$("voteList").innerHTML = elig.list.map(n => {
+const inServer = server.includes(n), inDraft = draft.includes(n);
+const info = candidates.find(c => c[1] === n);
+const photo = info
+? `<img class="vote-photo" src="${esc(info[2])}" alt="${esc(n)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">`
+: '<div class="avatar">♛</div>';
+const disabled = closed || validated || inServer || (!inDraft && total >= maxVotes);
+const label = inServer ? "✓ Sélectionnée" : inDraft ? "✓ Choisie · Retirer" : "Voter pour elle";
+return `<div class="candidate"${inServer || inDraft ? ' style="border-color:#e8c976;box-shadow:0 0 14px #d8b45e44"' : ""}>
+${photo}
+<div style="flex:1">
+<b>${esc(n)}</b>
+<small>${esc(info ? info[0] : "")}</small>
+<button type="button" data-candidate="${encodeURIComponent(n)}" ${disabled ? "disabled" : ""}>${label}</button>
+</div>
+</div>`;
+}).join("");
+if(!elig.list.length) $("voteList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ ' + esc(elig.notice || "Aucune candidate pour le moment.") + "</p>";
+document.querySelectorAll("#voteList button[data-candidate]")
+.forEach(button => {
+button.addEventListener("click", () => {
+castVote(stageKey, decodeURIComponent(button.dataset.candidate));
+});
+});
+const counter = $("voteCounter");
+const counterHtml = `<span class="vc-num">${total}<small> / ${maxVotes}</small></span><span class="vc-label">${
+closed ? "Votes clos" : validated ? "✓ Votes validés" : s + " · pas encore validé"}</span>`;
+counter.classList.toggle("hidden", !!elig.notice);
+if(counter.innerHTML !== counterHtml){
+counter.innerHTML = counterHtml;
+counter.classList.remove("bump");
+void counter.offsetWidth;
+counter.classList.add("bump");
+}
+$("validateVotesBtn").disabled = closed || validated || !total;
+$("validateVotesBtn").textContent = validated ? "✓ Votes validés" : "Valider mes votes";
+$("voteStatus").textContent = closed
+? "Les votes sont clos."
+: validated
+? "✓ Vos votes sont validés pour cette manche (" + total + " choisie(s))."
+: elig.notice || (total + " / " + maxVotes + " choisies · pas encore validé.");
+}
 async function castVote(stageKey, candidateName){
-  if(!db.nick) return toast("Entrez d'abord votre pseudo.");
-  if(await getVotesClosed()) return toast("Les votes sont clos.");
-  if(await isVotesValidated(stageKey)) return toast("Vos votes sont validés : ils ne peuvent plus être modifiés.");
-
-  const label = stageKey === "top12" ? "Top 12" : stageKey === "top5" ? "Top 5" : "Finale";
-  const elig = await eligibleCandidates(label);
-  if(!elig.list.includes(candidateName)){
-    return toast("Cette candidate n'est pas sélectionnable à cette étape.");
-  }
-
-  let draft = getDraft(stageKey);
-
-  if(draft.includes(candidateName)){
-    draft = draft.filter(n => n !== candidateName);
-  } else {
-    let server;
-    try{ server = await myServerVotes(stageKey); }
-    catch(e){ return toast("Impossible de vérifier vos votes."); }
-    if(server.includes(candidateName)) return toast("Vous avez déjà choisi cette candidate.");
-    if(server.length + draft.length >= maxVotesOf(stageKey)){
-      return toast("Vous avez atteint votre limite de votes.");
-    }
-    draft.push(candidateName);
-  }
-
-  setDraft(stageKey, draft);
-  await renderVote();
+if(!db.nick) return toast("Entrez d'abord votre pseudo.");
+if(await getVotesClosed()) return toast("Les votes sont clos.");
+if(await isVotesValidated(stageKey)) return toast("Vos votes sont validés : ils ne peuvent plus être modifiés.");
+const label = stageKey === "top12" ? "Top 12" : stageKey === "top5" ? "Top 5" : "Finale";
+const elig = await eligibleCandidates(label);
+if(!elig.list.includes(candidateName)){
+return toast("Cette candidate n'est pas sélectionnable à cette étape.");
 }
-
+let draft = getDraft(stageKey);
+if(draft.includes(candidateName)){
+draft = draft.filter(n => n !== candidateName);
+} else {
+let server;
+try{ server = await myServerVotes(stageKey); }
+catch(e){ return toast("Impossible de vérifier vos votes."); }
+if(server.includes(candidateName)) return toast("Vous avez déjà choisi cette candidate.");
+if(server.length + draft.length >= maxVotesOf(stageKey)){
+return toast("Vous avez atteint votre limite de votes.");
+}
+draft.push(candidateName);
+}
+setDraft(stageKey, draft);
+await renderVote();
+}
 /* ---------- Pronostic ---------- */
+async function getTop3(){
+const { data, error } = await window.missSupabase.from("event_state").select("value").eq("key", "top3").limit(1);
+if(error || !data || !data.length) return [];
+try{ const a = JSON.parse(data[0].value); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+}
+
 async function renderPrediction(){
-  const status = $("predictionStatus");
-
-  const { data: mine, error } = await window.missSupabase
-    .from("guest_predictions")
-    .select("predicted_winner")
-    .eq("guest_id", getGuestId())
-    .limit(1);
-
-  if(error){
-    status.textContent = "Impossible de charger votre pronostic.";
-    return;
-  }
-
-  const chosen = (mine && mine.length) ? mine[0].predicted_winner : null;
-  status.textContent = chosen ? "Pronostic enregistré (définitif) : " + chosen : "";
-
-  $("predictionList").innerHTML = candidates.map(c => {
-    const isChosen = chosen === c[1];
-    return `<div class="candidate"${isChosen ? ' style="border-color:#e8c976;box-shadow:0 0 18px #d8b45e55"' : ""}>
-      <img class="vote-photo" src="${esc(c[2])}" alt="${esc(c[1])}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">
-      <div style="flex:1">
-        <b>${esc(c[1])}</b>
-        <small>${esc(c[0])}</small>
-        <button type="button" data-candidate="${encodeURIComponent(c[1])}" ${chosen ? "disabled" : ""}>
-          ${isChosen ? "♛ Mon pronostic" : "Pronostiquer"}
-        </button>
-      </div>
-    </div>`;
-  }).join("");
-
-  document.querySelectorAll("#predictionList button[data-candidate]").forEach(button => {
-    button.addEventListener("click", () => savePrediction(decodeURIComponent(button.dataset.candidate)));
-  });
+const status = $("predictionStatus");
+const { data: mine, error } = await window.missSupabase
+.from("guest_predictions")
+.select("predicted_winner")
+.eq("guest_id", getGuestId())
+.limit(1);
+if(error){
+status.textContent = "Impossible de charger votre pronostic.";
+return;
 }
-
+const chosen = (mine && mine.length) ? mine[0].predicted_winner : null;
+status.textContent = chosen ? "Pronostic enregistré (définitif) : " + chosen : "";
+const top3 = await getTop3();
+if(!top3.length){
+$("predictionList").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:17px;padding:20px 8px">⏳ Les 3 dernières candidates seront annoncées : le pronostic s\'ouvrira alors.</p>';
+return;
+}
+$("predictionList").innerHTML = candidates.filter(c => top3.includes(c[1])).map(c => {
+const isChosen = chosen === c[1];
+return `<div class="candidate"${isChosen ? ' style="border-color:#e8c976;box-shadow:0 0 18px #d8b45e55"' : ""}>
+<img class="vote-photo" src="${esc(c[2])}" alt="${esc(c[1])}" loading="lazy" onerror="this.outerHTML='<div class=&quot;avatar&quot;>♛</div>'">
+<div style="flex:1">
+<b>${esc(c[1])}</b>
+<small>${esc(c[0])}</small>
+<button type="button" data-candidate="${encodeURIComponent(c[1])}" ${chosen ? "disabled" : ""}>
+${isChosen ? "♛ Mon pronostic" : "Pronostiquer"}
+</button>
+</div>
+</div>`;
+}).join("");
+document.querySelectorAll("#predictionList button[data-candidate]").forEach(button => {
+button.addEventListener("click", () => savePrediction(decodeURIComponent(button.dataset.candidate)));
+});
+}
 async function savePrediction(candidate){
-  if(!db.nick){
-    return toast("Entrez d'abord votre pseudo.");
-  }
-
-  if(!(await getPronosticsOpen())){
-    return toast("Les pronostics ne sont pas ouverts.");
-  }
-
-  if(await getVotesClosed()){
-    return toast("Les votes sont clos.");
-  }
-
-  if(!confirm("Confirmer votre pronostic : " + candidate + " ?\nIl sera définitif et ne pourra plus être modifié.")){
-    return;
-  }
-
-  const guestId = getGuestId();
-
-  // Un pronostic est définitif : on refuse s'il en existe déjà un.
-  const { data: existing } = await window.missSupabase
-    .from("guest_predictions")
-    .select("guest_id")
-    .eq("guest_id", guestId)
-    .limit(1);
-
-  if(existing && existing.length){
-    toast("Votre pronostic est déjà enregistré et ne peut plus être modifié.");
-    renderPrediction();
-    return;
-  }
-
-  const { error } = await window.missSupabase
-    .from("guest_predictions")
-    .insert({
-      guest_id: guestId,
-      guest_name: db.nick,
-      predicted_winner: candidate,
-      updated_at: new Date().toISOString()
-    });
-
-  if(error){
-    console.error(error);
-    return toast("Erreur lors de l'enregistrement du pronostic.");
-  }
-
-  db.predictions[db.nick] = candidate;
-  persist();
-
-  toast("Pronostic enregistré !");
-  renderPrediction();
+if(!db.nick){
+return toast("Entrez d'abord votre pseudo.");
 }
-
+if(!(await getPronosticsOpen())){
+return toast("Les pronostics ne sont pas ouverts.");
+}
+if(!(await getTop3()).includes(candidate)){
+return toast("Cette candidate n'est pas parmi les 3 dernières.");
+}
+if(await getVotesClosed()){
+return toast("Les votes sont clos.");
+}
+if(!confirm("Confirmer votre pronostic : " + candidate + " ?\nIl sera définitif et ne pourra plus être modifié.")){
+return;
+}
+const guestId = getGuestId();
+const { data: existing } = await window.missSupabase
+.from("guest_predictions")
+.select("guest_id")
+.eq("guest_id", guestId)
+.limit(1);
+if(existing && existing.length){
+toast("Votre pronostic est déjà enregistré et ne peut plus être modifié.");
+renderPrediction();
+return;
+}
+const { error } = await window.missSupabase
+.from("guest_predictions")
+.insert({
+guest_id: guestId,
+guest_name: db.nick,
+predicted_winner: candidate,
+updated_at: new Date().toISOString()
+});
+if(error){
+console.error(error);
+return toast("Erreur lors de l'enregistrement du pronostic.");
+}
+db.predictions[db.nick] = candidate;
+persist();
+toast("Pronostic enregistré !");
+renderPrediction();
+}
 /* ---------- Quiz (0,5 point par bonne réponse) ---------- */
 let answering = false;
-
 function nextQuiz(){
-  if(qi >= quiz.length){
-    $("question").textContent = "Vous avez terminé le quiz.";
-    $("answers").innerHTML = "";
-    return;
-  }
-  let q = quiz[qi];
-  $("question").textContent = q[0];
-  $("answers").innerHTML = q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${esc(a)}</button>`).join("");
-  $("quizResult").textContent = "Question " + (qi+1) + " / " + quiz.length;
+if(qi >= quiz.length){
+$("question").textContent = "Vous avez terminé le quiz.";
+$("answers").innerHTML = "";
+return;
 }
-
+let q = quiz[qi];
+$("question").textContent = q[0];
+$("answers").innerHTML = q[1].map((a,i)=>`<button onclick="answerQuiz(${i})">${esc(a)}</button>`).join("");
+$("quizResult").textContent = "Question " + (qi+1) + " / " + quiz.length;
+}
 async function checkQuizParticipation(){
-  if(!db.nick){ nextQuiz(); return; }
-
-  const { data, error } = await window.missSupabase
-    .from("quiz_participants")
-    .select("guest_name")
-    .eq("guest_name", db.nick)
-    .limit(1);
-
-  if(error){
-    $("quizResult").textContent = "Impossible de vérifier votre participation.";
-    return;
-  }
-
-  if(data && data.length){
-    qi = quiz.length;
-    $("question").textContent = "Vous avez déjà participé au quiz.";
-    $("answers").innerHTML = "";
-    $("quizResult").textContent = "Une seule participation est autorisée par pseudo.";
-  } else {
-    nextQuiz();
-  }
+if(!db.nick){ nextQuiz(); return; }
+const { data, error } = await window.missSupabase
+.from("quiz_participants")
+.select("guest_name")
+.eq("guest_name", db.nick)
+.limit(1);
+if(error){
+$("quizResult").textContent = "Impossible de vérifier votre participation.";
+return;
 }
-
+if(data && data.length){
+qi = quiz.length;
+$("question").textContent = "Vous avez déjà participé au quiz.";
+$("answers").innerHTML = "";
+$("quizResult").textContent = "Une seule participation est autorisée par pseudo.";
+} else {
+nextQuiz();
+}
+}
 async function answerQuiz(i){
-  if(answering || qi >= quiz.length) return;
-  if(!db.nick) return toast("Entrez d'abord votre pseudo.");
-  if(!(await getQuizOpen())) return toast("Le quiz n'est pas ouvert.");
-
-  answering = true;
-  document.querySelectorAll("#answers button").forEach(b => b.disabled = true);
-
-  try{
-    let q = quiz[qi];
-
-    if(i === q[2]){
-      const guestId = getGuestId();
-      const guestName = db.nick;
-
-      const { data, error } = await window.missSupabase
-        .from("quiz_scores")
-        .select("points")
-        .eq("guest_id", guestId)
-        .maybeSingle();
-
-      if(error){
-        $("quizResult").textContent = "Erreur lors de l'enregistrement des points.";
-        document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
-        return;
-      }
-
-      const newPoints = Number(data?.points || 0) + POINTS.quiz;
-
-      const { error: saveError } = await window.missSupabase
-        .from("quiz_scores")
-        .upsert({
-          guest_id: guestId,
-          guest_name: guestName,
-          points: newPoints,
-          updated_at: new Date().toISOString()
-        }, { onConflict: "guest_id" });
-
-      if(saveError){
-        console.error(saveError);
-        $("quizResult").textContent = "Impossible d'enregistrer les points.";
-        document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
-        return;
-      }
-
-      db.points[guestName] = newPoints;
-      persist();
-
-      $("quizResult").textContent = "Bonne réponse ! +" + fmt(POINTS.quiz) + " point";
-    } else {
-      $("quizResult").textContent = "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
-    }
-
-    qi++;
-
-    if(qi >= quiz.length){
-      const { error } = await window.missSupabase
-        .from("quiz_participants")
-        .insert({ guest_name: db.nick });
-
-      $("quizResult").textContent = error
-        ? "Quiz terminé, mais impossible d'enregistrer la participation."
-        : "Bravo ! Quiz terminé. Votre participation est enregistrée.";
-    }
-  } finally {
-    answering = false;
-  }
+if(answering || qi >= quiz.length) return;
+if(!db.nick) return toast("Entrez d'abord votre pseudo.");
+if(!(await getQuizOpen())) return toast("Le quiz n'est pas ouvert.");
+answering = true;
+document.querySelectorAll("#answers button").forEach(b => b.disabled = true);
+try{
+let q = quiz[qi];
+if(i === q[2]){
+const guestId = getGuestId();
+const guestName = db.nick;
+const { data, error } = await window.missSupabase
+.from("quiz_scores")
+.select("points")
+.eq("guest_id", guestId)
+.maybeSingle();
+if(error){
+$("quizResult").textContent = "Erreur lors de l'enregistrement des points.";
+document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
+return;
 }
-
+const newPoints = Number(data?.points || 0) + POINTS.quiz;
+const { error: saveError } = await window.missSupabase
+.from("quiz_scores")
+.upsert({
+guest_id: guestId,
+guest_name: guestName,
+points: newPoints,
+updated_at: new Date().toISOString()
+}, { onConflict: "guest_id" });
+if(saveError){
+console.error(saveError);
+$("quizResult").textContent = "Impossible d'enregistrer les points.";
+document.querySelectorAll("#answers button").forEach(b => b.disabled = false);
+return;
+}
+db.points[guestName] = newPoints;
+persist();
+$("quizResult").textContent = "Bonne réponse ! +" + fmt(POINTS.quiz) + " point";
+} else {
+$("quizResult").textContent = "Pas tout à fait. Bonne réponse : " + q[1][q[2]];
+}
+qi++;
+if(qi >= quiz.length){
+const { error } = await window.missSupabase
+.from("quiz_participants")
+.insert({ guest_name: db.nick });
+$("quizResult").textContent = error
+? "Quiz terminé, mais impossible d'enregistrer la participation."
+: "Bravo ! Quiz terminé. Votre participation est enregistrée.";
+}
+} finally {
+answering = false;
+}
+}
 /* ---------- Ouverture du quiz par l'organisateur ---------- */
 async function getQuizOpen(){
-  const { data, error } = await window.missSupabase
-    .from("event_state").select("value").eq("key", "quiz_open").limit(1);
-  if(error) return false;
-  return !!(data && data.length && data[0].value === "true");
+const { data, error } = await window.missSupabase
+.from("event_state").select("value").eq("key", "quiz_open").limit(1);
+if(error) return false;
+return !!(data && data.length && data[0].value === "true");
 }
-
 async function syncQuizTab(){
-  const open = await getQuizOpen();
-  wheelState("quiz", open);
-  $("quizBody").classList.toggle("hidden", !open);
-  $("quizClosedMsg").classList.toggle("hidden", open);
-  return open;
+const open = await getQuizOpen();
+wheelState("quiz", open);
+$("quizBody").classList.toggle("hidden", !open);
+$("quizClosedMsg").classList.toggle("hidden", open);
+return open;
 }
-
 async function updateQuizStateLabel(){
-  const open = await getQuizOpen();
-  $("quizStateLabel").textContent = open ? "Quiz ouvert" : "Quiz fermé";
+const open = await getQuizOpen();
+$("quizStateLabel").textContent = open ? "Quiz ouvert" : "Quiz fermé";
 }
-
 async function setQuizOpen(open){
-  const msg = $("quizStateMessage");
-  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-
-  const { error } = await window.missSupabase
-    .from("event_state")
-    .upsert({ key: "quiz_open", value: open ? "true" : "false" }, { onConflict: "key" });
-
-  if(error){
-    console.error(error);
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-  msg.textContent = open ? "Quiz lancé : il apparaît chez les invités." : "Quiz fermé.";
-  syncQuizTab();
-  updateQuizStateLabel();
+const msg = $("quizStateMessage");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+const { error } = await window.missSupabase
+.from("event_state")
+.upsert({ key: "quiz_open", value: open ? "true" : "false" }, { onConflict: "key" });
+if(error){
+console.error(error);
+msg.textContent = "Erreur : " + error.message;
+return;
 }
-
+msg.textContent = open ? "Quiz lancé : il apparaît chez les invités." : "Quiz fermé.";
+syncQuizTab();
+updateQuizStateLabel();
+}
 /* ---------- Ouverture des pronostics par l'organisateur ---------- */
 async function getPronosticsOpen(){
-  const { data, error } = await window.missSupabase
-    .from("event_state").select("value").eq("key", "pronostics_open").limit(1);
-  if(error) return false;
-  return !!(data && data.length && data[0].value === "true");
+const { data, error } = await window.missSupabase
+.from("event_state").select("value").eq("key", "pronostics_open").limit(1);
+if(error) return false;
+return !!(data && data.length && data[0].value === "true");
 }
-
 async function syncPronosticsTab(){
-  const open = await getPronosticsOpen();
-  wheelState("pronostics", open);
-  $("pronosticBody").classList.toggle("hidden", !open);
-  $("pronosticClosedMsg").classList.toggle("hidden", open);
-  return open;
+const open = await getPronosticsOpen();
+wheelState("pronostics", open);
+$("pronosticBody").classList.toggle("hidden", !open);
+$("pronosticClosedMsg").classList.toggle("hidden", open);
+return open;
 }
-
 async function updatePronosticsStateLabel(){
-  const open = await getPronosticsOpen();
-  $("pronosticsStateLabel").textContent = open ? "Pronostics ouverts" : "Pronostics fermés";
+const open = await getPronosticsOpen();
+$("pronosticsStateLabel").textContent = open ? "Pronostics ouverts" : "Pronostics fermés";
+}
+async function fillTop3(){
+const box = $("top3List");
+let off = {top5:[]}; try{ off = await loadOfficial(); }catch(e){}
+const cur = await getTop3();
+const list = candidates.filter(c => !off.top5.length || off.top5.includes(c[1]));
+box.innerHTML = "";
+list.forEach(c => {
+const l = document.createElement("label"); l.className = "opt";
+const i = document.createElement("input"); i.type = "checkbox"; i.value = c[1]; i.className = "top3Box"; i.checked = cur.includes(c[1]);
+l.appendChild(i); l.appendChild(document.createTextNode(c[0] + " — " + c[1])); box.appendChild(l);
+});
+}
+$("top3List").addEventListener("change", e => {
+if(e.target.checked && document.querySelectorAll(".top3Box:checked").length > 3){ e.target.checked = false; toast("Maximum 3 candidates."); }
+});
+async function saveTop3(){
+const msg = $("top3Msg");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+const sel = [...document.querySelectorAll(".top3Box:checked")].map(i => i.value);
+if(sel.length !== 3){ msg.textContent = "Cochez exactement 3 candidates (" + sel.length + " cochée(s))."; return; }
+const { error } = await window.missSupabase.from("event_state").upsert({ key: "top3", value: JSON.stringify(sel) }, { onConflict: "key" });
+msg.textContent = error ? "Erreur : " + error.message : "3 dernières enregistrées : " + sel.map(regionOf).join(", ") + ".";
 }
 
 async function setPronosticsOpen(open){
-  const msg = $("pronosticsStateMessage");
-  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-
-  const { error } = await window.missSupabase
-    .from("event_state")
-    .upsert({ key: "pronostics_open", value: open ? "true" : "false" }, { onConflict: "key" });
-
-  if(error){
-    console.error(error);
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-  msg.textContent = open ? "Pronostics lancés : ils apparaissent chez les invités." : "Pronostics fermés.";
-  syncPronosticsTab();
-  updatePronosticsStateLabel();
+const msg = $("pronosticsStateMessage");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+const { error } = await window.missSupabase
+.from("event_state")
+.upsert({ key: "pronostics_open", value: open ? "true" : "false" }, { onConflict: "key" });
+if(error){
+console.error(error);
+msg.textContent = "Erreur : " + error.message;
+return;
 }
-
+msg.textContent = open ? "Pronostics lancés : ils apparaissent chez les invités." : "Pronostics fermés.";
+syncPronosticsTab();
+updatePronosticsStateLabel();
+}
 /* ---------- Message à tous (bannière + vibration + fanfare) ---------- */
-// Pour jouer votre propre musique à la place de la fanfare, mettez ici l'adresse d'un fichier audio
-// (mp3) que vous hébergez vous-même, par exemple "/musique.mp3" après l'avoir ajouté à GitHub.
 const MESSAGE_SOUND_URL = "";
-
 let audioCtx = null;
 function unlockAudio(){
-  try{
-    if(!audioCtx){
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if(AC) audioCtx = new AC();
-    }
-    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-  }catch(e){}
+try{
+if(!audioCtx){
+const AC = window.AudioContext || window.webkitAudioContext;
+if(AC) audioCtx = new AC();
+}
+if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}catch(e){}
 }
 ["pointerdown","touchstart","keydown"].forEach(ev => document.addEventListener(ev, unlockAudio, {passive:true}));
-
 function playFanfare(){
-  if(MESSAGE_SOUND_URL){
-    try{ new Audio(MESSAGE_SOUND_URL).play().catch(() => {}); return; }catch(e){}
-  }
-  if(!audioCtx) return;
-  try{ audioCtx.resume(); }catch(e){}
-  const notes = [[523.25,0,.18],[659.25,.18,.18],[783.99,.36,.18],[1046.5,.54,.45],[783.99,1.05,.18],[1046.5,1.23,.18],[1318.5,1.41,.7]];
-  const t0 = audioCtx.currentTime + .05;
-  notes.forEach(([f, at, d]) => {
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = "triangle"; o.frequency.value = f;
-    g.gain.setValueAtTime(0, t0 + at);
-    g.gain.linearRampToValueAtTime(.25, t0 + at + .03);
-    g.gain.exponentialRampToValueAtTime(.001, t0 + at + d + .25);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(t0 + at); o.stop(t0 + at + d + .3);
-  });
+if(MESSAGE_SOUND_URL){
+try{ new Audio(MESSAGE_SOUND_URL).play().catch(() => {}); return; }catch(e){}
 }
-
+if(!audioCtx) return;
+try{ audioCtx.resume(); }catch(e){}
+const notes = [[523.25,0,.18],[659.25,.18,.18],[783.99,.36,.18],[1046.5,.54,.45],[783.99,1.05,.18],[1046.5,1.23,.18],[1318.5,1.41,.7]];
+const t0 = audioCtx.currentTime + .05;
+notes.forEach(([f, at, d]) => {
+const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+o.type = "triangle"; o.frequency.value = f;
+g.gain.setValueAtTime(0, t0 + at);
+g.gain.linearRampToValueAtTime(.25, t0 + at + .03);
+g.gain.exponentialRampToValueAtTime(.001, t0 + at + d + .25);
+o.connect(g); g.connect(audioCtx.destination);
+o.start(t0 + at); o.stop(t0 + at + d + .3);
+});
+}
 function showBroadcast(text){
-  $("broadcastText").textContent = text;
-  $("broadcast").classList.remove("hidden");
-  try{ if(navigator.vibrate) navigator.vibrate([300,150,300,150,600]); }catch(e){}
-  playFanfare();
-  clearTimeout(window._bcTimer);
-  window._bcTimer = setTimeout(closeBroadcast, 15000);
+$("broadcastText").textContent = text;
+$("broadcast").classList.remove("hidden");
+try{ if(navigator.vibrate) navigator.vibrate([300,150,300,150,600]); }catch(e){}
+playFanfare();
+clearTimeout(window._bcTimer);
+window._bcTimer = setTimeout(closeBroadcast, 15000);
 }
-
 function closeBroadcast(){
-  $("broadcast").classList.add("hidden");
-  try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
+$("broadcast").classList.add("hidden");
+try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
 }
-
 async function checkBroadcast(){
-  if(document.body.classList.contains("locked")) return;
-  const { data, error } = await window.missSupabase
-    .from("event_state").select("value").eq("key", "broadcast").limit(1);
-  if(error || !data || !data.length) return;
-
-  let m;
-  try{ m = JSON.parse(data[0].value); }catch(e){ return; }
-  if(!m || !m.id || !m.text) return;
-
-  let seen = null;
-  try{ seen = localStorage.getItem("mf27_last_broadcast"); }catch(e){}
-  if(String(m.id) === seen) return;
-  try{ localStorage.setItem("mf27_last_broadcast", String(m.id)); }catch(e){}
-
-  if(Date.now() - m.id > 120000) return; // message ancien : pas d'alerte
-  showBroadcast(m.text);
+if(document.body.classList.contains("locked")) return;
+const { data, error } = await window.missSupabase
+.from("event_state").select("value").eq("key", "broadcast").limit(1);
+if(error || !data || !data.length) return;
+let m;
+try{ m = JSON.parse(data[0].value); }catch(e){ return; }
+if(!m || !m.id || !m.text) return;
+let seen = null;
+try{ seen = localStorage.getItem("mf27_last_broadcast"); }catch(e){}
+if(String(m.id) === seen) return;
+try{ localStorage.setItem("mf27_last_broadcast", String(m.id)); }catch(e){}
+if(Date.now() - m.id > 120000) return; // message ancien : pas d'alerte
+showBroadcast(m.text);
 }
-
 function fillBroadcast(t){ $("broadcastInput").value = t; }
-
 async function sendBroadcast(){
-  const msg = $("broadcastMessage");
-  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-
-  const text = $("broadcastInput").value.trim();
-  if(!text){ msg.textContent = "Écrivez un message."; return; }
-
-  const { error } = await window.missSupabase
-    .from("event_state")
-    .upsert({ key: "broadcast", value: JSON.stringify({ id: Date.now(), text }) }, { onConflict: "key" });
-
-  if(error){
-    console.error(error);
-    msg.textContent = "Erreur : " + error.message;
-    return;
-  }
-  msg.textContent = "Message envoyé à tous les invités.";
+const msg = $("broadcastMessage");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+const text = $("broadcastInput").value.trim();
+if(!text){ msg.textContent = "Écrivez un message."; return; }
+const { error } = await window.missSupabase
+.from("event_state")
+.upsert({ key: "broadcast", value: JSON.stringify({ id: Date.now(), text }) }, { onConflict: "key" });
+if(error){
+console.error(error);
+msg.textContent = "Erreur : " + error.message;
+return;
 }
-
+msg.textContent = "Message envoyé à tous les invités.";
+}
 /* ---------- Calcul des points ---------- */
 async function fetchAll(table, cols, orderCol){
-  const size = 1000;
-  let all = [], useOrder = !!orderCol;
-  for(let from = 0; ; from += size){
-    let q = window.missSupabase.from(table).select(cols);
-    if(useOrder) q = q.order(orderCol);
-    const { data, error } = await q.range(from, from + size - 1);
-    if(error){
-      if(useOrder && from === 0){ useOrder = false; from = -size; continue; }
-      throw error;
-    }
-    all = all.concat(data);
-    if(data.length < size) break;
-  }
-  return all;
+const size = 1000;
+let all = [], useOrder = !!orderCol;
+for(let from = 0; ; from += size){
+let q = window.missSupabase.from(table).select(cols);
+if(useOrder) q = q.order(orderCol);
+const { data, error } = await q.range(from, from + size - 1);
+if(error){
+if(useOrder && from === 0){ useOrder = false; from = -size; continue; }
+throw error;
 }
-
+all = all.concat(data);
+if(data.length < size) break;
+}
+return all;
+}
 async function getVotesClosed(){
-  const { data, error } = await window.missSupabase
-    .from("event_state").select("value").eq("key", "votes_closed").limit(1);
-  if(error) return false;
-  return !!(data && data.length && data[0].value === "true");
+const { data, error } = await window.missSupabase
+.from("event_state").select("value").eq("key", "votes_closed").limit(1);
+if(error) return false;
+return !!(data && data.length && data[0].value === "true");
 }
-
-// Retourne le classement des invités et, pour chaque candidate officielle,
-// la liste des invités qui ont voté juste. La gagnante n'est prise en compte
-// (points, tableaux, annonce) qu'une fois la fin des votes lancée.
 async function computeScoring(){
-  const [votes, preds, quizRows, results, closed] = await Promise.all([
-    fetchAll("votes", "guest_id,guest_name,stage,candidate_name", "id"),
-    fetchAll("guest_predictions", "guest_id,guest_name,predicted_winner"),
-    fetchAll("quiz_scores", "guest_id,guest_name,points"),
-    fetchAll("contest_results", "stage,candidate_name"),
-    getVotesClosed()
-  ]);
-
-  const official = {top12:[], top5:[], finale:[]};
-  results.forEach(r => { if(official[r.stage] && !official[r.stage].includes(r.candidate_name)) official[r.stage].push(r.candidate_name); });
-  if(!closed) official.finale = [];
-  const winner = official.finale[0] || null;
-
-  const guests = new Map();
-  const get = (id, name) => {
-    if(!guests.has(id)) guests.set(id, {id, name:"Invité", picks:{top12:new Set(), top5:new Set(), finale:new Set()}, pred:null, quiz:0});
-    const g = guests.get(id);
-    if(name) g.name = name;
-    return g;
-  };
-
-  votes.forEach(v => { if(v.guest_id && get(v.guest_id, v.guest_name).picks[v.stage]) get(v.guest_id, v.guest_name).picks[v.stage].add(v.candidate_name); });
-  preds.forEach(p => { if(p.guest_id) get(p.guest_id, p.guest_name).pred = p.predicted_winner || null; });
-  quizRows.forEach(r => { if(r.guest_id) get(r.guest_id, r.guest_name).quiz = Number(r.points) || 0; });
-
-  const list = [...guests.values()].map(g => {
-    const hit = k => official[k].filter(n => g.picks[k].has(n)).length;
-    const h12 = hit("top12"), h5 = hit("top5"), hF = hit("finale") > 0 ? 1 : 0;
-    const hP = (winner && g.pred === winner) ? 1 : 0;
-    const p12 = h12 * POINTS.top12, p5 = h5 * POINTS.top5, pF = hF * POINTS.finale, pP = hP * POINTS.pronostic;
-    return {name:g.name, h12, h5, hF, hP, p12, p5, pF, pP, quiz:g.quiz, total:p12 + p5 + pF + pP + g.quiz};
-  });
-  list.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
-
-  const byStage = {};
-  STAGES.forEach(([key]) => {
-    byStage[key] = official[key].map(name => {
-      const voters = [...guests.values()].filter(g => g.picks[key].has(name)).map(g => g.name)
-        .sort((a, b) => a.localeCompare(b, "fr"));
-      return {name, region:regionOf(name), voters, points:voters.length * POINTS[key], each:POINTS[key]};
-    }).sort((a, b) => a.region.localeCompare(b.region, "fr"));
-  });
-  byStage.pronostic = winner ? [(() => {
-    const voters = [...guests.values()].filter(g => g.pred === winner).map(g => g.name)
-      .sort((a, b) => a.localeCompare(b, "fr"));
-    return {name:winner, region:regionOf(winner), voters, points:voters.length * POINTS.pronostic, each:POINTS.pronostic};
-  })()] : [];
-
-  const votesBy = {top12:{}, top5:{}, finale:{}}, voterCount = {top12:0, top5:0, finale:0};
-  guests.forEach(g => ["top12","top5","finale"].forEach(k => {
-    if(g.picks[k].size){ voterCount[k]++; g.picks[k].forEach(n => { votesBy[k][n] = (votesBy[k][n] || 0) + 1; }); }
-  }));
-  const predCounts = {};
-  guests.forEach(g => { if(g.pred) predCounts[g.pred] = (predCounts[g.pred] || 0) + 1; });
-
-  return {guests:list, byStage, closed, winner, votesBy, voterCount, predCounts};
+const [votes, preds, quizRows, results, closed] = await Promise.all([
+fetchAll("votes", "guest_id,guest_name,stage,candidate_name", "id"),
+fetchAll("guest_predictions", "guest_id,guest_name,predicted_winner"),
+fetchAll("quiz_scores", "guest_id,guest_name,points"),
+fetchAll("contest_results", "stage,candidate_name"),
+getVotesClosed()
+]);
+const official = {top12:[], top5:[], finale:[]};
+results.forEach(r => { if(official[r.stage] && !official[r.stage].includes(r.candidate_name)) official[r.stage].push(r.candidate_name); });
+if(!closed) official.finale = [];
+const winner = official.finale[0] || null;
+const guests = new Map();
+const get = (id, name) => {
+if(!guests.has(id)) guests.set(id, {id, name:"Invité", picks:{top12:new Set(), top5:new Set(), finale:new Set()}, pred:null, quiz:0});
+const g = guests.get(id);
+if(name) g.name = name;
+return g;
+};
+votes.forEach(v => { if(v.guest_id && get(v.guest_id, v.guest_name).picks[v.stage]) get(v.guest_id, v.guest_name).picks[v.stage].add(v.candidate_name); });
+preds.forEach(p => { if(p.guest_id) get(p.guest_id, p.guest_name).pred = p.predicted_winner || null; });
+quizRows.forEach(r => { if(r.guest_id) get(r.guest_id, r.guest_name).quiz = Number(r.points) || 0; });
+const list = [...guests.values()].map(g => {
+const hit = k => official[k].filter(n => g.picks[k].has(n)).length;
+const h12 = hit("top12"), h5 = hit("top5"), hF = hit("finale") > 0 ? 1 : 0;
+const hP = (winner && g.pred === winner) ? 1 : 0;
+const p12 = h12 * POINTS.top12, p5 = h5 * POINTS.top5, pF = hF * POINTS.finale, pP = hP * POINTS.pronostic;
+return {name:g.name, h12, h5, hF, hP, p12, p5, pF, pP, quiz:g.quiz, total:p12 + p5 + pF + pP + g.quiz};
+});
+list.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
+const byStage = {};
+STAGES.forEach(([key]) => {
+byStage[key] = official[key].map(name => {
+const voters = [...guests.values()].filter(g => g.picks[key].has(name)).map(g => g.name)
+.sort((a, b) => a.localeCompare(b, "fr"));
+return {name, region:regionOf(name), voters, points:voters.length * POINTS[key], each:POINTS[key]};
+}).sort((a, b) => a.region.localeCompare(b.region, "fr"));
+});
+byStage.pronostic = winner ? [(() => {
+const voters = [...guests.values()].filter(g => g.pred === winner).map(g => g.name)
+.sort((a, b) => a.localeCompare(b, "fr"));
+return {name:winner, region:regionOf(winner), voters, points:voters.length * POINTS.pronostic, each:POINTS.pronostic};
+})()] : [];
+const votesBy = {top12:{}, top5:{}, finale:{}}, voterCount = {top12:0, top5:0, finale:0};
+guests.forEach(g => ["top12","top5","finale"].forEach(k => {
+if(g.picks[k].size){ voterCount[k]++; g.picks[k].forEach(n => { votesBy[k][n] = (votesBy[k][n] || 0) + 1; }); }
+}));
+const predCounts = {};
+guests.forEach(g => { if(g.pred) predCounts[g.pred] = (predCounts[g.pred] || 0) + 1; });
+return {guests:list, byStage, closed, winner, votesBy, voterCount, predCounts};
 }
-
 /* ---------- Classement général ---------- */
-
 async function renderLeaderboard(silent){
-  const container = $("leaderboard");
-  if(!silent) container.innerHTML = '<p class="muted">Chargement du classement...</p>';
-
-  let sc;
-  try{ sc = await computeScoring(); }
-  catch(e){
-    console.error(e);
-    if(!silent) container.innerHTML = '<p class="muted">Impossible de charger le classement.</p>';
-    return;
-  }
-
-  if(!sc.guests.length){
-    container.dataset.last = "";
-    container.innerHTML = '<p class="muted">Le classement apparaîtra lorsque les invités auront voté ou participé au quiz.</p>';
-    return;
-  }
-
-  const html = '<h3>Classement général (quiz compris)</h3>' + gaugesHtml(sc.guests)
-    + '<h3 style="margin-top:18px">Bons résultats (sans le quiz)</h3>' + gaugesHtml(sc.guests, true);
-  if(silent && container.dataset.last === html) return;
-  container.innerHTML = html; container.dataset.last = html;
-  growGauges(container);
+const container = $("leaderboard");
+if(!silent) container.innerHTML = '<p class="muted">Chargement du classement...</p>';
+let sc;
+try{ sc = await computeScoring(); }
+catch(e){
+console.error(e);
+if(!silent) container.innerHTML = '<p class="muted">Impossible de charger le classement.</p>';
+return;
 }
-
+if(!sc.guests.length){
+container.dataset.last = "";
+container.innerHTML = '<p class="muted">Le classement apparaîtra lorsque les invités auront voté ou participé au quiz.</p>';
+return;
+}
+const html = '<h3>Classement général (quiz compris)</h3>' + gaugesHtml(sc.guests)
++ '<h3 style="margin-top:18px">Bons résultats (sans le quiz)</h3>' + gaugesHtml(sc.guests, true);
+if(silent && container.dataset.last === html) return;
+container.innerHTML = html; container.dataset.last = html;
+growGauges(container);
+}
 /* ---------- Grand écran ---------- */
 function officialTablesHtml(sc){
-  let html = "";
-  const blocks = [...STAGES, ["pronostic","Pronostic de la gagnante","10 points en plus pour un bon pronostic"]];
-  blocks.forEach(([key, label, rule]) => {
-    const rows = sc.byStage[key];
-    if(!rows.length) return;
-    const colVoters = key === "pronostic" ? "Invités ayant correctement pronostiqué" : "Invités ayant correctement voté";
-    html += `<h3>♛ ${esc(label)} <span class="muted" style="font-size:14px">· ${esc(rule)}</span></h3>
-      <div class="tbl-wrap"><table class="tbl screen-tbl">
-      <thead><tr><th>Région</th><th>Candidate</th><th>${colVoters}</th><th class="num">Points attribués</th></tr></thead><tbody>` +
-      rows.map(r => `<tr>
-        <td>${esc(r.region)}</td>
-        <td><b>${esc(r.name)}</b></td>
-        <td><b>${r.voters.length}</b>${r.voters.length ? `<div class="names">${esc(r.voters.join(", "))}</div>` : ""}</td>
-        <td class="num"><b>${pts(r.points)}</b><div class="names">${r.voters.length} × ${pts(r.each)}</div></td>
-      </tr>`).join("") + `</tbody></table></div>`;
-  });
-  return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
+let html = "";
+const blocks = [...STAGES, ["pronostic","Pronostic de la gagnante",POINTS.pronostic + " points en plus pour un bon pronostic"]];
+blocks.forEach(([key, label, rule]) => {
+const rows = sc.byStage[key];
+if(!rows.length) return;
+const colVoters = key === "pronostic" ? "Invités ayant correctement pronostiqué" : "Invités ayant correctement voté";
+html += `<h3>♛ ${esc(label)} <span class="muted" style="font-size:14px">· ${esc(rule)}</span></h3>
+<div class="tbl-wrap"><table class="tbl screen-tbl">
+<thead><tr><th>Région</th><th>Candidate</th><th>${colVoters}</th><th class="num">Points attribués</th></tr></thead><tbody>` +
+rows.map(r => `<tr>
+<td>${esc(r.region)}</td>
+<td><b>${esc(r.name)}</b></td>
+<td><b>${r.voters.length}</b>${r.voters.length ? `<div class="names">${esc(r.voters.join(", "))}</div>` : ""}</td>
+<td class="num"><b>${pts(r.points)}</b><div class="names">${r.voters.length} × ${pts(r.each)}</div></td>
+</tr>`).join("") + `</tbody></table></div>`;
+});
+return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
 }
-
 function gaugesHtml(guests, noQuiz){
-  if(noQuiz) guests = guests.map(g => ({...g, quiz:0, total:g.total - g.quiz}))
-    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
-  const scale = Math.max(10, guests[0].total);
-  const seg = (cls, v) => v > 0 ? `<span class="g-seg ${cls}" data-w="${(v / scale * 100).toFixed(2)}%"></span>` : "";
-  let rank = 0, prev = null;
-  const medals = ["🥇","🥈","🥉"];
-  const rows = guests.map((g, i) => {
-    if(g.total !== prev){ rank = i + 1; prev = g.total; }
-    const badge = g.total > 0 && rank <= 3 ? medals[rank - 1] : rank;
-    return `<div class="g-row">
-      <div class="g-rank">${badge}</div>
-      <div class="g-main">
-        <div class="g-name">${esc(g.name)}</div>
-        <div class="g-bar">${seg("s12", g.p12)}${seg("s5", g.p5)}${seg("sF", g.pF)}${seg("sP", g.pP)}${seg("sQ", g.quiz)}</div>
-      </div>
-      <div class="g-total">${fmt(g.total)}</div>
-    </div>`;
-  }).join("");
-  return `<div class="gauges">${rows}</div>
-    `;
+if(noQuiz) guests = guests.map(g => ({...g, quiz:0, total:g.total - g.quiz}))
+.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
+const scale = Math.max(10, guests[0].total);
+const seg = (cls, v) => v > 0 ? `<span class="g-seg ${cls}" data-w="${(v / scale * 100).toFixed(2)}%"></span>` : "";
+let rank = 0, prev = null;
+const medals = ["🥇","🥈","🥉"];
+const rows = guests.map((g, i) => {
+if(g.total !== prev){ rank = i + 1; prev = g.total; }
+const badge = g.total > 0 && rank <= 3 ? medals[rank - 1] : rank;
+return `<div class="g-row">
+<div class="g-rank">${badge}</div>
+<div class="g-main">
+<div class="g-name">${esc(g.name)}</div>
+<div class="g-bar">${seg("s12", g.p12)}${seg("s5", g.p5)}${seg("sF", g.pF)}${seg("sP", g.pP)}${seg("sQ", g.quiz)}</div>
+</div>
+<div class="g-total">${fmt(g.total)}</div>
+</div>`;
+}).join("");
+return `<div class="gauges">${rows}</div>
+`;
 }
-
 function growGauges(box){
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    box.querySelectorAll(".g-seg").forEach(e => { e.style.width = e.dataset.w; });
-  }));
+requestAnimationFrame(() => requestAnimationFrame(() => {
+box.querySelectorAll(".g-seg").forEach(e => { e.style.width = e.dataset.w; });
+}));
 }
-
-
 function wallHtml(sc){
-  const q12 = sc.byStage.top12.map(r => r.name), q5 = sc.byStage.top5.map(r => r.name), w = sc.winner;
-  const active = q12.length > 0;
-  const chips = candidates.map(c => {
-    const n = c[1];
-    const cls = !active ? "" : (w && n === w) ? "win" : q5.includes(n) ? "q5" : q12.includes(n) ? "q12" : "out";
-    const photo = (cls && cls !== "out")
-      ? `<img class="chip-photo" src="${esc(c[2])}" alt="${esc(n)}" loading="lazy" onerror="this.style.display='none'">`
-      : "";
-    return `<div class="chip ${cls}${photo ? " has-photo" : ""}">${photo}<div><small>${esc(c[0])}</small><b>${esc(n)}</b></div></div>`;
-  }).join("");
-  return `<div class="wall">${chips}</div>
-    <p class="muted" style="margin-top:10px">${active ? "Qualifiée Top 12 · <span style='color:#f2dda0'>Qualifiée Top 5</span> · ♛ Gagnante" : "Les 31 candidates : les qualifiées s'illumineront au fil de la soirée."}</p>`;
+const q12 = sc.byStage.top12.map(r => r.name), q5 = sc.byStage.top5.map(r => r.name), w = sc.winner;
+const active = q12.length > 0;
+const chips = candidates.map(c => {
+const n = c[1];
+const cls = !active ? "" : (w && n === w) ? "win" : q5.includes(n) ? "q5" : q12.includes(n) ? "q12" : "out";
+const photo = (cls && cls !== "out")
+? `<img class="chip-photo" src="${esc(c[2])}" alt="${esc(n)}" loading="lazy" onerror="this.style.display='none'">`
+: "";
+return `<div class="chip ${cls}${photo ? " has-photo" : ""}">${photo}<div><small>${esc(c[0])}</small><b>${esc(n)}</b></div></div>`;
+}).join("");
+return `<div class="wall">${chips}</div>
+<p class="muted" style="margin-top:10px">${active ? "Qualifiée Top 12 · <span style='color:#f2dda0'>Qualifiée Top 5</span> · ♛ Gagnante" : "Les 31 candidates : les qualifiées s'illumineront au fil de la soirée."}</p>`;
 }
-
-
-
 let confettiFor = null;
 function launchConfetti(){
-  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cv = document.createElement("canvas");
-  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998";
-  cv.width = innerWidth; cv.height = innerHeight;
-  document.body.appendChild(cv);
-  const ctx = cv.getContext("2d");
-  const cols = ["#f2dda0","#d8b45e","#b78a35","#fff3c4","#ffffff"];
-  const ps = Array.from({length:180}, () => ({
-    x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * 0.6,
-    w:6 + Math.random() * 7, h:10 + Math.random() * 10,
-    vy:2 + Math.random() * 4, vx:-1.5 + Math.random() * 3,
-    r:Math.random() * 6.28, vr:-0.2 + Math.random() * 0.4,
-    c:cols[Math.floor(Math.random() * cols.length)]
-  }));
-  const t0 = performance.now();
-  (function frame(t){
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ps.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
-    });
-    if(t - t0 < 7000) requestAnimationFrame(frame); else cv.remove();
-  })(t0);
+if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const cv = document.createElement("canvas");
+cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998";
+cv.width = innerWidth; cv.height = innerHeight;
+document.body.appendChild(cv);
+const ctx = cv.getContext("2d");
+const cols = ["#f2dda0","#d8b45e","#b78a35","#fff3c4","#ffffff"];
+const ps = Array.from({length:180}, () => ({
+x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * 0.6,
+w:6 + Math.random() * 7, h:10 + Math.random() * 10,
+vy:2 + Math.random() * 4, vx:-1.5 + Math.random() * 3,
+r:Math.random() * 6.28, vr:-0.2 + Math.random() * 0.4,
+c:cols[Math.floor(Math.random() * cols.length)]
+}));
+const t0 = performance.now();
+(function frame(t){
+ctx.clearRect(0, 0, cv.width, cv.height);
+ps.forEach(p => {
+p.x += p.vx; p.y += p.vy; p.r += p.vr;
+ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+});
+if(t - t0 < 7000) requestAnimationFrame(frame); else cv.remove();
+})(t0);
 }
-
 function winnerBannerHtml(name, sc){
-  const info = candidates.find(c => c[1] === name);
-  const guessers = (sc.byStage.pronostic[0] && sc.byStage.pronostic[0].voters) || [];
-  return `<div class="winner">
-    <div class="winner-crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div>
-    <p class="winner-kicker">MISS FRANCE 2027</p>
-    ${info ? `<img class="winner-photo" src="${esc(info[2])}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
-    <h2 class="winner-name">${esc(name)}</h2>
-    <p class="winner-region">${esc(info ? info[0] : "")}</p>
-    <p class="winner-pred">${guessers.length
-      ? "🔮 " + guessers.length + " invité" + (guessers.length > 1 ? "s" : "") + " avaient pronostiqué la gagnante : " + esc(guessers.join(", ")) + " (+10 pts chacun) !"
-      : "🔮 Personne n'avait pronostiqué la gagnante !"}</p>
-    <p class="muted">Les votes sont clos · Félicitations à la gagnante !</p>
-  </div>`;
+const info = candidates.find(c => c[1] === name);
+const guessers = (sc.byStage.pronostic[0] && sc.byStage.pronostic[0].voters) || [];
+return `<div class="winner">
+<div class="winner-crown"><img class="logo-mf" src="https://miss-france.fr/assets/figma/493-1920-imgLogoMissfrance.svg" alt="Miss France" onerror="this.replaceWith(document.createTextNode('♛'))"></div>
+<p class="winner-kicker">MISS FRANCE 2027</p>
+${info ? `<img class="winner-photo" src="${esc(info[2])}" alt="${esc(name)}" onerror="this.style.display='none'">` : ""}
+<h2 class="winner-name">${esc(name)}</h2>
+<p class="winner-region">${esc(info ? info[0] : "")}</p>
+<p class="winner-pred">${guessers.length
+? "🔮 " + guessers.length + " invité" + (guessers.length > 1 ? "s" : "") + " avaient pronostiqué la gagnante : " + esc(guessers.join(", ")) + " (+" + POINTS.pronostic + " pts chacun) !"
+: "🔮 Personne n'avait pronostiqué la gagnante !"}</p>
+<p class="muted">Les votes sont clos · Félicitations à la gagnante !</p>
+</div>`;
 }
-
 async function renderOfficialScreen(){
-  const box = $("officialResultsDisplay");
-  try{
-    const sc = await computeScoring();
-    $("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner, sc) : "";
-    if(sc.closed && sc.winner && confettiFor !== sc.winner && !$("ecran").classList.contains("hidden") && !document.body.classList.contains("tv-mode")){
-      confettiFor = sc.winner;
-      launchConfetti();
-    }
-    $("screenWall").innerHTML = wallHtml(sc);
-    const rankHtml = sc.guests.length
-      ? gaugesHtml(sc.guests)
-      : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé.</p>';
-    const rk = $("screenRanking");
-    if(rk.dataset.last !== rankHtml){      // on ne redessine que si les scores ont changé
-      rk.innerHTML = rankHtml;
-      rk.dataset.last = rankHtml;
-      growGauges(rk);
-    }
-    box.innerHTML = officialTablesHtml(sc);
-  }catch(e){
-    console.error(e);
-    box.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
-  }
+const box = $("officialResultsDisplay");
+try{
+const sc = await computeScoring();
+$("winnerBanner").innerHTML = (sc.closed && sc.winner) ? winnerBannerHtml(sc.winner, sc) : "";
+if(sc.closed && sc.winner && confettiFor !== sc.winner && !$("ecran").classList.contains("hidden") && !document.body.classList.contains("tv-mode")){
+confettiFor = sc.winner;
+launchConfetti();
 }
-
+$("screenWall").innerHTML = wallHtml(sc);
+const rankHtml = sc.guests.length
+? gaugesHtml(sc.guests)
+: '<p class="muted">Le classement apparaîtra lorsque les invités auront participé.</p>';
+const rk = $("screenRanking");
+if(rk.dataset.last !== rankHtml){      // on ne redessine que si les scores ont changé
+rk.innerHTML = rankHtml;
+rk.dataset.last = rankHtml;
+growGauges(rk);
+}
+box.innerHTML = officialTablesHtml(sc);
+}catch(e){
+console.error(e);
+box.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
+}
+}
 function stageKeyOf(label){return label==="Top 12"?"top12":label==="Top 5"?"top5":"finale"}
-
 async function renderScreen(){
-  $("screenTitle").textContent = "MISS FRANCE 2027";
-  $("screenSub").textContent = db.announcement;
-  await renderOfficialScreen();
+$("screenTitle").textContent = "MISS FRANCE 2027";
+$("screenSub").textContent = db.announcement;
+await renderOfficialScreen();
 }
-
 /* ---------- Espace organisateur ---------- */
-// L'onglet Organisateur reste caché pour les invités : il apparaît seulement
-// avec l'adresse secrète « …/#organisateur » ou si l'administrateur est déjà connecté.
 async function syncAdminTab(){
-  let visible = location.hash.toLowerCase() === "#organisateur";
-  if(!visible){
-    try{
-      const { data } = await window.missSupabase.auth.getSession();
-      visible = !!(data && data.session);
-    }catch(e){}
-  }
-  $("adminTab").classList.toggle("hidden", !visible);
+let visible = location.hash.toLowerCase() === "#organisateur";
+if(!visible){
+try{
+const { data } = await window.missSupabase.auth.getSession();
+visible = !!(data && data.session);
+}catch(e){}
+}
+$("adminTab").classList.toggle("hidden", !visible);
 }
 window.addEventListener("hashchange", syncAdminTab);
-
 async function refreshAdminState(){
-  const { data } = await window.missSupabase.auth.getSession();
-  const session = data && data.session;
-  $("adminLoginBox").classList.toggle("hidden", !!session);
-  $("adminControls").classList.toggle("hidden", !session);
-  if(session){
-    $("adminWho").textContent = "Connecté : " + (session.user.email || "administrateur");
-    renderAdmin();
-    fillOfficialCandidates();
-    updateVotesStateLabel();
-    updateQuizStateLabel();
-    updatePronosticsStateLabel();
-  }
-  return !!session;
+const { data } = await window.missSupabase.auth.getSession();
+const session = data && data.session;
+$("adminLoginBox").classList.toggle("hidden", !!session);
+$("adminControls").classList.toggle("hidden", !session);
+if(session){
+$("adminWho").textContent = "Connecté : " + (session.user.email || "administrateur");
+renderAdmin();
+fillOfficialCandidates();
+updateVotesStateLabel();
+updateQuizStateLabel();
+updatePronosticsStateLabel();
+fillTop3();
 }
-
+return !!session;
+}
 async function adminLogin(){
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
-
-  if(!email || !password){
-    toast("Saisissez l'e-mail et le mot de passe administrateur.");
-    return;
-  }
-
-  const { error } = await window.missSupabase.auth.signInWithPassword({ email, password });
-
-  if(error){
-    toast("Connexion refusée : " + error.message);
-    return;
-  }
-
-  $("adminPassword").value = "";
-  toast("Connexion administrateur réussie !");
-  refreshAdminState();
-  syncAdminTab();
+const email = $("adminEmail").value.trim();
+const password = $("adminPassword").value;
+if(!email || !password){
+toast("Saisissez l'e-mail et le mot de passe administrateur.");
+return;
 }
-
+const { error } = await window.missSupabase.auth.signInWithPassword({ email, password });
+if(error){
+toast("Connexion refusée : " + error.message);
+return;
+}
+$("adminPassword").value = "";
+toast("Connexion administrateur réussie !");
+refreshAdminState();
+syncAdminTab();
+}
 async function adminLogout(){
-  await window.missSupabase.auth.signOut();
-  $("officialCandidatesList").innerHTML = "";
-  if(location.hash) history.replaceState(null, "", location.pathname + location.search);
-  await syncAdminTab();
-  show("accueil");
-  toast("Déconnecté.");
+await window.missSupabase.auth.signOut();
+$("officialCandidatesList").innerHTML = "";
+if(location.hash) history.replaceState(null, "", location.pathname + location.search);
+await syncAdminTab();
+show("accueil");
+toast("Déconnecté.");
 }
-
 function updateAnnouncement(){
-  db.announcement = $("announcement").value || db.announcement;
-  db.active = $("adminStage").value;
-  persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.");
+db.announcement = $("announcement").value || db.announcement;
+db.active = $("adminStage").value;
+persist();renderScreen();renderAdmin();toast("Écran mis à jour sur cet appareil.");
 }
-
 async function loadOfficial(){
-  const { data, error } = await window.missSupabase.from("contest_results").select("stage,candidate_name");
-  if(error) throw error;
-  const r = {top12:[], top5:[], finale:[]};
-  data.forEach(x => { if(r[x.stage]) r[x.stage].push(x.candidate_name); });
-  return r;
+const { data, error } = await window.missSupabase.from("contest_results").select("stage,candidate_name");
+if(error) throw error;
+const r = {top12:[], top5:[], finale:[]};
+data.forEach(x => { if(r[x.stage]) r[x.stage].push(x.candidate_name); });
+return r;
 }
-
 function updateOfficialCounter(){
-  const stage = $("officialStage").value;
-  const n = document.querySelectorAll(".officialCandidateCheckbox:checked").length;
-  $("officialCounter").textContent = n + " / " + OFFICIAL_MAX[stage] + " sélectionnée(s)";
+const stage = $("officialStage").value;
+const n = document.querySelectorAll(".officialCandidateCheckbox:checked").length;
+$("officialCounter").textContent = n + " / " + OFFICIAL_MAX[stage] + " sélectionnée(s)";
 }
-
 async function fillOfficialCandidates(){
-  const container = $("officialCandidatesList");
-  const stage = $("officialStage").value;
-  const max = OFFICIAL_MAX[stage];
-
-  let off;
-  try{ off = await loadOfficial(); }
-  catch(e){
-    console.error(e);
-    container.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
-    return;
-  }
-
-  // Le Top 5 se choisit parmi le Top 12 publié, la gagnante parmi le Top 5 publié.
-  const parent = stage === "top5" ? "top12" : stage === "finale" ? "top5" : null;
-  let list = candidates.map(c => ({region:c[0], name:c[1]}));
-  let hint = stage === "top12" ? "Cochez exactement 12 candidates qualifiées au Top 12."
-           : stage === "top5" ? "Cochez exactement 5 candidates qualifiées au Top 5."
-           : "Sélectionnez la gagnante finale.";
-  if(parent && off[parent].length){
-    list = list.filter(c => off[parent].includes(c.name));
-    hint += " La liste est limitée aux candidates publiées à l'étape précédente.";
-  }
-  $("officialHint").textContent = hint;
-
-  container.innerHTML = "";
-  list.forEach(c => {
-    const label = document.createElement("label");
-    label.className = "opt";
-
-    const input = document.createElement("input");
-    input.type = max === 1 ? "radio" : "checkbox";
-    input.name = "officialPick";
-    input.value = c.name;
-    input.className = "officialCandidateCheckbox";
-    input.checked = off[stage].includes(c.name);
-
-    label.appendChild(input);
-    label.appendChild(document.createTextNode(c.region + " — " + c.name));
-    container.appendChild(label);
-  });
-  updateOfficialCounter();
+const container = $("officialCandidatesList");
+const stage = $("officialStage").value;
+const max = OFFICIAL_MAX[stage];
+let off;
+try{ off = await loadOfficial(); }
+catch(e){
+console.error(e);
+container.innerHTML = '<p class="muted">Impossible de charger les résultats officiels.</p>';
+return;
 }
-
-$("officialCandidatesList").addEventListener("change", e => {
-  const max = OFFICIAL_MAX[$("officialStage").value];
-  if(e.target.checked && document.querySelectorAll(".officialCandidateCheckbox:checked").length > max){
-    e.target.checked = false;
-    toast("Maximum " + max + " candidates pour cette étape.");
-  }
-  updateOfficialCounter();
+const parent = stage === "top5" ? "top12" : stage === "finale" ? "top5" : null;
+let list = candidates.map(c => ({region:c[0], name:c[1]}));
+let hint = stage === "top12" ? "Cochez exactement 12 candidates qualifiées au Top 12."
+: stage === "top5" ? "Cochez exactement 5 candidates qualifiées au Top 5."
+: "Sélectionnez la gagnante finale.";
+if(parent && off[parent].length){
+list = list.filter(c => off[parent].includes(c.name));
+hint += " La liste est limitée aux candidates publiées à l'étape précédente.";
+}
+$("officialHint").textContent = hint;
+container.innerHTML = "";
+list.forEach(c => {
+const label = document.createElement("label");
+label.className = "opt";
+const input = document.createElement("input");
+input.type = max === 1 ? "radio" : "checkbox";
+input.name = "officialPick";
+input.value = c.name;
+input.className = "officialCandidateCheckbox";
+input.checked = off[stage].includes(c.name);
+label.appendChild(input);
+label.appendChild(document.createTextNode(c.region + " — " + c.name));
+container.appendChild(label);
 });
-
-
+updateOfficialCounter();
+}
+$("officialCandidatesList").addEventListener("change", e => {
+const max = OFFICIAL_MAX[$("officialStage").value];
+if(e.target.checked && document.querySelectorAll(".officialCandidateCheckbox:checked").length > max){
+e.target.checked = false;
+toast("Maximum " + max + " candidates pour cette étape.");
+}
+updateOfficialCounter();
+});
 function recognizeList(){
-  const norm = t => " " + String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
-  const text = norm($("pasteList").value);
-  const boxes = [...document.querySelectorAll(".officialCandidateCheckbox")];
-  const max = OFFICIAL_MAX[$("officialStage").value];
-  const found = [];
-  boxes.forEach(b => {
-    const c = candidates.find(x => x[1] === b.value);
-    const keys = [c[1], ...c[0].split("/")].map(norm);
-    if(keys.some(k => text.includes(k))) found.push(b);
-  });
-  boxes.forEach(b => { b.checked = false; });
-  found.slice(0, max).forEach(b => { b.checked = true; });
-  updateOfficialCounter();
-  $("pasteMsg").textContent = found.length + " reconnue(s) : " + found.map(b => regionOf(b.value)).join(", ")
-    + (found.length > max ? " — trop nombreuses, seules les " + max + " premières sont cochées, corrigez à la main." : found.length < max ? " — il en manque " + (max - found.length) + ", complétez à la main." : " — vérifiez puis publiez.");
+const norm = t => " " + String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const text = norm($("pasteList").value);
+const boxes = [...document.querySelectorAll(".officialCandidateCheckbox")];
+const max = OFFICIAL_MAX[$("officialStage").value];
+const found = [];
+boxes.forEach(b => {
+const c = candidates.find(x => x[1] === b.value);
+const keys = [c[1], ...c[0].split("/")].map(norm);
+if(keys.some(k => text.includes(k))) found.push(b);
+});
+boxes.forEach(b => { b.checked = false; });
+found.slice(0, max).forEach(b => { b.checked = true; });
+updateOfficialCounter();
+$("pasteMsg").textContent = found.length + " reconnue(s) : " + found.map(b => regionOf(b.value)).join(", ")
++ (found.length > max ? " — trop nombreuses, seules les " + max + " premières sont cochées, corrigez à la main." : found.length < max ? " — il en manque " + (max - found.length) + ", complétez à la main." : " — vérifiez puis publiez.");
 }
-
 async function publishOfficialResult(){
-  const stage = $("officialStage").value;
-  const max = OFFICIAL_MAX[stage];
-  const message = $("officialResultMessage");
-
-  if(!(await refreshAdminState())){
-    message.textContent = "Connexion administrateur requise.";
-    return;
-  }
-
-  const selected = [...document.querySelectorAll(".officialCandidateCheckbox:checked")].map(c => c.value);
-
-  if(selected.length !== max){
-    message.textContent = "Sélectionnez exactement " + max + " candidate(s) (" + selected.length + " sélectionnée(s)).";
-    return;
-  }
-
-  message.textContent = "Publication en cours...";
-
-  // On remplace les résultats de l'étape pour éviter les doublons en cas de correction.
-  const { error: delError } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
-  if(delError){
-    console.error(delError);
-    message.textContent = "Erreur lors de la publication : " + delError.message;
-    return;
-  }
-
-  const { error } = await window.missSupabase
-    .from("contest_results")
-    .insert(selected.map(name => ({candidate_name:name, stage})));
-
-  if(error){
-    console.error(error);
-    message.textContent = "Erreur lors de la publication : " + error.message;
-    return;
-  }
-
-  message.textContent = selected.length + " candidate(s) publiée(s) avec succès !";
-  fillOfficialCandidates();
+const stage = $("officialStage").value;
+const max = OFFICIAL_MAX[stage];
+const message = $("officialResultMessage");
+if(!(await refreshAdminState())){
+message.textContent = "Connexion administrateur requise.";
+return;
 }
-
+const selected = [...document.querySelectorAll(".officialCandidateCheckbox:checked")].map(c => c.value);
+if(selected.length !== max){
+message.textContent = "Sélectionnez exactement " + max + " candidate(s) (" + selected.length + " sélectionnée(s)).";
+return;
+}
+message.textContent = "Publication en cours...";
+const { error: delError } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
+if(delError){
+console.error(delError);
+message.textContent = "Erreur lors de la publication : " + delError.message;
+return;
+}
+const { error } = await window.missSupabase
+.from("contest_results")
+.insert(selected.map(name => ({candidate_name:name, stage})));
+if(error){
+console.error(error);
+message.textContent = "Erreur lors de la publication : " + error.message;
+return;
+}
+message.textContent = selected.length + " candidate(s) publiée(s) avec succès !";
+fillOfficialCandidates();
+}
 async function clearOfficialStage(){
-  const stage = $("officialStage").value;
-  const message = $("officialResultMessage");
-  if(!(await refreshAdminState())){ message.textContent = "Connexion administrateur requise."; return; }
-  if(!confirm("Retirer les résultats officiels de cette étape ?")) return;
-
-  const { error } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
-  if(error){ console.error(error); message.textContent = "Erreur : " + error.message; return; }
-  message.textContent = "Résultats de l'étape retirés.";
-  fillOfficialCandidates();
+const stage = $("officialStage").value;
+const message = $("officialResultMessage");
+if(!(await refreshAdminState())){ message.textContent = "Connexion administrateur requise."; return; }
+if(!confirm("Retirer les résultats officiels de cette étape ?")) return;
+const { error } = await window.missSupabase.from("contest_results").delete().eq("stage", stage);
+if(error){ console.error(error); message.textContent = "Erreur : " + error.message; return; }
+message.textContent = "Résultats de l'étape retirés.";
+fillOfficialCandidates();
 }
-
 async function updateVotesStateLabel(){
-  const closed = await getVotesClosed();
-  $("votesStateLabel").textContent = closed ? "Votes clos" : "Votes ouverts";
+const closed = await getVotesClosed();
+$("votesStateLabel").textContent = closed ? "Votes clos" : "Votes ouverts";
 }
-
 async function setVotesClosed(closed){
-  const { error } = await window.missSupabase
-    .from("event_state")
-    .upsert({ key: "votes_closed", value: closed ? "true" : "false" }, { onConflict: "key" });
-  return error;
+const { error } = await window.missSupabase
+.from("event_state")
+.upsert({ key: "votes_closed", value: closed ? "true" : "false" }, { onConflict: "key" });
+return error;
 }
-
 async function endVotes(){
-  const msg = $("votesStateMessage");
-  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-
-  let off;
-  try{ off = await loadOfficial(); }
-  catch(e){ msg.textContent = "Impossible de charger les résultats officiels."; return; }
-
-  if(off.finale.length !== 1){
-    msg.textContent = "Publiez d'abord la gagnante finale (étape « Gagnante finale »).";
-    return;
-  }
-
-  if(!confirm("Lancer la fin des votes ? Les invités ne pourront plus voter et la gagnante sera affichée en grand sur le Grand écran.")) return;
-
-  const error = await setVotesClosed(true);
-  if(error){
-    console.error(error);
-    msg.textContent = "Erreur : " + error.message + " (la table event_state existe-t-elle ? voir le script SQL)";
-    return;
-  }
-  msg.textContent = "Votes clos. La gagnante est affichée sur le Grand écran.";
-  updateVotesStateLabel();
-  renderScreen();
+const msg = $("votesStateMessage");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+let off;
+try{ off = await loadOfficial(); }
+catch(e){ msg.textContent = "Impossible de charger les résultats officiels."; return; }
+if(off.finale.length !== 1){
+msg.textContent = "Publiez d'abord la gagnante finale (étape « Gagnante finale »).";
+return;
 }
-
+if(!confirm("Lancer la fin des votes ? Les invités ne pourront plus voter et la gagnante sera affichée en grand sur le Grand écran.")) return;
+const error = await setVotesClosed(true);
+if(error){
+console.error(error);
+msg.textContent = "Erreur : " + error.message + " (la table event_state existe-t-elle ? voir le script SQL)";
+return;
+}
+msg.textContent = "Votes clos. La gagnante est affichée sur le Grand écran.";
+updateVotesStateLabel();
+renderScreen();
+}
 async function reopenVotes(){
-  const msg = $("votesStateMessage");
-  if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
-  if(!confirm("Rouvrir les votes ? La gagnante ne sera plus affichée.")) return;
-  const error = await setVotesClosed(false);
-  if(error){ console.error(error); msg.textContent = "Erreur : " + error.message; return; }
-  msg.textContent = "Votes rouverts.";
-  updateVotesStateLabel();
-  renderScreen();
+const msg = $("votesStateMessage");
+if(!(await refreshAdminState())){ msg.textContent = "Connexion administrateur requise."; return; }
+if(!confirm("Rouvrir les votes ? La gagnante ne sera plus affichée.")) return;
+const error = await setVotesClosed(false);
+if(error){ console.error(error); msg.textContent = "Erreur : " + error.message; return; }
+msg.textContent = "Votes rouverts.";
+updateVotesStateLabel();
+renderScreen();
 }
-
-
 async function renderVoters(){
-  const box = $("adminVoters");
-  if(!box.innerHTML) box.innerHTML = '<p class="muted">Chargement...</p>';
-  try{
-    const votes = await fetchAll("votes", "guest_id,guest_name,stage,candidate_name");
-    let vals = [];
-    try{ vals = await fetchAll("vote_validations", "guest_id,stage"); }catch(e){}
-    const G = new Map();
-    votes.forEach(v => {
-      if(!G.has(v.guest_id)) G.set(v.guest_id, {name:v.guest_name || "Invité", top12:[], top5:[], finale:[]});
-      const g = G.get(v.guest_id); if(v.guest_name) g.name = v.guest_name;
-      if(g[v.stage]) g[v.stage].push(v.candidate_name);
-    });
-    const ok = new Set(vals.map(x => x.guest_id + "|" + x.stage));
-    const list = [...G.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"));
-    if(!list.length){ box.innerHTML = '<p class="muted">Aucun votant pour le moment.</p>'; return; }
-    const cell = (id, g, k, max) => g[k].length
-      ? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].map(regionOf).join(", "))}</div>` : "—";
-    const tot = k => list.filter(([, g]) => g[k].length).length;
-    box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th></tr></thead><tbody>` +
-      list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td></tr>`).join("") +
-      '</tbody></table></div><p class="muted">✓ = votes validés · le nombre entre parenthèses = votants de la manche.</p>';
-  }catch(e){ console.error(e); box.innerHTML = '<p class="muted">Impossible de charger les votants.</p>'; }
+const box = $("adminVoters");
+if(!box.innerHTML) box.innerHTML = '<p class="muted">Chargement...</p>';
+try{
+const votes = await fetchAll("votes", "guest_id,guest_name,stage,candidate_name");
+let vals = [];
+try{ vals = await fetchAll("vote_validations", "guest_id,stage"); }catch(e){}
+const G = new Map();
+votes.forEach(v => {
+if(!G.has(v.guest_id)) G.set(v.guest_id, {name:v.guest_name || "Invité", top12:[], top5:[], finale:[]});
+const g = G.get(v.guest_id); if(v.guest_name) g.name = v.guest_name;
+if(g[v.stage]) g[v.stage].push(v.candidate_name);
+});
+const ok = new Set(vals.map(x => x.guest_id + "|" + x.stage));
+const list = [...G.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"));
+if(!list.length){ box.innerHTML = '<p class="muted">Aucun votant pour le moment.</p>'; return; }
+const cell = (id, g, k, max) => g[k].length
+? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].map(regionOf).join(", "))}</div>` : "—";
+const tot = k => list.filter(([, g]) => g[k].length).length;
+box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th></tr></thead><tbody>` +
+list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td></tr>`).join("") +
+'</tbody></table></div><p class="muted">✓ = votes validés · le nombre entre parenthèses = votants de la manche.</p>';
+}catch(e){ console.error(e); box.innerHTML = '<p class="muted">Impossible de charger les votants.</p>'; }
 }
-
 async function renderAdmin(){
-  renderVoters();
-  const container = $("adminResults");
-  const stage = stageKeyOf($("adminStage").value);
-
-  if(!container.innerHTML) container.innerHTML = '<p class="muted">Chargement des votes...</p>';
-
-  const { data, error } = await window.missSupabase
-    .from("votes")
-    .select("candidate_name")
-    .eq("stage", stage);
-
-  if(error){
-    container.innerHTML = '<p class="muted">Impossible de charger les votes.</p>';
-    return;
-  }
-
-  const counts = {};
-  data.forEach(vote => { counts[vote.candidate_name] = (counts[vote.candidate_name] || 0) + 1; });
-  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-
-  container.innerHTML = sorted.length
-    ? sorted.map(([name, count], i) => `<p>${i + 1}. ${esc(regionOf(name))} — <b>${count}</b> vote(s)</p>`).join("")
-    : '<p class="muted">Aucun vote pour cette manche.</p>';
+renderVoters();
+const container = $("adminResults");
+const stage = stageKeyOf($("adminStage").value);
+if(!container.innerHTML) container.innerHTML = '<p class="muted">Chargement des votes...</p>';
+const { data, error } = await window.missSupabase
+.from("votes")
+.select("candidate_name")
+.eq("stage", stage);
+if(error){
+container.innerHTML = '<p class="muted">Impossible de charger les votes.</p>';
+return;
 }
-
+const counts = {};
+data.forEach(vote => { counts[vote.candidate_name] = (counts[vote.candidate_name] || 0) + 1; });
+const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+container.innerHTML = sorted.length
+? sorted.map(([name, count], i) => `<p>${i + 1}. ${esc(regionOf(name))} — <b>${count}</b> vote(s)</p>`).join("")
+: '<p class="muted">Aucun vote pour cette manche.</p>';
+}
 function exportData(){let a=document.createElement("a"),b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download="miss-france-2027-soiree.json";a.click();URL.revokeObjectURL(a.href)}
-
 async function resetData(){
-  if(!(await refreshAdminState())){
-    toast("Connexion administrateur requise.");
-    return;
-  }
-
-  if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores, participations au quiz et résultats officiels ? Les 31 candidates, le mot de passe des invités et la connexion administrateur sont conservés.")){
-    return;
-  }
-
-  const { data, error } = await window.missSupabase.functions.invoke("reset-results");
-
-  if(error){
-    toast("Erreur : " + error.message);
-    return;
-  }
-
-  if(!data || !data.success){
-    toast("La réinitialisation a échoué.");
-    return;
-  }
-
-  db.predictions = {};
-  db.points = {};
-  persist();
-  ["top12","top5","finale"].forEach(k => setDraft(k, []));
-
-  toast("Toute la soirée a été réinitialisée !");
-  location.reload();
+if(!(await refreshAdminState())){
+toast("Connexion administrateur requise.");
+return;
 }
-
+if(!confirm("ATTENTION : effacer tous les votes, pronostics, scores, participations au quiz et résultats officiels ? Les 31 candidates, le mot de passe des invités et la connexion administrateur sont conservés.")){
+return;
+}
+const { data, error } = await window.missSupabase.functions.invoke("reset-results");
+if(error){
+toast("Erreur : " + error.message);
+return;
+}
+if(!data || !data.success){
+toast("La réinitialisation a échoué.");
+return;
+}
+db.predictions = {};
+db.points = {};
+persist();
+["top12","top5","finale"].forEach(k => setDraft(k, []));
+toast("Toute la soirée a été réinitialisée !");
+location.reload();
+}
 /* ---------- Démarrage ---------- */
-// Le menu collant se cale sous l'en-tête, quelle que soit sa hauteur (logo agrandi).
 (function(){
-  const header = document.querySelector("header"), nav = $("nav");
-  const sync = () => {
-    nav.style.top = header.offsetHeight + "px";
-    document.documentElement.style.setProperty("--stickyTop", (header.offsetHeight + nav.offsetHeight) + "px");
-  };
-  if(window.ResizeObserver){ const ro = new ResizeObserver(sync); ro.observe(header); ro.observe(nav); }
-  window.addEventListener("resize", sync);
-  window.addEventListener("load", sync);
-  sync();
+const header = document.querySelector("header"), nav = $("nav");
+const sync = () => {
+nav.style.top = header.offsetHeight + "px";
+document.documentElement.style.setProperty("--stickyTop", (header.offsetHeight + nav.offsetHeight) + "px");
+};
+if(window.ResizeObserver){ const ro = new ResizeObserver(sync); ro.observe(header); ro.observe(nav); }
+window.addEventListener("resize", sync);
+window.addEventListener("load", sync);
+sync();
 })();
-
-
 /* Disque de l'accueil */
 (function(){
-  const items=[["Top 12","🌟","Top 12"],["Top 5","✨","Top 5"],["pronostics","🔮","Pronostic"],["Finale","🏅","Vote final"],["quiz","❓","Quiz"],["classement","🏆","Classement"],["ecran","📺","Grand écran"]];
-  const n=items.length,R=192,r=84,P=(q,a)=>[200+q*Math.sin(a*Math.PI/180),200-q*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
-  let h='<svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Menu de la soirée"><defs>'
-   +[["wg1","#3a1230","#5e2248"],["wg2","#220b1b","#43183a"]].map(g=>`<radialGradient id="${g[0]}" r="60%"><stop offset="30%" stop-color="${g[1]}"/><stop offset="100%" stop-color="${g[2]}"/></radialGradient>`).join("")
-   +'<radialGradient id="wgc" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="55%" stop-color="#e3c06c"/><stop offset="100%" stop-color="#b78a35"/></radialGradient></defs>';
-  const slice=(go,body,cls)=>`<g class="${cls}${go==="quiz"||go==="pronostics"?" w-off":""}" data-go="${go}" tabindex="0" role="button" onclick="goStep('${go}')" onkeydown="if(event.key==='Enter')goStep('${go}')">${body}</g>`;
-  items.forEach(([go,ic,lab],k)=>{
-    const a0=k*360/n+1.6,a1=(k+1)*360/n-1.6,m=(a0+a1)/2,t=P((R+r)/2,m);
-    const [x0,y0]=P(R,a0),[x1,y1]=P(R,a1),[x2,y2]=P(r,a1),[x3,y3]=P(r,a0);
-    h+=slice(go,`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 0 0 ${x3},${y3}Z" fill="url(#wg${k%2+1})"/><text x="${t[0]}" y="${t[1]-6}" class="w-ic">${ic}</text><text x="${t[0]}" y="${+t[1]+17}" class="w-lb">${lab}</text>`,"w-slice");
-  });
-  h+=slice("candidates",'<circle cx="200" cy="200" r="74"/><text x="200" y="198" class="w-cic">👑</text><text x="200" y="228" class="w-clb">Candidates</text>',"w-center")+'</svg>';
-  document.getElementById("wheelBox").innerHTML=h;
+const items=[["Top 12","🌟","Top 12"],["Top 5","✨","Top 5"],["pronostics","🔮","Pronostic"],["Finale","🏅","Vote final"],["quiz","❓","Quiz"],["classement","🏆","Classement"],["ecran","📺","Grand écran"]];
+const n=items.length,R=192,r=84,P=(q,a)=>[200+q*Math.sin(a*Math.PI/180),200-q*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+let h='<svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Menu de la soirée"><defs>'
++[["wg1","#3a1230","#5e2248"],["wg2","#220b1b","#43183a"]].map(g=>`<radialGradient id="${g[0]}" r="60%"><stop offset="30%" stop-color="${g[1]}"/><stop offset="100%" stop-color="${g[2]}"/></radialGradient>`).join("")
++'<radialGradient id="wgc" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="55%" stop-color="#e3c06c"/><stop offset="100%" stop-color="#b78a35"/></radialGradient></defs>';
+const slice=(go,body,cls)=>`<g class="${cls}${go==="quiz"||go==="pronostics"?" w-off":""}" data-go="${go}" tabindex="0" role="button" onclick="goStep('${go}')" onkeydown="if(event.key==='Enter')goStep('${go}')">${body}</g>`;
+items.forEach(([go,ic,lab],k)=>{
+const a0=k*360/n+1.6,a1=(k+1)*360/n-1.6,m=(a0+a1)/2,t=P((R+r)/2,m);
+const [x0,y0]=P(R,a0),[x1,y1]=P(R,a1),[x2,y2]=P(r,a1),[x3,y3]=P(r,a0);
+h+=slice(go,`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 0 0 ${x3},${y3}Z" fill="url(#wg${k%2+1})"/><text x="${t[0]}" y="${t[1]-6}" class="w-ic">${ic}</text><text x="${t[0]}" y="${+t[1]+17}" class="w-lb">${lab}</text>`,"w-slice");
+});
+h+=slice("candidates",'<circle cx="200" cy="200" r="74"/><text x="200" y="198" class="w-cic">👑</text><text x="200" y="228" class="w-clb">Candidates</text>',"w-center")+'</svg>';
+document.getElementById("wheelBox").innerHTML=h;
 })();
 renderCandidates();
 if(db.nick){
-  $("nickname").value = db.nick;
+$("nickname").value = db.nick;
 }
 checkQuizParticipation();
-// Mode TV : l'adresse se terminant par #tv affiche uniquement le Grand écran, sans menu.
 function applyTvMode(){
-  const tv = location.hash.toLowerCase() === "#tv";
-  document.body.classList.toggle("tv-mode", tv);
-  if(tv) show("ecran");
+const tv = location.hash.toLowerCase() === "#tv";
+document.body.classList.toggle("tv-mode", tv);
+if(tv) show("ecran");
 }
 window.addEventListener("hashchange", applyTvMode);
 applyTvMode();
-
 /* Bouton retour sur chaque page */
 document.querySelectorAll(".view").forEach(v=>{
-  if(v.id==="accueil"||v.querySelector(".back-fixed")) return;
-  const panel=v.querySelector(".panel"); if(!panel) return;
-  const b=document.createElement("button");
-  b.className="back-fixed"; b.textContent="← Retour"; b.onclick=()=>show("accueil");
-  panel.insertBefore(b,panel.firstChild);
+if(v.id==="accueil"||v.querySelector(".back-fixed")) return;
+const panel=v.querySelector(".panel"); if(!panel) return;
+const b=document.createElement("button");
+b.className="back-fixed"; b.textContent="← Retour"; b.onclick=()=>show("accueil");
+panel.insertBefore(b,panel.firstChild);
 });
-// En mode TV, la page défile doucement si le classement dépasse l'écran.
 setInterval(() => {
-  if(!document.body.classList.contains("tv-mode")) return;
-  const maxY = document.documentElement.scrollHeight - window.innerHeight;
-  if(maxY <= 10) return;
-  const y = window.scrollY;
-  window.scrollTo({ top: y >= maxY - 5 ? 0 : Math.min(maxY, y + window.innerHeight * 0.7), behavior: "smooth" });
+if(!document.body.classList.contains("tv-mode")) return;
+const maxY = document.documentElement.scrollHeight - window.innerHeight;
+if(maxY <= 10) return;
+const y = window.scrollY;
+window.scrollTo({ top: y >= maxY - 5 ? 0 : Math.min(maxY, y + window.innerHeight * 0.7), behavior: "smooth" });
 }, 6000);
 syncAdminTab();
 syncQuizTab();
 syncPronosticsTab();
 setInterval(() => { syncQuizTab(); syncPronosticsTab(); }, 8000);
 setInterval(checkBroadcast, 5000);
-
 /* Synchronisation en direct : rafraîchissement automatique toutes les 5 secondes */
 setInterval(async () => {
-  if(document.hidden || document.body.classList.contains("locked")) return;
-  const visible = id => !$(id).classList.contains("hidden");
-  try{
-    if(visible("classement")) renderLeaderboard(true);
-    if(visible("admin") && !$("adminControls").classList.contains("hidden"))renderAdmin();
-    if(visible("vote") && !$("voteList").querySelector(".candidate")) renderVote();   // en attente d'une annonce
-  }catch(e){}
+if(document.hidden || document.body.classList.contains("locked")) return;
+const visible = id => !$(id).classList.contains("hidden");
+try{
+if(visible("classement")) renderLeaderboard(true);
+if(visible("admin") && !$("adminControls").classList.contains("hidden"))renderAdmin();
+if(visible("vote") && !$("voteList").querySelector(".candidate")) renderVote();
+if(visible("pronostics") && !$("pronosticBody").classList.contains("hidden") && !$("predictionList").querySelector(".candidate")) renderPrediction();   // en attente d'une annonce
+}catch(e){}
 }, 5000);
-
 setInterval(() => {
-  if(!$("ecran").classList.contains("hidden")){
-    renderScreen();
-  }
+if(!$("ecran").classList.contains("hidden")){
+renderScreen();
+}
 }, 5000);
 </script></body></html>
