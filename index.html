@@ -401,8 +401,14 @@ header .crown::before,header .crown::after{font-size:14px}
 
 h2.sparkle-title{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff6d6!important;-webkit-text-fill-color:#fff6d6!important;filter:none!important;font-weight:800;text-shadow:0 0 6px #000,0 2px 3px #000,0 0 14px #f2c75c;animation:titleGlow 2.4s ease-in-out infinite}
 @keyframes titleGlow{0%,100%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 10px #f2c75c}50%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 22px #ffe08a,0 0 34px #f2c75c}}
+
+h2.sparkle-title{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;font-weight:500!important;letter-spacing:.5px;font-size:clamp(26px,7vw,44px)}
+header .logo-mf{height:62px!important}
+@media(max-width:600px){header .logo-mf{height:54px!important}}
+body.tv-mode .back-fixed{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 </head>
 <body class="locked">
 <script>
@@ -431,7 +437,6 @@ window.missSupabase = window.supabase.createClient(
 <section id="accueil" class="view">
 <div class="home-nick"><div class="nick-row"><input id="nickname" placeholder="Votre pseudo pour la soirée" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
 <h2 class="sparkle-title" style="text-align:center;margin:6px 0 4px">Une soirée sous le signe de la couronne</h2>
-<h3 class="home-sub">Vos étapes <span class="muted">— touchez une bulle</span></h3>
 <div class="bubbles steps">
 <button class="bubble b-step" onclick="goStep('candidates')"><i>👑</i>Candidates</button>
 <button class="bubble b-step" onclick="goStep('Top 12')"><i>①</i>Top 12</button>
@@ -1900,6 +1905,15 @@ function applyTvMode(){
 }
 window.addEventListener("hashchange", applyTvMode);
 applyTvMode();
+
+/* Bouton retour sur chaque page */
+document.querySelectorAll(".view").forEach(v=>{
+  if(v.id==="accueil"||v.querySelector(".back-fixed")) return;
+  const panel=v.querySelector(".panel"); if(!panel) return;
+  const b=document.createElement("button");
+  b.className="back-fixed"; b.textContent="← Retour"; b.onclick=()=>show("accueil");
+  panel.insertBefore(b,panel.firstChild);
+});
 // En mode TV, la page défile doucement si le classement dépasse l'écran.
 setInterval(() => {
   if(!document.body.classList.contains("tv-mode")) return;
