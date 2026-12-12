@@ -1791,7 +1791,7 @@ async function renderVoters(){
     const list = [...G.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"));
     if(!list.length){ box.innerHTML = '<p class="muted">Aucun votant pour le moment.</p>'; return; }
     const cell = (id, g, k, max) => g[k].length
-      ? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].join(", "))}</div>` : "—";
+      ? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].map(regionOf).join(", "))}</div>` : "—";
     const tot = k => list.filter(([, g]) => g[k].length).length;
     box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th></tr></thead><tbody>` +
       list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td></tr>`).join("") +
