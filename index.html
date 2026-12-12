@@ -518,7 +518,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 44</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 45</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -1388,7 +1388,8 @@ async function renderLeaderboard(){
     return;
   }
 
-  container.innerHTML = sc.guests.length ? gaugesHtml(sc.guests) : '<p class="muted">Aucun participant pour le moment.</p>';
+  container.innerHTML = '<h3>Classement général (quiz compris)</h3>' + gaugesHtml(sc.guests)
+    + '<h3 style="margin-top:18px">Bons résultats (sans le quiz)</h3>' + gaugesHtml(sc.guests, true);
   growGauges(container);
 }
 
@@ -1413,7 +1414,9 @@ function officialTablesHtml(sc){
   return html || '<p class="muted">Les résultats officiels seront annoncés prochainement.</p>';
 }
 
-function gaugesHtml(guests){
+function gaugesHtml(guests, noQuiz){
+  if(noQuiz) guests = guests.map(g => ({...g, quiz:0, total:g.total - g.quiz}))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "fr"));
   const scale = Math.max(10, guests[0].total);
   const seg = (cls, v) => v > 0 ? `<span class="g-seg ${cls}" data-w="${(v / scale * 100).toFixed(2)}%"></span>` : "";
   let rank = 0, prev = null;
