@@ -480,6 +480,7 @@ window.missSupabase = window.supabase.createClient(
 <h3>Contrôle des manches</h3><label for="adminStage">Manche active</label><select id="adminStage" onchange="renderAdmin()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select>
 <label for="announcement">Annonce affichée sur l'écran</label><input id="announcement" placeholder="Ex. Le Top 12 est annoncé !"><button class="primary" onclick="updateAnnouncement()">Mettre à jour l'écran</button>
 <h3>Votes de la manche</h3><div id="adminResults"></div>
+<h3>Votants par manche</h3><div id="adminVoters"></div>
 <div class="admin-box"><h3>Publication des résultats officiels</h3>
 <p class="muted">Sélectionnez les candidates qualifiées puis publiez : le Grand écran et le classement sont mis à jour automatiquement.</p>
 <label for="officialStage">Étape de l'élection</label>
@@ -1772,7 +1773,34 @@ async function reopenVotes(){
   renderScreen();
 }
 
+
+async function renderVoters(){
+  const box = $("adminVoters");
+  box.innerHTML = '<p class="muted">Chargement...</p>';
+  try{
+    const votes = await fetchAll("votes", "guest_id,guest_name,stage,candidate_name");
+    let vals = [];
+    try{ vals = await fetchAll("vote_validations", "guest_id,stage"); }catch(e){}
+    const G = new Map();
+    votes.forEach(v => {
+      if(!G.has(v.guest_id)) G.set(v.guest_id, {name:v.guest_name || "Invité", top12:[], top5:[], finale:[]});
+      const g = G.get(v.guest_id); if(v.guest_name) g.name = v.guest_name;
+      if(g[v.stage]) g[v.stage].push(v.candidate_name);
+    });
+    const ok = new Set(vals.map(x => x.guest_id + "|" + x.stage));
+    const list = [...G.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, "fr"));
+    if(!list.length){ box.innerHTML = '<p class="muted">Aucun votant pour le moment.</p>'; return; }
+    const cell = (id, g, k, max) => g[k].length
+      ? `<b>${ok.has(id + "|" + k) ? "✓ " : ""}${g[k].length}/${max}</b><div class="names">${esc(g[k].join(", "))}</div>` : "—";
+    const tot = k => list.filter(([, g]) => g[k].length).length;
+    box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Invité</th><th>Top 12 (${tot("top12")})</th><th>Top 5 (${tot("top5")})</th><th>Finale (${tot("finale")})</th></tr></thead><tbody>` +
+      list.map(([id, g]) => `<tr><td><b>${esc(g.name)}</b></td><td>${cell(id, g, "top12", 12)}</td><td>${cell(id, g, "top5", 5)}</td><td>${cell(id, g, "finale", 3)}</td></tr>`).join("") +
+      '</tbody></table></div><p class="muted">✓ = votes validés · le nombre entre parenthèses = votants de la manche.</p>';
+  }catch(e){ console.error(e); box.innerHTML = '<p class="muted">Impossible de charger les votants.</p>'; }
+}
+
 async function renderAdmin(){
+  renderVoters();
   const container = $("adminResults");
   const stage = stageKeyOf($("adminStage").value);
 
