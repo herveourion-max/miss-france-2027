@@ -29,58 +29,47 @@ footer{text-align:center;color:#8f8778;padding:28px 12px;font-size:12px}
   nav{
     top:105px;
   }
-
   main{
     padding:10px;
   }
-
   .panel{
     padding:14px;
   }
-
   #candidateGrid{
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
   }
-
   .candidate{
     padding:10px;
     gap:8px;
     font-size:14px;
   }
-
   .candidate img{
     width:100%;
     height:150px;
     object-fit:cover;
     border-radius:10px;
   }
-
   .candidate b{
     font-size:14px;
   }
-
   .candidate small{
     font-size:12px;
   }
-
   .candidate img{
     display:block;
   }
-
   .panel img{
     max-width:100%;
     height:auto;
   }
 }
-/* PAGE D'ACCUEIL MISS FRANCE */
 body.locked > header,
 body.locked > nav,
 body.locked > main,
 body.locked > footer {
   display:none !important;
 }
-
 #guestGate {
   position:fixed;
   inset:0;
@@ -93,7 +82,6 @@ body.locked > footer {
   background:
     radial-gradient(ellipse at 50% 35%,#59421c 0%,#21170b 35%,#050505 78%);
 }
-
 .gate-card {
   width:100%;
   max-width:480px;
@@ -104,38 +92,31 @@ body.locked > footer {
   background:linear-gradient(145deg,#17130d,#080808);
   box-shadow:0 0 45px #d8b45e35;
 }
-
 .gate-crown {
   font-size:85px;
   color:#f2dda0;
   text-shadow:0 0 25px #e8c15e;
   margin-bottom:12px;
 }
-
 .gate-card h1 {
   font:clamp(28px,7vw,42px) Georgia,serif;
   letter-spacing:4px;
   color:#f2dda0;
 }
-
 .gate-card p {
   color:#c9b991;
   line-height:1.7;
 }
-
 .gate-card button {
   width:100%;
   padding:15px;
   font-size:16px;
   letter-spacing:2px;
 }
-
 .gate-error {
   color:#ff9999 !important;
   min-height:24px;
 }
-
-/* TABLEAUX (résultats officiels, classement) */
 .tbl-wrap{overflow-x:auto;margin:10px 0 22px}
 table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .tbl th{color:var(--gold2);font:600 13px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid var(--gold);padding:10px 8px}
@@ -152,12 +133,7 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .winner-photo{width:min(60vw,320px);max-height:60vh;object-fit:cover;border-radius:20px;border:3px solid var(--gold2);box-shadow:0 0 40px #b58b3b88;margin:14px auto;display:block}
 .winner-name{font:clamp(34px,9vw,84px) Georgia,serif;color:var(--gold2);margin:8px 0}
 .winner-region{font-size:clamp(20px,4vw,40px);color:var(--gold);margin:0 0 8px}
-
-
-
-
 .pname{font:700 clamp(16px,2.6vw,28px) Georgia,serif;color:var(--gold2);word-break:break-word}
-
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;text-align:left}
 .chip.has-photo{display:flex;gap:10px;align-items:center}
 .chip-photo{width:54px;height:68px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--gold)}
@@ -169,9 +145,6 @@ table.tbl{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .chip.q5{border-color:var(--gold2);background:linear-gradient(135deg,#6b5018,#2a2110);box-shadow:0 0 12px #d8b45e66}
 .chip.win{background:linear-gradient(135deg,#f1d78f,#b78a35);color:#171107;box-shadow:0 0 26px #f2dda0;transform:scale(1.06)}
 .chip.win small{color:#3a2c10}
-
-
-
 .winner-pred{font-size:clamp(15px,2.4vw,24px);color:var(--gold2);margin:8px 12px}
 @keyframes glow{from{box-shadow:0 0 30px #d8b45e44}to{box-shadow:0 0 80px #f2dda0aa}}
 .winner{animation:glow 2.4s ease-in-out infinite alternate}
@@ -194,8 +167,6 @@ header .logo-mf{height:48px;width:auto}
  #voteList .candidate small,#predictionList .candidate small{font-size:13px}
  #voteList .candidate button,#predictionList .candidate button{width:100%;font-size:14px;padding:9px 8px;white-space:normal}
 }
-
-/* DÉGRADÉS OR */
 :root{--goldgrad:linear-gradient(135deg,#fff3c4 0%,#f2dda0 22%,#d8b45e 50%,#b78a35 75%,#f2dda0 100%)}
 body{background:radial-gradient(ellipse at 50% -5%,#4d3a15 0,transparent 55%),radial-gradient(ellipse at 50% 105%,#3a2c10 0,transparent 55%),#090909;background-attachment:fixed}
 h1,h2,.stat,.pname,.winner-name{background:var(--goldgrad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -211,19 +182,12 @@ button.primary{background:linear-gradient(135deg,#fff0b8,#e3c06c 35%,#b78a35 70%
 button.primary:hover:not(:disabled){background-position:100% 100%;box-shadow:0 6px 26px #d8b45e77;transform:translateY(-1px)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#d8b45e;box-shadow:0 0 0 2px #d8b45e44}
 .tbl th{border-bottom:none;background:linear-gradient(90deg,#b78a35,#f2dda0,#b78a35) bottom/100% 2px no-repeat}
-
-
-
 .chip.q12{background:linear-gradient(135deg,#3a2c10,#1a140a)}
 @keyframes shine{to{background-position:200% center}}
 header h1,.gate-card h1,.winner-name{animation:shine 5s linear infinite}
 @media (prefers-reduced-motion:reduce){header h1,.gate-card h1,.winner-name,.winner{animation:none}}
-
-/* ENCADRÉS : fonds et bordures dégradés or (renforcé) */
 .panel{border:2px solid transparent;background:linear-gradient(145deg,#3d2f12 0%,#1c160a 35%,#120f08 70%,#2e2410 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 30%,#6d5420 60%,#f2dda0 100%) border-box;box-shadow:0 0 24px #d8b45e22,0 12px 30px #0005}
 .candidate{border:2px solid transparent;background:linear-gradient(145deg,#33270f 0%,#17120a 55%,#241b0c 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#8a6a28 50%,#d8b45e 100%) border-box}
-
-
 .chip.out{background:#111}
 .tbl-wrap{border:1px solid #6d5420;border-radius:12px;background:linear-gradient(145deg,#1f180b,#0f0d07);padding:2px 6px}
 .winner{border:3px solid transparent;background:linear-gradient(145deg,#4a3814,#1a140a 55%,#0e0b05) padding-box,var(--goldgrad) border-box}
@@ -231,18 +195,13 @@ header h1,.gate-card h1,.winner-name{animation:shine 5s linear infinite}
 button:not(.primary){border:1px solid transparent;background:linear-gradient(180deg,#2a2213,#14110a) padding-box,linear-gradient(135deg,#f2dda0,#6d5420 50%,#d8b45e) border-box}
 .admin-box{border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#d8b45e,transparent) 1}
 input,select,textarea{background:linear-gradient(180deg,#14110a,#0b0b0b)}
-
-/* LISIBILITÉ : titres clairs sur fonds sombres */
 .panel{background:linear-gradient(145deg,#241c0c 0%,#141008 40%,#0e0c07 70%,#1c160a 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 30%,#6d5420 60%,#f2dda0 100%) border-box}
 .candidate{background:linear-gradient(145deg,#1f180b 0%,#100d07 55%,#171108 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#8a6a28 50%,#d8b45e 100%) border-box}
-
 .panel h2,.panel h3,.panel .stat,.pname,.winner-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff6d6;color:#fff6d6;animation:none;text-shadow:0 1px 8px #000c}
 .panel h3{-webkit-text-fill-color:#ffe9a6;color:#ffe9a6}
 .panel .winner-name{text-shadow:0 0 22px #d8b45e99,0 2px 8px #000c}
 .winner{background:linear-gradient(145deg,#2a200d,#120e06 55%,#0a0804) padding-box,var(--goldgrad) border-box}
 .tbl th{color:#fff0b8}
-
-/* COURONNE / LOGO : plus grande + scintillement */
 .gate-crown,header .crown,.screen-logo,.winner-crown{position:relative;width:fit-content;margin-left:auto;margin-right:auto}
 header .logo-mf{height:68px;width:auto}
 .gate-crown .logo-mf{width:min(78vw,340px);height:auto}
@@ -258,8 +217,6 @@ header .logo-mf{height:68px;width:auto}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(45deg)}}
 @media(max-width:600px){header .logo-mf{height:56px}.screen-logo .logo-mf{height:130px}}
 @media (prefers-reduced-motion:reduce){.logo-mf,.gate-crown::before,.gate-crown::after,header .crown::before,header .crown::after,.screen-logo::before,.screen-logo::after,.winner-crown::before,.winner-crown::after{animation:none}}
-
-/* THÈME « BORDEAUX NUIT & OR CHAMPAGNE » : classe et festif */
 :root{--bg:#14060f;--panel:#1d0c18;--muted:#d3b9c8;--line:#74305a;--rose:#e0457b;--rose2:#ff8fb7;--champ:#f6e3b4}
 body{background:radial-gradient(ellipse at 15% -5%,#611a45 0,transparent 52%),radial-gradient(ellipse at 90% 105%,#4d2a12 0,transparent 50%),radial-gradient(ellipse at 50% 50%,#240a1d 0,#14060f 80%);background-attachment:fixed;color:#fbf3ea}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(#f6e3b4 1px,transparent 1.6px),radial-gradient(#ff9bc0 1px,transparent 1.6px),radial-gradient(#f6e3b4 .8px,transparent 1.3px);background-size:150px 150px,230px 230px,90px 90px;background-position:20px 30px,100px 120px,50px 60px;animation:starDrift 60s linear infinite}
@@ -269,8 +226,6 @@ nav{background:#14060fee}
 footer{color:#b79bab}
 .panel{background:linear-gradient(145deg,#2c1026 0%,#180914 45%,#12060f 70%,#26102a 100%) padding-box,linear-gradient(135deg,#fff3c4 0%,#d8b45e 28%,#c2416f 62%,#f2dda0 100%) border-box;box-shadow:0 0 26px #e0457b22,0 12px 30px #0007}
 .candidate{background:linear-gradient(145deg,#2a0f24 0%,#14060f 60%,#200a1c 100%) padding-box,linear-gradient(135deg,#f2dda0 0%,#a8325f 50%,#d8b45e 100%) border-box}
-
-
 .chip{border-color:#4a2040}
 .chip.out{background:#14060f}
 .chip.q12{border-color:var(--gold);background:linear-gradient(135deg,#40163a,#1c0a18)}
@@ -281,9 +236,6 @@ footer{color:#b79bab}
 .tbl tbody tr:nth-child(even) td{background:#ffffff0a}
 .tbl th{color:#ffe9b8;background:linear-gradient(90deg,#d8b45e,#e0457b,#d8b45e) bottom/100% 2px no-repeat}
 .winner{background:linear-gradient(145deg,#4a1640,#1c0a18 55%,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 65%,#f2dda0) border-box}
-
-
-
 .pill{background:linear-gradient(135deg,#40163a,#1c0a18);border-color:#a8325f;color:#ffe9b8}
 .gate-card{background:linear-gradient(145deg,#2c1026,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 70%,#f2dda0) border-box;box-shadow:0 0 50px #e0457b33}
 #guestGate{background:radial-gradient(ellipse at 50% 30%,#6a1d4a 0%,#2a0c22 38%,#0e040a 80%)}
@@ -298,16 +250,12 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 .winner-pred{color:#ffd9e6}
 .bar{background:#3a1a30}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
-
-/* COMPTEUR DE VOTES : grand, translucide, collé en haut */
 .vote-counter{position:sticky;top:var(--stickyTop,120px);z-index:3;display:flex;flex-direction:column;align-items:center;padding:6px 14px;margin:6px auto 12px;width:fit-content;min-width:160px;border-radius:18px;background:rgba(20,6,15,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
 .vc-num{font:700 clamp(46px,12vw,84px) Georgia,serif;color:rgba(246,227,180,.82);line-height:1;text-shadow:0 0 24px rgba(224,69,123,.5)}
 .vc-num small{font-size:.45em;opacity:.7}
 .vc-label{color:rgba(255,217,230,.88);font-size:clamp(12px,3vw,16px);letter-spacing:1px;text-align:center}
 .vote-counter.bump .vc-num{animation:vcBump .4s ease}
 @keyframes vcBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-
-/* MESSAGE À TOUS */
 .broadcast{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,2,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .broadcast-card{width:100%;max-width:520px;text-align:center;padding:30px 22px;border:3px solid transparent;border-radius:24px;background:linear-gradient(145deg,#4a1640,#1c0a18 60%,#12060f) padding-box,linear-gradient(135deg,#fff3c4,#d8b45e 35%,#e0457b 65%,#f2dda0) border-box;box-shadow:0 0 60px #e0457b66;animation:bcPulse 1.2s ease-in-out infinite alternate}
 .bc-icon{font-size:56px;animation:bcRing 1s ease-in-out infinite}
@@ -315,16 +263,12 @@ input:focus,select:focus,textarea:focus{border-color:#ff8fb7;box-shadow:0 0 0 2p
 @keyframes bcPulse{from{box-shadow:0 0 30px #e0457b44}to{box-shadow:0 0 80px #f2dda0aa}}
 @keyframes bcRing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.broadcast-card,.bc-icon{animation:none}}
-
-/* MODE TV (adresse …/#tv) : Grand écran seul, texte agrandi */
 body.tv-mode header,body.tv-mode nav,body.tv-mode footer{display:none!important}
 body.tv-mode main{max-width:none;padding:18px 3vw;zoom:1.3}
 body.tv-mode{cursor:none}
 body.tv-mode .tv-hide,body.tv-mode #winnerBanner{display:none!important}
 body.tv-mode 
 body.tv-mode #ecran .panel>p:last-child{display:none}
-
-/* JAUGES DE SCORES (Grand écran et mode TV) */
 .gauges{display:flex;flex-direction:column;gap:16px;margin:14px 0}
 .g-row{display:grid;grid-template-columns:64px 1fr 110px;align-items:center;gap:12px}
 .g-rank{font:700 30px Georgia,serif;text-align:center;color:#ffe9b8}
@@ -337,10 +281,6 @@ body.tv-mode #ecran .panel>p:last-child{display:none}
 .g-seg.sP{background:linear-gradient(90deg,#7b4fc4,#b48cf0)}
 .g-seg.sQ{background:linear-gradient(90deg,#2f9d8c,#6fe0cb)}
 .g-total{font:700 clamp(26px,3.4vw,40px) Georgia,serif;color:rgba(246,227,180,.96);text-align:right}
-
-
-
-/* Jauges compactes */
 .gauges{display:grid;grid-template-columns:1fr;gap:6px 26px;margin:8px 0}
 @media(min-width:900px){.gauges{grid-template-columns:1fr 1fr}}
 .g-row{grid-template-columns:34px 1fr 52px;gap:8px}
@@ -348,9 +288,6 @@ body.tv-mode #ecran .panel>p:last-child{display:none}
 .g-name{font-size:14px;margin-bottom:2px;line-height:1.15}
 .g-bar{height:12px;border-radius:7px}
 .g-total{font-size:19px}
-
-
-
 body.tv-mode #screenSub,body.tv-mode #screenRankTitle,body.tv-mode #ecran .muted{display:none!important}
 #classement h2{font-size:20px}
 #classement .muted{font-size:12px}
@@ -358,32 +295,14 @@ body.tv-mode #screenSub,body.tv-mode #screenRankTitle,body.tv-mode #ecran .muted
 #classement .g-total{font-size:16px}
 #classement .g-rank{font-size:14px}
 #classement .g-bar{height:10px}
-
-/* Accueil en bulles */
 .home-nick{margin:0 0 18px;padding:14px 18px;border-radius:40px;border:2px solid #d8b45e88;background:linear-gradient(145deg,#2a1020,#170a12)}
 .home-nick label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px 8px}
 .nick-row{display:flex;gap:8px;align-items:center}
 .nick-row input{margin:0;border-radius:30px;flex:1}
 .nick-row button{border-radius:30px;white-space:nowrap}
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Grand écran version tous : sans classement ni stats */
 body:not(.tv-mode) #screenRanking,body:not(.tv-mode) #screenRankTitle,body:not(.tv-mode) #screenStats,body:not(.tv-mode) #screenStatsBlock{display:none!important}
-
 .sparkle-title{font-size:clamp(24px,6vw,40px);background:linear-gradient(100deg,#fff6d6 0%,#f2c75c 25%,#ffffff 45%,#f2c75c 65%,#fff6d6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:titleShine 3.2s linear infinite;filter:drop-shadow(0 0 8px #f2c75c88)}
 @keyframes titleShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
-
 .home-nick{padding:6px 8px;margin:0 0 8px;border-radius:30px}
 .nick-row input{padding:8px 14px}
 .nick-row button{padding:8px 16px}
@@ -394,22 +313,13 @@ header p{display:none}
 header .crown{font-size:22px}
 header .crown::before,header .crown::after{font-size:14px}
 @media(max-width:600px){header .logo-mf{height:34px}}
-
-
-
 .back-fixed{position:sticky;top:calc(var(--stickyTop,60px) + 6px);z-index:4;display:block;margin:0 0 10px;padding:8px 18px;border-radius:30px;background:linear-gradient(135deg,#fff0b8,#e3c06c 40%,#b78a35)!important;color:#171107!important;border:0!important;box-shadow:0 4px 14px #0008}
-
 h2.sparkle-title{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff6d6!important;-webkit-text-fill-color:#fff6d6!important;filter:none!important;font-weight:800;text-shadow:0 0 6px #000,0 2px 3px #000,0 0 14px #f2c75c;animation:titleGlow 2.4s ease-in-out infinite}
 @keyframes titleGlow{0%,100%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 10px #f2c75c}50%{text-shadow:0 0 6px #000,0 2px 3px #000,0 0 22px #ffe08a,0 0 34px #f2c75c}}
-
 h2.sparkle-title{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;font-weight:500!important;letter-spacing:.5px;font-size:clamp(26px,7vw,44px)}
 header .logo-mf{height:62px!important}
 @media(max-width:600px){header .logo-mf{height:54px!important}}
 body.tv-mode .back-fixed{display:none!important}
-
-
-
-
 .wheel-wrap{max-width:440px;margin:6px auto 14px}
 .wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 22px #000a)}
 .w-slice path{stroke:#d8b45e;stroke-width:2;transition:filter .2s,transform .2s;transform-origin:200px 200px}
@@ -486,6 +396,7 @@ window.missSupabase = window.supabase.createClient(
 <label for="officialStage">Étape de l'élection</label>
 <select id="officialStage" onchange="fillOfficialCandidates()"><option value="top12">Qualifiées au Top 12 (12 candidates)</option><option value="top5">Qualifiées au Top 5 (5 candidates)</option><option value="finale">Gagnante finale (1 candidate)</option></select>
 <p id="officialHint" class="muted"></p><p id="officialCounter" class="pill"></p>
+<label for="pasteList">Coller la liste annoncée (régions ou noms, un par ligne ou séparés par des virgules)</label><textarea id="pasteList" rows="3" placeholder="Ex. Miss Alsace, Miss Corse, Miss Tahiti..."></textarea><button type="button" onclick="recognizeList()">Reconnaître et cocher</button><p id="pasteMsg" class="muted"></p>
 <div id="officialCandidatesList"></div>
 <div class="row"><button class="primary" onclick="publishOfficialResult()">PUBLIER LE RÉSULTAT OFFICIEL</button><button onclick="clearOfficialStage()">Retirer les résultats de cette étape</button></div>
 <p id="officialResultMessage" class="muted"></p></div>
@@ -518,7 +429,7 @@ window.missSupabase = window.supabase.createClient(
 <p id="votesStateMessage" class="muted"></p></div>
 <div class="admin-box"><button onclick="exportData()">Exporter les données (JSON)</button> <button onclick="resetData()">Réinitialiser la soirée</button></div>
 </div></div></section>
-</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 45</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
+</main><footer>Application de soirée indépendante · Non affiliée à la société Miss France ou à TF1.<br>Les votes internes ne sont pas des votes officiels.<br><span style="opacity:.5">version 47</span></footer><div id="broadcast" class="broadcast hidden"><div class="broadcast-card"><div class="bc-icon">🔔</div><p id="broadcastText"></p><button class="primary" onclick="closeBroadcast()">OK</button></div></div><div id="toast"></div>
 <script>
 const candidates = [
 ["Alsace","Chiara Blazevic","https://photos.tf1.fr/600/0/20261114_sipa-mf-studio28436-c75a1a-3202c7-0@1x.jpg","24 ans","1,76 m","Licence en événementiel, en alternance à Mulhouse","Étudiante en événementiel"],
@@ -1371,25 +1282,28 @@ async function computeScoring(){
 
 /* ---------- Classement général ---------- */
 
-async function renderLeaderboard(){
+async function renderLeaderboard(silent){
   const container = $("leaderboard");
-  container.innerHTML = '<p class="muted">Chargement du classement...</p>';
+  if(!silent) container.innerHTML = '<p class="muted">Chargement du classement...</p>';
 
   let sc;
   try{ sc = await computeScoring(); }
   catch(e){
     console.error(e);
-    container.innerHTML = '<p class="muted">Impossible de charger le classement.</p>';
+    if(!silent) container.innerHTML = '<p class="muted">Impossible de charger le classement.</p>';
     return;
   }
 
   if(!sc.guests.length){
+    container.dataset.last = "";
     container.innerHTML = '<p class="muted">Le classement apparaîtra lorsque les invités auront voté ou participé au quiz.</p>';
     return;
   }
 
-  container.innerHTML = '<h3>Classement général (quiz compris)</h3>' + gaugesHtml(sc.guests)
+  const html = '<h3>Classement général (quiz compris)</h3>' + gaugesHtml(sc.guests)
     + '<h3 style="margin-top:18px">Bons résultats (sans le quiz)</h3>' + gaugesHtml(sc.guests, true);
+  if(silent && container.dataset.last === html) return;
+  container.innerHTML = html; container.dataset.last = html;
   growGauges(container);
 }
 
@@ -1674,6 +1588,25 @@ $("officialCandidatesList").addEventListener("change", e => {
   updateOfficialCounter();
 });
 
+
+function recognizeList(){
+  const norm = t => " " + String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  const text = norm($("pasteList").value);
+  const boxes = [...document.querySelectorAll(".officialCandidateCheckbox")];
+  const max = OFFICIAL_MAX[$("officialStage").value];
+  const found = [];
+  boxes.forEach(b => {
+    const c = candidates.find(x => x[1] === b.value);
+    const keys = [c[1], ...c[0].split("/")].map(norm);
+    if(keys.some(k => text.includes(k))) found.push(b);
+  });
+  boxes.forEach(b => { b.checked = false; });
+  found.slice(0, max).forEach(b => { b.checked = true; });
+  updateOfficialCounter();
+  $("pasteMsg").textContent = found.length + " reconnue(s) : " + found.map(b => regionOf(b.value)).join(", ")
+    + (found.length > max ? " — trop nombreuses, seules les " + max + " premières sont cochées, corrigez à la main." : found.length < max ? " — il en manque " + (max - found.length) + ", complétez à la main." : " — vérifiez puis publiez.");
+}
+
 async function publishOfficialResult(){
   const stage = $("officialStage").value;
   const max = OFFICIAL_MAX[stage];
@@ -1779,7 +1712,7 @@ async function reopenVotes(){
 
 async function renderVoters(){
   const box = $("adminVoters");
-  box.innerHTML = '<p class="muted">Chargement...</p>';
+  if(!box.innerHTML) box.innerHTML = '<p class="muted">Chargement...</p>';
   try{
     const votes = await fetchAll("votes", "guest_id,guest_name,stage,candidate_name");
     let vals = [];
@@ -1807,7 +1740,7 @@ async function renderAdmin(){
   const container = $("adminResults");
   const stage = stageKeyOf($("adminStage").value);
 
-  container.innerHTML = '<p class="muted">Chargement des votes...</p>';
+  if(!container.innerHTML) container.innerHTML = '<p class="muted">Chargement des votes...</p>';
 
   const { data, error } = await window.missSupabase
     .from("votes")
@@ -1927,6 +1860,17 @@ syncQuizTab();
 syncPronosticsTab();
 setInterval(() => { syncQuizTab(); syncPronosticsTab(); }, 8000);
 setInterval(checkBroadcast, 5000);
+
+/* Synchronisation en direct : rafraîchissement automatique toutes les 5 secondes */
+setInterval(async () => {
+  if(document.hidden || document.body.classList.contains("locked")) return;
+  const visible = id => !$(id).classList.contains("hidden");
+  try{
+    if(visible("classement")) renderLeaderboard(true);
+    if(visible("admin") && !$("adminControls").classList.contains("hidden"))renderAdmin();
+    if(visible("vote") && !$("voteList").querySelector(".candidate")) renderVote();   // en attente d'une annonce
+  }catch(e){}
+}, 5000);
 
 setInterval(() => {
   if(!$("ecran").classList.contains("hidden")){
