@@ -1821,7 +1821,7 @@ async function renderAdmin(){
   const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
   container.innerHTML = sorted.length
-    ? sorted.map(([name, count], i) => `<p>${i + 1}. ${esc(name)} — <b>${count}</b> vote(s)</p>`).join("")
+    ? sorted.map(([name, count], i) => `<p>${i + 1}. ${esc(regionOf(name))} — <b>${count}</b> vote(s)</p>`).join("")
     : '<p class="muted">Aucun vote pour cette manche.</p>';
 }
 
