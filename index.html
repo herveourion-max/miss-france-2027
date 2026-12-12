@@ -358,6 +358,28 @@ body.tv-mode #screenSub,body.tv-mode #screenRankTitle,body.tv-mode #ecran .muted
 #classement .g-total{font-size:16px}
 #classement .g-rank{font-size:14px}
 #classement .g-bar{height:10px}
+
+/* Accueil en bulles */
+.home-nick{margin:0 0 18px;padding:14px 18px;border-radius:40px;border:2px solid #d8b45e88;background:linear-gradient(145deg,#2a1020,#170a12)}
+.home-nick label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px 8px}
+.nick-row{display:flex;gap:8px;align-items:center}
+.nick-row input{margin:0;border-radius:30px;flex:1}
+.nick-row button{border-radius:30px;white-space:nowrap}
+.home-hero{text-align:center;padding:22px 20px;margin:0 0 18px;border-radius:44px;border:2px solid #d8b45e66;background:radial-gradient(circle at 30% 20%,#4a1a38,#1d0c17 70%)}
+.home-hero h2{margin:10px 0 6px}
+.bubbles{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:6px 0 16px}
+.bubble{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px solid #d8b45e99;background:radial-gradient(circle at 30% 25%,#5a2144,#1d0c17 75%);color:#fff6d6;box-shadow:0 6px 18px #0006,inset 0 0 18px #d8b45e22}
+.b-round{width:104px;height:104px;border-radius:50%;padding:6px}
+.b-round b{font:700 30px Georgia,serif;color:#ffe9b8;line-height:1}
+.b-round span{font-size:12px;color:var(--muted);margin-top:4px}
+.b-step{width:112px;height:112px;border-radius:50%;padding:6px;font:700 15px Georgia,serif;gap:4px;transition:transform .15s,box-shadow .25s}
+.b-step i{font-style:normal;font-size:28px}
+.b-step:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 26px #d8b45e55}
+.home-sub{text-align:center;margin:14px 0 4px;color:#ffe9b8}
+.home-sub .muted{font-size:12px;font-weight:400}
+
+/* Grand écran version tous : sans classement ni stats */
+body:not(.tv-mode) #screenRanking,body:not(.tv-mode) #screenRankTitle,body:not(.tv-mode) #screenStats,body:not(.tv-mode) #screenStatsBlock{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -386,10 +408,23 @@ window.missSupabase = window.supabase.createClient(
 </nav>
 <main>
 <section id="accueil" class="view">
-<div class="panel"><span class="pill">BIENVENUE</span><h2>Une soirée sous le signe de la couronne</h2><p class="muted">Votez à chaque étape, faites vos pronostics et découvrez le classement de votre groupe.</p>
-<div class="grid"><div class="panel"><div class="stat">31</div><div class="muted">Candidates régionales</div></div><div class="panel"><div class="stat">3</div><div class="muted">Manches de vote</div></div><div class="panel"><div class="stat">♛</div><div class="muted">Une couronne à prédire</div></div></div>
-<label>Votre pseudo pour la soirée</label><input id="nickname" placeholder="Ex. Camille" maxlength="24"><button class="primary" onclick="saveNick()">Entrer dans la soirée</button>
-</div><div class="panel"><h2>Les étapes de vote</h2><p>① Top 12 · ② Top 5 · ③ Pronostic de la gagnante</p><p class="muted">Les votes de votre soirée sont ludiques et indépendants du vote officiel Miss France.</p></div>
+<div class="home-nick"><label for="nickname">Votre pseudo pour la soirée</label><div class="nick-row"><input id="nickname" placeholder="Ex. Camille" maxlength="24"><button class="primary" onclick="saveNick()">Entrer</button></div></div>
+<div class="home-hero"><span class="pill">BIENVENUE</span><h2>Une soirée sous le signe de la couronne</h2><p class="muted">Votez, pronostiquez, jouez : faites dans l'ordre que vous voulez et découvrez le classement de votre groupe.</p></div>
+<div class="bubbles">
+<div class="bubble b-round"><b>31</b><span>candidates</span></div>
+<div class="bubble b-round"><b>3</b><span>manches</span></div>
+<div class="bubble b-round"><b>♛</b><span>une gagnante</span></div>
+</div>
+<h3 class="home-sub">Vos étapes <span class="muted">— touchez une bulle</span></h3>
+<div class="bubbles steps">
+<button class="bubble b-step" onclick="goStep('Top 12')"><i>①</i>Top 12</button>
+<button class="bubble b-step" onclick="goStep('Top 5')"><i>②</i>Top 5</button>
+<button class="bubble b-step" onclick="goStep('pronostics')"><i>🔮</i>Pronostic</button>
+<button class="bubble b-step" onclick="goStep('Finale')"><i>③</i>Vote final</button>
+<button class="bubble b-step" onclick="goStep('quiz')"><i>❓</i>Quiz</button>
+<button class="bubble b-step" onclick="goStep('classement')"><i>🏆</i>Classement</button>
+</div>
+<p class="muted" style="text-align:center;margin-top:14px">Vos votes sont ludiques et indépendants du vote officiel Miss France.</p>
 </section>
 <section id="candidates" class="view hidden"><div class="panel"><h2>Les 31 candidates</h2><p class="muted">Liste des candidates régionales. Les portraits officiels sont accessibles depuis les liens TF1 ; ils ne sont pas copiés ici car les photos sont protégées.</p><div id="candidateGrid" class="grid"></div><p><a style="color:#e8c976" href="https://www.tf1.fr/tf1/miss-france/news/miss-france-2027-decouvrez-les-portraits-des-31-candidates-regionales-a-lelection-35388753.html" target="_blank" rel="noopener">Voir les portraits et informations officielles sur TF1 ↗</a></p></div></section>
 <section id="vote" class="view hidden"><div class="panel"><h2>Vote de la soirée</h2><label>Manche</label><select id="stage" onchange="renderVote()"><option>Top 12</option><option>Top 5</option><option>Finale</option></select><p id="stageHint" class="muted"></p><div id="voteCounter" class="vote-counter hidden"></div><div id="voteList" class="grid"></div><p><button id="validateVotesBtn" class="primary" onclick="validateVotes()">Valider mes votes</button></p><p id="voteStatus" class="muted"></p></div></section>
@@ -400,7 +435,7 @@ window.missSupabase = window.supabase.createClient(
 <div id="winnerBanner"></div>
 <div style="text-align:left;margin-top:10px"><h2 id="screenRankTitle">Le classement des invités</h2><div id="screenRanking"></div></div>
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Le mur des 31 candidates</h2><div id="screenWall"></div></div>
-<div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Les stats de la soirée</h2><div id="screenStats"></div></div>
+
 <div class="tv-hide" style="text-align:left;margin-top:26px"><h2>Résultats officiels</h2><div id="officialResultsDisplay"></div></div>
 <p><button class="primary" onclick="document.documentElement.requestFullscreen?.()">Passer en plein écran</button></p></div></section>
 <section id="admin" class="view hidden"><div class="panel"><h2>Espace organisateur</h2>
@@ -626,6 +661,12 @@ function show(tab){
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 
+function goStep(x){
+  if(x==="Top 12"||x==="Top 5"||x==="Finale"){
+    show("vote");
+    const st=$("stage"); if(st){ st.value=x; if(typeof renderVote==="function") renderVote(); }
+  } else show(x);
+}
 function saveNick(){
   let n=$("nickname").value.trim();
   if(!n)return toast("Choisissez un pseudo.");
@@ -1495,7 +1536,6 @@ async function renderOfficialScreen(){
       launchConfetti();
     }
     $("screenWall").innerHTML = wallHtml(sc);
-    $("screenStats").innerHTML = statsHtml(sc);
     const rankHtml = sc.guests.length
       ? gaugesHtml(sc.guests)
       : '<p class="muted">Le classement apparaîtra lorsque les invités auront participé.</p>';
